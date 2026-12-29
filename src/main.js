@@ -157,6 +157,7 @@ function initScrollChoreography(alpineComponent) {
             gsap.set('.hero-flower-wrap', {
                 y: 0,
                 transformOrigin: '50% 50%',
+                force3D: false,
             });
 
             const heroTl = gsap.timeline({
@@ -177,12 +178,13 @@ function initScrollChoreography(alpineComponent) {
             heroTl
                 .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0)
                 .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0.02)
-                // Locked bottom-center flower: rotates & scales purely from its own 50% 50% center (no y shift)
+                // Locked bottom-center flower: rotates & scales crisply (force3D: false) from 50% 50%
                 .to(
                     '.hero-flower-wrap',
                     {
                         scale: isDesktop ? 2.1 : 1.7,
                         rotation: 40,
+                        force3D: false,
                         duration: 0.3,
                         ease: 'power1.out',
                     },
@@ -193,6 +195,7 @@ function initScrollChoreography(alpineComponent) {
                     {
                         scale: isDesktop ? 25 : 22,
                         rotation: 400,
+                        force3D: false,
                         duration: 0.7,
                         ease: 'power2.in',
                     },
