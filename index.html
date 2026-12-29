@@ -116,43 +116,43 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-8 sm:pb-10 flex flex-col justify-between">
+            <!-- Top Brand Headline + Mobile Flow -->
+            <div class="relative z-10 h-full w-full px-6 md:px-12 pt-20 pb-8 flex flex-col justify-between pointer-events-none">
                 <!-- Giant Top Condensed Display Title -->
-                <div class="hero-brand-top text-center pt-4">
+                <div class="hero-brand-top text-center pt-2 md:pt-4">
                     <h1 class="font-display uppercase text-[#2563EB] text-[clamp(4.4rem,16.5vw,14.5rem)] leading-[0.84] tracking-tight">
                         RHAAZERM
                     </h1>
                 </div>
+            </div>
 
-                <!-- Bottom Row -->
-                <div class="hero-bottom-meta grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-2">
-                    <div class="md:col-span-6">
-                        <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/70 mb-2">
-                            LARAVEL 12 · MULTIMODAL AI · SCROLL TO ENTER
-                        </p>
-                        <div class="font-display uppercase text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.86] flex flex-wrap gap-x-4">
-                            <span class="text-white">VIBE</span>
-                            <span class="text-[#DBEAFE]">CODER</span>
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-6 md:text-right flex flex-col md:items-end gap-4">
-                        <p class="text-sm sm:text-base text-slate-300 max-w-md leading-relaxed" x-text="profile.heroIntro"></p>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <a href="#contact"
-                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
-                                Start a project &nearr;
-                            </a>
-                            <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
-                                Scroll &darr;
-                            </span>
-                        </div>
-                    </div>
+            <!-- Bottom-Left Oversized VIBE CODER Headline -->
+            <div class="hero-bottom-meta absolute bottom-8 left-8 md:left-12 z-20 pointer-events-none">
+                <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/75 mb-2.5">
+                    LARAVEL 12 · MULTIMODAL AI
+                </p>
+                <div class="font-display uppercase text-6xl sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col">
+                    <span class="text-white">VIBE</span>
+                    <span class="text-[#DBEAFE]">CODER</span>
                 </div>
             </div>
 
-            <!-- Central Bottom 10-Petal Geometric SVG Flower -->
-            <div class="hero-flower-wrap absolute left-1/2 bottom-6 sm:bottom-8 -translate-x-1/2 z-20 w-40 h-40 sm:w-52 sm:h-52 pointer-events-none flex items-center justify-center">
+            <!-- Bottom-Right Intro Copy & CTA -->
+            <div class="hero-bottom-meta absolute top-[34%] right-6 left-6 md:top-auto md:left-auto md:bottom-8 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 max-w-xs lg:max-w-sm">
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed" x-text="profile.heroIntro"></p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#contact"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                        Start a project &nearr;
+                    </a>
+                    <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
+                        Scroll &darr;
+                    </span>
+                </div>
+            </div>
+
+            <!-- Central Bottom 10-Petal Geometric SVG Flower (Protruding Boldly at Bottom-Center) -->
+            <div class="hero-flower-wrap absolute -bottom-8 left-1/2 -translate-x-1/2 z-20 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none flex items-center justify-center">
                 <svg class="w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" aria-hidden="true">
                     <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
@@ -172,23 +172,21 @@
                 </svg>
             </div>
 
-            <!-- 3 Tilted Brutalist Badges -->
-            <div class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-                <div class="relative w-full max-w-2xl h-[340px] sm:h-[400px]">
-                    <div class="hero-badge hero-badge-prompt opacity-0 absolute left-6 sm:left-16 top-8 sm:top-10 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
-                        PROMPT
-                    </div>
-                    <div class="hero-badge hero-badge-build opacity-0 absolute right-6 sm:right-14 top-1/2 -translate-y-1/2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
-                        BUILD
-                    </div>
-                    <div class="hero-badge hero-badge-ship opacity-0 absolute right-10 sm:right-24 bottom-4 sm:bottom-6 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#DBEAFE] text-[#0B0F19] border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
-                        SHIP &#10003;
-                    </div>
+            <!-- 3 Wide-Spaced Rounded Pill Brutalist Badges Around Expanded Flower -->
+            <div class="pointer-events-none absolute inset-0 z-30">
+                <div class="hero-badge hero-badge-prompt opacity-0 absolute left-[14%] md:left-[18%] top-[52%] -translate-y-1/2 px-7 md:px-8 py-2.5 md:py-3 rounded-full bg-[#2563EB] text-white border-[3px] border-[#0B0F19] brutal-shadow-sm font-display text-3xl md:text-5xl tracking-wider uppercase whitespace-nowrap">
+                    PROMPT
+                </div>
+                <div class="hero-badge hero-badge-build opacity-0 absolute right-[14%] md:right-[18%] top-[46%] -translate-y-1/2 px-7 md:px-8 py-2.5 md:py-3 rounded-full bg-[#2563EB] text-white border-[3px] border-[#0B0F19] brutal-shadow-sm font-display text-3xl md:text-5xl tracking-wider uppercase whitespace-nowrap">
+                    BUILD
+                </div>
+                <div class="hero-badge hero-badge-ship opacity-0 absolute right-[12%] md:right-[16%] top-[68%] -translate-y-1/2 px-7 md:px-8 py-2.5 md:py-3 rounded-full bg-[#DBEAFE] text-[#0B0F19] border-[3px] border-[#0B0F19] brutal-shadow-sm font-display text-3xl md:text-5xl tracking-wider uppercase whitespace-nowrap">
+                    SHIP &#10003;
                 </div>
             </div>
 
             <!-- Seamless Electric Cobalt Wipe -->
-            <div class="hero-cobalt-wipe pointer-events-none absolute inset-0 z-30 bg-[#2563EB] opacity-0"></div>
+            <div class="hero-cobalt-wipe pointer-events-none absolute inset-0 z-40 bg-[#2563EB] opacity-0"></div>
         </section>
 
         <!-- ================================================================== -->

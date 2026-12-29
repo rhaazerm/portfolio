@@ -148,12 +148,15 @@ function initScrollChoreography(alpineComponent) {
 
             // ---------------------------------------------------------------
             // SECTION 2: HERO & SCROLL-SCRUBBED 10-PETAL FLOWER ZOOM WIPE
+            // 0% -> 25%: Fade RHAAZERM + VIBE CODER, expand flower to 1.95x center FIRST
+            // 25% -> 48%: Pop 3 wide-spaced pill badges (PROMPT, BUILD, SHIP ✓)
+            // 48% -> 100%: Rotate +360deg and scale flower to 22x full-screen wipe
             // ---------------------------------------------------------------
             const heroTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#hero',
                     start: 'top top',
-                    end: isDesktop ? '+=200%' : '+=135%',
+                    end: isDesktop ? '+=230%' : '+=155%',
                     pin: true,
                     scrub: 1,
                     anticipatePin: 1,
@@ -162,49 +165,49 @@ function initScrollChoreography(alpineComponent) {
             });
 
             heroTl
-                .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0)
-                .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.22, ease: 'power2.in' }, 0.04)
+                .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.2, ease: 'power2.in' }, 0)
+                .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.02)
                 .to(
                     '.hero-flower-wrap',
                     {
-                        y: isDesktop ? '-24vh' : '-20vh',
-                        scale: isDesktop ? 1.2 : 1.08,
-                        rotation: 32,
-                        duration: 0.26,
+                        y: isDesktop ? '-34vh' : '-28vh',
+                        scale: isDesktop ? 1.95 : 1.5,
+                        rotation: 36,
+                        duration: 0.24,
                         ease: 'power2.out',
                     },
                     0
                 )
                 .fromTo(
                     '.hero-badge-prompt',
-                    { scale: 0.45, opacity: 0, rotation: -22, y: 24 },
-                    { scale: 1, opacity: 1, rotation: -10, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
-                    0.14
+                    { scale: 0.5, opacity: 0, rotation: -20, y: 20 },
+                    { scale: 1, opacity: 1, rotation: -10, y: 0, duration: 0.14, ease: 'back.out(1.6)' },
+                    0.22
                 )
                 .fromTo(
                     '.hero-badge-build',
-                    { scale: 0.45, opacity: 0, rotation: 20, y: 24 },
-                    { scale: 1, opacity: 1, rotation: 8, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
-                    0.18
+                    { scale: 0.5, opacity: 0, rotation: 18, y: 20 },
+                    { scale: 1, opacity: 1, rotation: 8, y: 0, duration: 0.14, ease: 'back.out(1.6)' },
+                    0.26
                 )
                 .fromTo(
                     '.hero-badge-ship',
-                    { scale: 0.45, opacity: 0, rotation: -16, y: 24 },
-                    { scale: 1, opacity: 1, rotation: -6, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
-                    0.22
+                    { scale: 0.5, opacity: 0, rotation: -15, y: 20 },
+                    { scale: 1, opacity: 1, rotation: -5, y: 0, duration: 0.14, ease: 'back.out(1.6)' },
+                    0.3
                 )
-                .to('.hero-badge', { opacity: 0, scale: 0.7, duration: 0.14, ease: 'power2.in' }, 0.44)
+                .to('.hero-badge', { opacity: 0, scale: 0.72, duration: 0.12, ease: 'power2.in' }, 0.48)
                 .to(
                     '.hero-flower-wrap',
                     {
-                        rotation: 392,
+                        rotation: 396,
                         scale: isDesktop ? 22 : 18,
-                        duration: 0.56,
+                        duration: 0.52,
                         ease: 'power2.in',
                     },
-                    0.42
+                    0.48
                 )
-                .to('.hero-cobalt-wipe', { opacity: 1, duration: 0.24, ease: 'power1.inOut' }, 0.76);
+                .to('.hero-cobalt-wipe', { opacity: 1, duration: 0.22, ease: 'power1.inOut' }, 0.78);
 
             // ---------------------------------------------------------------
             // SECTION 3: 3-STAGE CONTRAST MANIFESTO SCRUB-REVEAL (PINNED 100VH)
