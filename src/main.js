@@ -21,6 +21,7 @@ import {
     clientNotes,
     budgetOptions,
     timelineOptions,
+    web3FormsConfig,
 } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -553,7 +554,7 @@ Alpine.data('vibePortfolio', () => ({
     // Section 10: Client Notes Carousel
     activeNoteIdx: 0,
 
-    // Section 11: Contact Brief Builder
+    // Section 11: Contact Brief Builder (Web3Forms)
     brief: {
         name: '',
         email: '',
@@ -561,8 +562,12 @@ Alpine.data('vibePortfolio', () => ({
         budget: '$1k–$3k',
         timeline: '1–2 weeks',
     },
+    briefSubmitting: false,
     briefSubmitted: false,
+    briefSuccessMessage: '',
     briefError: '',
+    briefFallbackVisible: false,
+    lastSubmittedBrief: null,
 
     // Section 12: Live WITA Clock
     witaTime: '--:--:--',
@@ -647,18 +652,76 @@ Alpine.data('vibePortfolio', () => ({
         this.activeNoteIdx = (this.activeNoteIdx + 1) % this.clientNotes.length;
     },
 
-    submitBrief() {
-        if (!this.brief.name.trim() || !this.brief.email.trim() || !this.brief.message.trim()) {
+    async submitBrief() {
+        if (this.briefSubmitting) return;
+
+        const name = this.brief.name.trim();
+        const email = this.brief.email.trim();
+        const message = this.brief.message.trim();
+
+        if (!name || !email || !message) {
             this.briefError = 'Please fill in your name, email, and a short project summary.';
+            this.briefFallbackVisible = false;
             return;
         }
+
+        this.briefSubmitting = true;
         this.briefError = '';
-        this.briefSubmitted = true;
-        this.notify('BRIEF PREPARED — READY TO LAUNCH');
+        this.briefSuccessMessage = '';
+        this.briefFallbackVisible = false;
+
+        try {
+            const response = await fetch(web3FormsConfig.endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                    access_key: web3FormsConfig.accessKey,
+                    subject: web3FormsConfig.subject,
+                    from_name: web3FormsConfig.fromName,
+                    name,
+                    email,
+                    budget: this.brief.budget,
+                    timeline: this.brief.timeline,
+                    message,
+                }),
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (response.status === 200 && data.success !== false) {
+                this.lastSubmittedBrief = {
+                    name,
+                    budget: this.brief.budget,
+                    timeline: this.brief.timeline,
+                };
+                this.briefSuccessMessage = "Brief sent! I'll reply to your email within 24 hours.";
+                this.briefSubmitted = true;
+                this.brief.name = '';
+                this.brief.email = '';
+                this.brief.message = '';
+                this.brief.budget = '$1k–$3k';
+                this.brief.timeline = '1–2 weeks';
+                this.notify("BRIEF SENT! I'LL REPLY WITHIN 24H");
+            } else {
+                throw new Error(data.message || `Submission failed (${response.status})`);
+            }
+        } catch (_) {
+            this.briefError = 'Could not send your brief right now. Please email me directly instead:';
+            this.briefFallbackVisible = true;
+            this.notify('NETWORK ERROR — DIRECT EMAIL AVAILABLE');
+        } finally {
+            this.briefSubmitting = false;
+        }
     },
 
     resetBrief() {
         this.briefSubmitted = false;
+        this.briefSuccessMessage = '';
+        this.briefError = '';
+        this.briefFallbackVisible = false;
         this.brief.name = '';
         this.brief.email = '';
         this.brief.message = '';
