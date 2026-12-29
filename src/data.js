@@ -8,36 +8,74 @@
 export const profile = {
     brand: 'RHAAZERM',
     domainPrefix: 'rhaazerm.dev/',
+    fullName: 'Muhammad Rakha Azhar Ramadhani',
     name: 'Rhaazerm',
     initials: 'RZ',
     role: 'Full-Stack Laravel & AI Application Developer',
-    email: 'hello@rhaazerm.dev', // TODO: update to your real email
-    githubUsername: 'rhaazerm',  // TODO: update to your real GitHub username
-    linkedinUrl: 'https://linkedin.com', // TODO: update to your LinkedIn profile URL
-    locationShort: 'Banjarbaru, Indonesia — WITA / UTC+8',
-    locationCaption: 'Based in Indonesia, working worldwide',
-    availability: 'Open for remote & freelance',
+    educationBadge: '11th-Grade Software Engineering (RPL) Student · SMK Telkom Banjarbaru',
+    email: 'rakha.azhar.ramadhani@gmail.com',
+    whatsappDisplay: '+62 821-5854-6587',
+    whatsappUrl: 'https://wa.me/6282158546587',
+    githubUsername: 'rhaazerm',
+    linkedinUrl: 'https://linkedin.com/in/rhaazerm',
+    linkedinDisplay: 'linkedin.com/in/rhaazerm',
+    instagramHandle: '@sirakhaa_',
+    instagramUrl: 'https://instagram.com/sirakhaa_',
+    locationShort: 'Banjarbaru, South Kalimantan, Indonesia (WITA / UTC+8)',
+    locationCaption: 'Banjarbaru, Indonesia — working worldwide',
+    manifestoAuthor: 'Muhammad Rakha (Rhaazerm), Vibe Coder',
+    availability: 'Available for Freelance & MVP Builds',
     portraitImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=80', // TODO: swap with your personal developer portrait URL
     heroIntro:
-        'I pair AI agents with real full-stack Laravel engineering to ship production multimodal & RAG web apps in days, not quarters.',
+        "I'm Muhammad Rakha Azhar Ramadhani (Rhaazerm) — a Software Engineering student at SMK Telkom Banjarbaru building fast, production-ready Laravel & AI web applications for founders and businesses.",
     studioStatement:
-        "I'm a full-stack Laravel & AI developer helping founders and teams turn rough ideas into fast, thoughtful software.",
+        "I'm Muhammad Rakha — a Laravel & AI developer helping founders and businesses turn rough ideas into fast, thoughtful software.",
     summary:
-        'Full-Stack Laravel & AI Application Developer specializing in multimodal Gemini Vision OCR, retrieval-grounded RAG chatbots, asynchronous database queue pipelines, and Sanctum REST APIs built for international remote teams.',
+        'Full-Stack Laravel & AI Application Developer and 11th-Grade Software Engineering (RPL) student at SMK Telkom Banjarbaru. Available for freelance projects and rapid MVP builds—specializing in multimodal Gemini Vision OCR, retrieval-grounded RAG chatbots, asynchronous Laravel queue pipelines, Sanctum REST APIs, and production MySQL schema design.',
     bioLeft: {
         eyebrow: 'Who I am',
         title: 'PROMPT FIRST',
-        body: 'Every build begins with structured prompts, crisp relational schemas, JSON output contracts, and explicit edge cases—before a single component exists. Architecture comes first; boilerplate gets delegated.',
+        body: 'Every build starts with structured AI prompting, clean relational MySQL schema design, strict JSON output contracts, and explicit edge cases—before a single view exists. Architecture comes first; repetitive boilerplate gets delegated.',
     },
     bioRight: {
         eyebrow: 'How I work',
         title: 'SHIP DAILY',
-        body: 'AI agents draft fast while I review, refactor, enforce DB::transaction() integrity, write automated PHPUnit feature tests, and push working live previews every single day.',
+        body: 'I pair fast AI drafting with hands-on debugging, PHP/JS code auditing, atomic DB::transaction() integrity, and automated PHPUnit feature tests so every freelance MVP ships reliably and cleanly.',
+    },
+    cv: {
+        education: {
+            school: 'SMK Telkom Banjarbaru',
+            major: 'Software Engineering (Rekayasa Perangkat Lunak / RPL)',
+            period: 'July 2025 – Expected Graduation May/June 2028',
+            location: 'Banjarbaru, South Kalimantan, Indonesia',
+        },
+        extracurriculars: [
+            {
+                title: 'Paskibraka (School Flag-Hoisting Squad)',
+                detail: 'Built strong discipline, execution precision, and high-trust team coordination.',
+            },
+            {
+                title: 'Basketball Club — SMK Telkom Banjarbaru',
+                detail: 'Active squad member focusing on communication, consistency, and competitive teamwork.',
+            },
+        ],
+        skills: [
+            'Laravel 11 & 12',
+            'PHP 8.2/8.3',
+            'MySQL',
+            'Tailwind CSS',
+            'Vanilla CSS & JS',
+            'Alpine.js',
+            'Google Gemini API (Vision, RAG, Queues)',
+            'REST API (Sanctum)',
+            'Git & GitHub',
+            'Dart & Flutter (Learning)',
+        ],
     },
 };
 
 export const githubUrl = `https://github.com/${profile.githubUsername}`;
-export const repoUrl = (repo) => `${githubUrl}/${repo}`;
+export const repoUrl = (repo) => (repo && repo.startsWith('http') ? repo : `${githubUrl}/${repo}`);
 
 export const navLinks = [
     { id: 'about-stage', label: 'About' },
@@ -74,10 +112,10 @@ export const studioStatementWords = [
 ];
 
 export const metrics = [
-    { value: '5+', label: 'Production Apps', note: 'Standalone Laravel & AI repos' },
-    { value: '48h', label: 'MVP Prototypes', note: 'Spec to interactive build' },
-    { value: 'Laravel 12', label: '+ AI', note: 'Gemini Vision, RAG & Queues' },
-    { value: '100%', label: 'Tested Code', note: 'PHPUnit + Http::fake() suites' },
+    { value: '5+', label: 'Shipped Web Apps', note: '4 AI Micro-SaaS + 1 Retail E-Commerce & POS' },
+    { value: '100%', label: 'Hands-On Debugging', note: 'Audited PHP, JS & MySQL schemas' },
+    { value: 'Laravel 12', label: '+ Gemini AI', note: 'Vision OCR, RAG & Queue Workers' },
+    { value: 'Flutter', label: 'Mobile Ready', note: 'Sanctum REST APIs built for mobile' },
 ];
 
 /**
@@ -422,38 +460,40 @@ export const projects = [
         demoUrl: '',
     },
     {
-        slug: 'pos-inventory-store',
-        repo: 'pos-inventory-store',
+        slug: 'ica-frozen-food',
+        repo: 'ica-frozen-food', // Update if hosted under a team repo slug (or paste full https://github.com/... URL)
         index: '05',
-        displayTitle: 'POS & RETAIL STORE',
-        title: 'POS & Retail Inventory Web Store',
-        category: 'Business Systems · Commerce Operations',
+        displayTitle: 'ICA FROZEN FOOD',
+        title: 'Ica Frozen Food — E-Commerce & Smart POS',
+        subtitle: 'Retail E-Commerce Storefront & Smart POS System',
+        role: 'Frontend UI/UX Architecture & Database Schema Optimization (Collaborative Team Build)',
+        category: 'Retail E-Commerce Storefront & Smart POS System',
         year: '2025',
         stageBg: '#0B0F19',
-        tagline: 'Multi-role cashier point-of-sale web store with atomic stock ledger updates and daily financial reporting.',
+        tagline: 'Collaborative retail storefront & merchant POS featuring live catalog filtering, smart bundles, QRIS/BCA checkout, thermal WhatsApp receipts, and real-time KPI stock alerts.',
         problem:
-            'Retail stores juggling checkout, inventory counts, and daily bookkeeping in disconnected tools suffer from stock drift and slow reconciliation.',
+            'Local frozen food retailers often handle WhatsApp orders, shipping calculations, stock levels, and payment confirmations manually—leading to missed orders, pricing errors, and slow daily reporting.',
         solution:
-            'A unified Laravel 12 business & cashier system where every POS checkout commits order items and stock decrements atomically inside one transaction, paired with role-scoped dashboards and revenue reports.',
+            'Built a unified Laravel 11 customer storefront and merchant POS system. I led the Frontend UI/UX Architecture (pure Vanilla CSS & JS storefront, cart drawer, thermal digital receipt) and Database Schema Optimization (RoleMiddleware & version-controlled MySQL migrations).',
         specs: [
-            { k: 'Roles', v: 'Owner · Admin · Cashier' },
-            { k: 'Ledger', v: 'Real-Time Stock Audit' },
-            { k: 'Checkout', v: 'Atomic Sale + Stock Sync' },
-            { k: 'Stack', v: 'Laravel 12 · MySQL 8' },
+            { k: 'My Role', v: 'Frontend UI/UX & DB Schema' },
+            { k: 'Storefront', v: 'Cart · QRIS/BCA · Thermal Receipt' },
+            { k: 'Merchant POS', v: 'KPI · Stock (+/-) · Excel Export' },
+            { k: 'Stack', v: 'Laravel 11 · Vanilla CSS/JS' },
         ],
-        stack: ['Laravel 12', 'PHP 8.3', 'MySQL 8', 'Blade', 'Tailwind CSS', 'Alpine.js'],
+        stack: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Pure Vanilla CSS', 'Vanilla JS', 'Laravel Breeze'],
         highlights: [
-            'Role-based access separating fast cashier checkout terminals from owner inventory & financial views.',
-            'Atomic checkout transactions ensuring order headers, line items, and stock counts never diverge.',
-            'Immutable stock-in / stock-out movement ledger for clear auditability.',
-            'Daily and periodic financial revenue reporting designed for real-world store operators.',
+            'Customer Storefront: Live search & category filtering, smart bundling packages, dynamic cart drawer with delivery/pickup shipping calculation, instant QRIS & BCA payment verification, and thermal digital receipt generator with WhatsApp order copy.',
+            'Merchant POS & Admin Dashboard: Real-time KPI analytics, best-selling product rankings, one-click stock alerts (+/-), order & payment status tracking, and Excel/report exports.',
+            'Database Engineering: Role-based access control (RoleMiddleware) and clean version-controlled MySQL schema migrations (shipping_fee & column length optimizations).',
+            'Role: Frontend UI/UX Architecture & Database Schema Optimization (Collaborative Team Build).',
         ],
         architecture: [
-            { label: 'Cashier POS Terminal', detail: 'cart · payment · receipt', layer: 'client' },
-            { label: 'Role Access Layer', detail: 'owner · admin · cashier guards', layer: 'service' },
-            { label: 'Checkout Transaction', detail: 'order + items + stock decrement', layer: 'data' },
-            { label: 'Stock Movement Ledger', detail: 'audited inventory history', layer: 'data' },
-            { label: 'Financial Reporting', detail: 'daily sales & margin summaries', layer: 'client' },
+            { label: 'Customer Storefront', detail: 'search · bundles · cart · QRIS/BCA', layer: 'client' },
+            { label: 'RoleMiddleware & Breeze', detail: 'role-based storefront & admin auth', layer: 'service' },
+            { label: 'Merchant POS & KPI', detail: 'stock alerts (+/-) · rankings · Excel', layer: 'client' },
+            { label: 'MySQL Migrations', detail: 'shipping_fee & column tuning', layer: 'data' },
+            { label: 'Digital Thermal Receipt', detail: 'print view + WhatsApp order copy', layer: 'client' },
         ],
         demoUrl: '',
     },
@@ -511,24 +551,24 @@ export const playgroundItems = [
 export const clientNotes = [
     {
         index: '1 of 3',
-        quote: 'Rhaazerm took a two-paragraph rough spec and delivered a working Laravel + Gemini Vision prototype with clean database transactions and PHPUnit tests in under 72 hours. Zero hand-holding required.',
-        author: 'Daniel Lindholm',
-        role: 'Founder, Northstar FinOps · Stockholm (Remote)',
-        tag: 'AI MVP BUILD',
+        quote: 'During our Ica Frozen Food team build, Rakha owned the pure Vanilla CSS/JS storefront, cart drawer, and thermal WhatsApp receipt flow—and stepped in to clean up our MySQL shipping_fee and column-length migrations right before demo day.',
+        author: 'Ica Frozen Food Project Teammate',
+        role: 'Backend & POS Collaborator · SMK Telkom Banjarbaru',
+        tag: 'TEAM COLLABORATION',
     },
     {
         index: '2 of 3',
-        quote: 'Most AI demos break the moment real users touch them. His RAG support bot actually refuses out-of-scope questions, cites exact FAQ chunks, and dropped straight into our marketing site with one script tag.',
-        author: 'Rachel Kowalski',
-        role: 'Head of Product, CloudSync SaaS · Austin, TX',
-        tag: 'RAG & EMBED WIDGET',
+        quote: 'What stands out in Rakha’s AI Micro-SaaS repos isn’t just speed—he isolates Gemini calls inside dedicated Laravel Services, wraps multi-table writes in DB::transaction(), and writes real PHPUnit tests instead of shipping fragile prototypes.',
+        author: 'Peer Code Reviewer',
+        role: 'Full-Stack Laravel Developer Community',
+        tag: 'ARCHITECTURE & CODE AUDIT',
     },
     {
         index: '3 of 3',
-        quote: 'Rare blend of strong Laravel backend discipline and genuine design taste. Our Sanctum API endpoints plugged straight into our Flutter app on the first pass, and the admin dashboard looks like Stripe built it.',
-        author: 'Thomas Vermeer',
-        role: 'Engineering Lead, Verve Commerce · Amsterdam',
-        tag: 'LARAVEL + FLUTTER API',
+        quote: 'Consistently turns rough product ideas into clean, demo-ready Laravel web apps ahead of schedule. Strong debugging discipline across PHP, JavaScript, and MySQL—ready to deliver real freelance MVPs.',
+        author: 'RPL Project Mentor',
+        role: 'Software Engineering (RPL) · SMK Telkom Banjarbaru',
+        tag: 'MENTOR FEEDBACK',
     },
 ];
 

@@ -1,6 +1,24 @@
-# RHAAZERM — Kinetic Neo-Brutalist Vibe Coder Portfolio (Electric Cobalt Edition)
+# Muhammad Rakha Azhar Ramadhani (RHAAZERM) — Developer Portfolio
 
-A scroll-choreographed, 12-section **Neo-Brutalist Swiss Editorial** developer portfolio built with **Vite 6, Tailwind CSS v4, Alpine.js, GSAP + ScrollTrigger, and Lenis** inertial scrolling—styled strictly in **Electric Cobalt (`#2563EB`), Cool Alabaster (`#F6F7F9`), Deep Obsidian (`#0B0F19`), and Soft Ice Blue (`#DBEAFE`)**.
+Personal portfolio of **Muhammad Rakha Azhar Ramadhani (`RHAAZERM`)** — Full-Stack Laravel & AI Application Developer (11th-Grade Software Engineering / RPL Student at **SMK Telkom Banjarbaru**), available for **Freelance Projects & Rapid MVP Builds**.
+
+Built with **Vite 6, Tailwind CSS v4, Alpine.js, GSAP + ScrollTrigger, and Lenis** inertial scrolling in **Electric Cobalt (`#2563EB`), Cool Alabaster (`#F6F7F9`), Deep Obsidian (`#0B0F19`), and Soft Ice Blue (`#DBEAFE`)**.
+
+## Featured Repositories (5 Projects)
+
+1. **AI Receipt & Expense Tracker** (`ai-receipt-tracker`) — Gemini Vision OCR, split-screen verification, Chart.js analytics, CSV export, and Sanctum REST API v1.
+2. **AI Resume & Cover Letter Tailor** (`ai-resume-tailor`) — PDF/TXT extraction, 0–100 ATS match score gauge, missing keyword gaps, and `@media print` PDF export.
+3. **RankDraft AI SEO Blog Generator** (`ai-seo-blog-generator`) — Laravel database queues, 3-second Alpine.js status polling, SEO checklist, and `.md`/`.html` exports.
+4. **DocChat AI RAG Support Chatbot** (`ai-rag-support-chatbot`) — Document chunking pipeline, strictly context-grounded Q&A, public chat page, and `<script>` iframe embed widget.
+5. **Ica Frozen Food — E-Commerce & Smart POS** (`ica-frozen-food`) — Collaborative Laravel 11 retail storefront & smart POS (Role: Frontend UI/UX Architecture & Database Schema Optimization).
+
+## Contact
+
+- **Email:** `rakha.azhar.ramadhani@gmail.com`
+- **WhatsApp:** `+62 821-5854-6587` (`https://wa.me/6282158546587`)
+- **GitHub:** `https://github.com/rhaazerm`
+- **LinkedIn:** `https://linkedin.com/in/rhaazerm`
+- **Instagram:** `@sirakhaa_` (`https://instagram.com/sirakhaa_`)
 
 ---
 
@@ -15,7 +33,7 @@ A scroll-choreographed, 12-section **Neo-Brutalist Swiss Editorial** developer p
 7. **Studio Statement, Kinetic Striped `V-I-B-E` Grid & Infinite Marquee:** 4 modular blocks with scroll-scrubbed horizontal stripe layers above a seamless infinite tech marquee ticker.
 8. **Interactive Project Showcase Stage (`01 of 05` to `05 of 05`):** Oversized switcher list with a **45° diamond `clip-path` wipe transition**, live system architecture strip, GitHub links, and slide-over **Architecture Case Study Drawer** for all 5 Laravel & AI systems.
 9. **`PLAYGROUND` Bento Grid:** 2-row asymmetric Bento grid showcasing mini-tools, experiments, and the bold `#2563EB` `PROMPT LESS. SHIP MORE.` card.
-10. **`CLIENT NOTES` Carousel & Giant Split Watermark:** Interactive `1 of 3` endorsement carousel above the oversized `CLIENT` [badge] `NOTES` watermark.
+10. **`PEER & COLLABORATOR NOTES` Carousel & Giant Split Watermark:** Interactive `1 of 3` review carousel above the oversized `PEER` [badge] `NOTES` watermark.
 11. **Interactive Contact Brief Builder (`LET'S VIBE SOMETHING REAL!`):** Brutalist `TELL ME ABOUT IT` form with selectable Budget & Timeline pills, instant confirmation + `mailto:` launch, email copy, and printable Resume/CV modal.
 12. **Giant Editorial Footer with Live WITA Clock:** Live ticking `Asia/Makassar` (`WITA / UTC+8`) clock, `Back to top ↑` button, edge-to-edge giant `RHAAZERM` display wordmark, and solid `#2563EB` copyright bar.
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RHAAZERM — Vibe Coder &amp; Full-Stack Laravel AI Developer</title>
-    <meta name="description" content="Kinetic Neo-Brutalist Swiss Editorial portfolio of Rhaazerm — Full-Stack Laravel 12 &amp; Gemini AI Application Developer." />
+    <title>Muhammad Rakha Azhar Ramadhani (RHAAZERM) — Full-Stack Laravel &amp; AI Developer</title>
+    <meta name="description" content="Portfolio of Muhammad Rakha Azhar Ramadhani (Rhaazerm) — Full-Stack Laravel &amp; AI Application Developer available for freelance projects and rapid MVP builds." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,10 +49,10 @@
             <div class="flex items-center justify-end gap-2">
                 <button type="button"
                         @click="copyEmail()"
-                        title="Click to copy direct email"
-                        class="pointer-events-auto hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
-                    <span x-text="profile.email"></span>
+                        :title="'Click to copy ' + profile.email"
+                        class="pointer-events-auto hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer max-w-[195px] xl:max-w-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] shrink-0"></span>
+                    <span class="truncate" x-text="profile.email"></span>
                 </button>
 
                 <button type="button"
@@ -128,8 +128,8 @@
 
             <!-- Bottom-Left Oversized VIBE CODER Headline -->
             <div class="hero-bottom-meta absolute bottom-16 md:bottom-20 left-8 md:left-12 z-20 pointer-events-none">
-                <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/75 mb-2.5">
-                    LARAVEL 12 · MULTIMODAL AI
+                <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2.5">
+                    AVAILABLE FOR FREELANCE &amp; MVP BUILDS
                 </p>
                 <div class="font-display uppercase text-6xl sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col">
                     <span class="text-white">VIBE</span>
@@ -207,7 +207,7 @@
             </div>
 
             <div class="max-w-7xl w-full mx-auto pt-5 border-t border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-[#DBEAFE]">
-                <span>Rhaazerm, vibe coder</span>
+                <span x-text="profile.manifestoAuthor"></span>
                 <span x-text="profile.locationCaption"></span>
             </div>
         </section>
@@ -473,9 +473,9 @@
                         <div class="rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-5 sm:p-6 brutal-shadow-sm space-y-2">
                             <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#2563EB]">
                                 <span>rhaazerm.dev</span>
-                                <span>● ONLINE</span>
+                                <span>● FREELANCE OPEN</span>
                             </div>
-                            <p class="font-display text-2xl sm:text-3xl uppercase text-[#0B0F19]">INDEPENDENT AI &amp; LARAVEL STUDIO</p>
+                            <p class="font-display text-2xl sm:text-3xl uppercase text-[#0B0F19]">AVAILABLE FOR FREELANCE &amp; MVP BUILDS</p>
                             <p class="font-mono text-[11px] text-[#0B0F19]/75">Scroll to morph V-I-B-E &rarr; C-O-D-E</p>
                         </div>
                     </div>
@@ -590,6 +590,9 @@
 
                             <div>
                                 <h3 class="font-display uppercase text-3xl sm:text-4xl text-[#0B0F19]" x-text="activeProject.title"></h3>
+                                <p x-show="activeProject.role"
+                                   class="mt-1 font-mono text-[11px] font-semibold text-[#2563EB]"
+                                   x-text="'Role: ' + activeProject.role"></p>
                                 <p class="mt-2 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="activeProject.tagline"></p>
                             </div>
 
@@ -710,14 +713,14 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 10. CLIENT NOTES CAROUSEL & GIANT SPLIT WATERMARK (100VH)          -->
+        <!-- 10. PEER & COLLABORATOR NOTES CAROUSEL & SPLIT WATERMARK (100VH)   -->
         <!-- ================================================================== -->
         <section class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 md:py-28 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
                 <div class="py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // WHAT CLIENTS SAY</p>
-                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">CLIENT NOTES</h2>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // COLLABORATION &amp; CODE REVIEWS</p>
+                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">PEER &amp; COLLABORATOR NOTES</h2>
                     </div>
 
                     <div class="flex items-center gap-3.5 py-2">
@@ -749,7 +752,7 @@
                 </div>
 
                 <div class="pt-6 flex items-center justify-center gap-4 sm:gap-8 select-none overflow-hidden">
-                    <span class="font-display uppercase text-[clamp(3.2rem,11vw,9.5rem)] text-[#0B0F19]/[0.09] leading-none">CLIENT</span>
+                    <span class="font-display uppercase text-[clamp(3.2rem,11vw,9.5rem)] text-[#0B0F19]/[0.09] leading-none">PEER</span>
                     <div class="shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-2xl rotate-45 border-2 border-[#2563EB] bg-[#0B0F19] flex items-center justify-center">
                         <span class="-rotate-45 font-display text-xl sm:text-3xl text-[#DBEAFE]" x-text="profile.initials"></span>
                     </div>
@@ -789,7 +792,7 @@
                             <circle cx="120" cy="120" r="10" fill="#0B0F19" />
                         </svg>
                         <div class="space-y-1">
-                            <p class="font-mono text-xs font-bold uppercase text-[#0B0F19]">DIRECT RESPONSE IN &lt;24H</p>
+                            <p class="font-mono text-xs font-bold uppercase text-[#0B0F19]" x-text="profile.availability"></p>
                             <p class="text-xs text-[#0B0F19]/70" x-text="profile.locationShort"></p>
                         </div>
                     </div>
@@ -797,17 +800,29 @@
                     <div class="space-y-3 pt-2">
                         <button type="button"
                                 @click="copyEmail()"
-                                class="w-full sm:w-auto inline-flex items-center justify-between gap-3 px-5 py-3 rounded-xl border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] font-mono text-sm font-semibold text-[#0B0F19] transition cursor-pointer">
-                            <span x-text="profile.email"></span>
-                            <span class="text-xs text-[#2563EB]">COPY</span>
+                                class="w-full sm:w-auto inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] font-mono text-xs sm:text-sm font-semibold text-[#0B0F19] transition cursor-pointer">
+                            <span class="truncate" x-text="profile.email"></span>
+                            <span class="text-xs text-[#2563EB] shrink-0">COPY</span>
                         </button>
 
-                        <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a :href="profile.whatsappUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border-2 border-[#0B0F19] bg-[#DBEAFE] hover:bg-[#2563EB] hover:text-white text-[#0B0F19] font-mono text-xs font-semibold transition">
+                                WhatsApp: <span x-text="profile.whatsappDisplay"></span> &nearr;
+                            </a>
                             <button type="button"
                                     @click="openCv()"
                                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B0F19] hover:bg-[#2563EB] text-white font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
                                 View Resume / CV &nearr;
                             </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-[#0B0F19]/75">
+                            <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] underline underline-offset-4">GitHub</a>
+                            <a :href="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] underline underline-offset-4">LinkedIn</a>
+                            <a :href="profile.instagramUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] underline underline-offset-4">Instagram (<span x-text="profile.instagramHandle"></span>)</a>
                         </div>
                     </div>
                 </div>
@@ -846,7 +861,7 @@
                                       rows="4"
                                       x-model="brief.message"
                                       required
-                                      placeholder="Tell me about the product, Laravel/AI features, or remote engineering role..."
+                                      placeholder="Tell me about your SaaS MVP, business web app, or Laravel + AI feature..."
                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-3 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition"></textarea>
                         </div>
 
@@ -929,8 +944,14 @@
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Say hi</p>
                 <button type="button"
                         @click="copyEmail()"
-                        class="block font-semibold text-base text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer"
+                        class="block font-semibold text-sm text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer break-all text-left"
                         x-text="profile.email"></button>
+                <a :href="profile.whatsappUrl"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="block font-mono text-xs text-[#0B0F19]/75 hover:text-[#2563EB] transition">
+                    WhatsApp · <span x-text="profile.whatsappDisplay"></span>
+                </a>
                 <button type="button"
                         @click="openCv()"
                         class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
@@ -981,11 +1002,15 @@
         <!-- Solid Electric Cobalt Bottom Copyright Bar -->
         <div class="bg-[#2563EB] text-white border-t-2 border-[#0B0F19]">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs">
-                <p>&copy; <span x-text="year"></span> Rhaazerm &mdash; Vibe coded with care</p>
-                <div class="flex items-center gap-3">
+                <p>&copy; <span x-text="year"></span> Muhammad Rakha Azhar Ramadhani (Rhaazerm) &mdash; Built with Laravel &amp; AI discipline</p>
+                <div class="flex flex-wrap items-center gap-3">
                     <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
                     <span aria-hidden="true">&bull;</span>
                     <a :href="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a :href="profile.instagramUrl" target="_blank" rel="noopener noreferrer" class="hover:underline" x-text="profile.instagramHandle"></a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a :href="profile.whatsappUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -1029,6 +1054,13 @@
                     </div>
 
                     <div class="p-6 sm:p-7 space-y-7 flex-1">
+                        <template x-if="drawerProject.role">
+                            <div class="rounded-xl border-2 border-[#2563EB] bg-[#DBEAFE]/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB]">My Specific Role</span>
+                                <span class="text-xs font-bold text-[#0B0F19]" x-text="drawerProject.role"></span>
+                            </div>
+                        </template>
+
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#2563EB]">System Architecture Flow</p>
@@ -1154,30 +1186,54 @@
             <div id="cv-sheet" class="p-7 sm:p-10 overflow-y-auto space-y-6">
                 <div class="pb-5 border-b-2 border-[#0B0F19] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                     <div>
-                        <h2 class="font-display text-4xl uppercase tracking-wide text-[#0B0F19]" x-text="profile.brand"></h2>
-                        <p class="text-sm font-semibold text-[#2563EB] mt-0.5" x-text="profile.role"></p>
+                        <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-[#0B0F19] leading-tight" x-text="profile.fullName"></h2>
+                        <p class="text-sm font-semibold text-[#2563EB] mt-1">Full-Stack Laravel &amp; AI Web Developer &middot; <span class="font-mono text-xs text-[#0B0F19]" x-text="profile.brand"></span></p>
+                        <p class="font-mono text-[11px] text-[#0B0F19]/65 mt-0.5" x-text="profile.locationShort"></p>
                     </div>
-                    <div class="font-mono text-[11px] text-[#0B0F19]/75 sm:text-right space-y-0.5">
+                    <div class="font-mono text-[11px] text-[#0B0F19]/80 sm:text-right space-y-0.5 shrink-0">
                         <p x-text="profile.email"></p>
+                        <p x-text="profile.whatsappDisplay"></p>
                         <p x-text="githubUrl.replace('https://', '')"></p>
-                        <p x-text="profile.locationShort"></p>
+                        <p x-text="profile.linkedinDisplay"></p>
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Summary</h3>
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Profile</h3>
                     <p class="text-sm text-[#0B0F19]/85 leading-relaxed" x-text="profile.summary"></p>
                 </div>
 
-                <div>
-                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Core Stack</h3>
-                    <p class="text-xs sm:text-sm text-[#0B0F19]/85 leading-relaxed">
-                        Laravel 12, PHP 8.3, MySQL 8, Laravel Sanctum REST APIs, Laravel Database/Redis Queues, Google Gemini Vision &amp; RAG APIs, Tailwind CSS, Alpine.js, React, Flutter API Integration, PHPUnit Feature Testing, Git/GitHub Actions.
-                    </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Education</h3>
+                        <p class="text-sm font-bold text-[#0B0F19]" x-text="profile.cv.education.school"></p>
+                        <p class="text-xs font-medium text-[#0B0F19]/85" x-text="profile.cv.education.major"></p>
+                        <p class="font-mono text-[11px] text-[#0B0F19]/65 mt-0.5" x-text="profile.cv.education.period"></p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Extracurricular &amp; Leadership</h3>
+                        <ul class="space-y-1.5">
+                            <template x-for="act in profile.cv.extracurriculars" :key="act.title">
+                                <li class="text-xs text-[#0B0F19]/85 leading-relaxed">
+                                    <strong class="text-[#0B0F19]" x-text="act.title"></strong> — <span x-text="act.detail"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
                 </div>
 
                 <div>
-                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-3">Production Case Studies</h3>
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">Technical Skills</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <template x-for="skill in profile.cv.skills" :key="skill">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-[#0B0F19]/20 bg-[#F6F7F9] text-[#0B0F19]" x-text="skill"></span>
+                        </template>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] mb-3">Selected Projects (5 Repositories)</h3>
                     <div class="space-y-4">
                         <template x-for="project in projects" :key="project.slug">
                             <div class="space-y-1">
@@ -1185,6 +1241,7 @@
                                     <h4 class="text-sm font-bold text-[#0B0F19]" x-text="project.title"></h4>
                                     <span class="font-mono text-[11px] text-[#0B0F19]/60 tabular-nums" x-text="project.year"></span>
                                 </div>
+                                <p x-show="project.role" class="font-mono text-[10px] font-semibold text-[#0B0F19]/70" x-text="'Role: ' + project.role"></p>
                                 <p class="text-xs text-[#0B0F19]/80 leading-relaxed" x-text="project.solution"></p>
                                 <p class="font-mono text-[11px] text-[#2563EB]" x-text="project.stack.join(' · ')"></p>
                             </div>
