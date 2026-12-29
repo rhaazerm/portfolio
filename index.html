@@ -15,26 +15,25 @@
       @keydown.escape.window="closeAll()">
 
     <!-- ====================================================================== -->
-    <!-- 0. SPLIT-TEXT & 3-FRAME RAPID-FLIP PRELOADER OVERLAY (GSAP INTRO)      -->
+    <!-- 0. SPLIT-TEXT & 6-FRAME RAPID-FLIP PRELOADER OVERLAY (GSAP INTRO)      -->
     <!-- ====================================================================== -->
     <div id="preloader"
          class="fixed inset-0 z-[9999] bg-[#F6F7F9] text-[#0B0F19] overflow-hidden flex items-center justify-center select-none"
          aria-label="Loading portfolio">
-        <!-- Expanding Center Image Box (Opens Between RHAA & ZERM -> Expands to 100vw x 100vh) -->
+        <!-- Expanding Center Image Box (Opens to w-44 h-28 / md:w-64 md:h-36 -> Expands to 100vw x 100vh) -->
         <div id="preloader-box"
              class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-0 h-0 opacity-0 rounded-xl overflow-hidden bg-[#0B0F19]">
-            <img :src="preloaderImages[0].src"
-                 :alt="preloaderImages[0].alt"
-                 loading="eager"
-                 class="preloader-img preloader-img-1 absolute inset-0 w-full h-full object-cover object-center" />
-            <img :src="preloaderImages[1].src"
-                 :alt="preloaderImages[1].alt"
-                 loading="eager"
-                 class="preloader-img preloader-img-2 absolute inset-0 w-full h-full object-cover object-center opacity-0" />
-            <!-- Frame 3: Exact dark-tinted developer workspace matching Hero backdrop -->
-            <div class="preloader-img preloader-img-3 absolute inset-0 w-full h-full opacity-0">
-                <img :src="preloaderImages[2].src"
-                     :alt="preloaderImages[2].alt"
+            <template x-for="(img, idx) in preloaderImages.slice(0, -1)" :key="img.src">
+                <img :src="img.src"
+                     :alt="img.alt"
+                     loading="eager"
+                     :class="idx === 0 ? 'opacity-100' : 'opacity-0'"
+                     class="preloader-frame absolute inset-0 w-full h-full object-cover object-center" />
+            </template>
+            <!-- Frame 6 (Final): Exact dark-tinted developer workspace matching Hero backdrop -->
+            <div class="preloader-frame preloader-frame-final absolute inset-0 w-full h-full opacity-0">
+                <img :src="preloaderImages[preloaderImages.length - 1].src"
+                     :alt="preloaderImages[preloaderImages.length - 1].alt"
                      loading="eager"
                      class="w-full h-full object-cover object-center opacity-25" />
                 <div class="absolute inset-0 swiss-grid-dark pointer-events-none"></div>
@@ -43,10 +42,10 @@
             </div>
         </div>
 
-        <!-- Split Condensed Brand Title: RHAA | ZERM -->
+        <!-- Oversized Split Condensed Brand Title: RHAA | [Box] | ZERM -->
         <div class="relative z-20 flex items-center justify-center pointer-events-none">
-            <span class="preloader-left font-display uppercase text-[#2563EB] text-[clamp(3.4rem,10.5vw,9.2rem)] leading-none tracking-tight inline-block">RHAA</span>
-            <span class="preloader-right font-display uppercase text-[#2563EB] text-[clamp(3.4rem,10.5vw,9.2rem)] leading-none tracking-tight inline-block">ZERM</span>
+            <span class="preloader-left font-display uppercase text-[#2563EB] text-7xl sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">RHAA</span>
+            <span class="preloader-right font-display uppercase text-[#2563EB] text-7xl sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">ZERM</span>
         </div>
 
         <!-- Subtle Bottom Status Label -->
@@ -137,8 +136,8 @@
         <!-- 2. HERO SECTION & SCROLL-SCRUBBED FLOWER ZOOM TRANSITION (100VH)   -->
         <!-- ================================================================== -->
         <section id="hero" class="relative h-screen w-full bg-[#0B0F19] text-[#F6F7F9] overflow-hidden select-none">
-            <!-- Matching Dark-Tinted Developer Workspace Photo (Seamless Match with Preloader Frame 3) -->
-            <img :src="preloaderImages[2].src"
+            <!-- Matching Dark-Tinted Developer Workspace Photo (Seamless Match with Final Preloader Frame) -->
+            <img :src="preloaderImages[preloaderImages.length - 1].src"
                  alt=""
                  aria-hidden="true"
                  loading="eager"

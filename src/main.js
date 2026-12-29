@@ -53,9 +53,15 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
     if (lenisInstance) lenisInstance.stop();
 
     const isDesktop = window.innerWidth >= 768;
-    const boxW = isDesktop ? 280 : 148;
-    const boxH = isDesktop ? 190 : 104;
-    const splitShift = isDesktop ? boxW / 2 + 24 : boxW / 2 + 12;
+    // Matches w-44 h-28 (176x112) on mobile and md:w-64 md:h-36 (256x144) on desktop
+    // so oversized RHAA / ZERM letters stand slightly taller than the center image box
+    const boxW = isDesktop ? 256 : 176;
+    const boxH = isDesktop ? 144 : 112;
+    const splitShift = isDesktop ? boxW / 2 + 20 : boxW / 2 + 12;
+
+    const frames = gsap.utils.toArray('#preloader-box .preloader-frame');
+    const frameInterval = 0.12; // 120ms rapid flipbook cadence per frame
+    const flipStart = 0.72;
 
     const introTl = gsap.timeline({
         onComplete: () => {
@@ -64,62 +70,66 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
         },
     });
 
-    // 0.0s -> 0.3s: Hold seamless centered RHAAZERM
-    // 0.3s -> 0.8s: Split RHAA left & ZERM right + open rounded center box
+    // 0.0s -> 0.28s: Hold seamless centered RHAAZERM
+    // 0.28s -> 0.72s: Split RHAA left & ZERM right + open compact rounded center box
     introTl
         .to(
             '.preloader-left',
-            { x: -splitShift, duration: 0.5, ease: 'power3.inOut' },
-            0.3
+            { x: -splitShift, duration: 0.44, ease: 'power3.inOut' },
+            0.28
         )
         .to(
             '.preloader-right',
-            { x: splitShift, duration: 0.5, ease: 'power3.inOut' },
-            0.3
+            { x: splitShift, duration: 0.44, ease: 'power3.inOut' },
+            0.28
         )
         .fromTo(
             '#preloader-box',
             { width: 0, height: 0, opacity: 0, borderRadius: '12px' },
-            { width: `${boxW}px`, height: `${boxH}px`, opacity: 1, borderRadius: '12px', duration: 0.5, ease: 'power3.inOut' },
-            0.3
+            { width: `${boxW}px`, height: `${boxH}px`, opacity: 1, borderRadius: '12px', duration: 0.44, ease: 'power3.inOut' },
+            0.28
         )
         .call(
             () => {
                 alpineComponent.preloaderStatus = 'Warming up the prompts...';
             },
             null,
-            0.55
-        )
-        // 0.8s -> 1.5s: 3-frame rapid workspace image flip (~230ms cadence)
-        .to('.preloader-img-1', { opacity: 0, duration: 0.06, ease: 'none' }, 0.86)
-        .fromTo(
-            '.preloader-img-2',
-            { opacity: 0, scale: 1.06 },
-            { opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out' },
-            0.86
-        )
-        .to('.preloader-img-2', { opacity: 0, duration: 0.06, ease: 'none' }, 1.12)
-        .fromTo(
-            '.preloader-img-3',
-            { opacity: 0, scale: 1.06 },
-            { opacity: 1, scale: 1, duration: 0.16, ease: 'power2.out' },
-            1.12
-        )
-        // 1.5s -> 2.1s: Expand Frame 3 to 100vw x 100vh + fade split text & overlay into Hero
+            0.52
+        );
+
+    // 0.72s -> 1.44s: Rapid 6-frame flipbook swap (~120ms per image)
+    frames.forEach((frameEl, idx) => {
+        if (idx === 0) return;
+        const swapTime = flipStart + idx * frameInterval;
+        const prevFrame = frames[idx - 1];
+        introTl
+            .set(prevFrame, { opacity: 0 }, swapTime)
+            .fromTo(
+                frameEl,
+                { opacity: 0, scale: 1.05 },
+                { opacity: 1, scale: 1, duration: 0.08, ease: 'power2.out' },
+                swapTime
+            );
+    });
+
+    // Expand final 6th frame smoothly to full viewport (100vw x 100vh) into live Hero
+    const expandStart = flipStart + frames.length * frameInterval + 0.06;
+
+    introTl
         .to(
             '.preloader-left',
-            { x: -(splitShift + 90), opacity: 0, duration: 0.34, ease: 'power2.in' },
-            1.46
+            { x: -(splitShift + 96), opacity: 0, duration: 0.3, ease: 'power2.in' },
+            expandStart - 0.04
         )
         .to(
             '.preloader-right',
-            { x: splitShift + 90, opacity: 0, duration: 0.34, ease: 'power2.in' },
-            1.46
+            { x: splitShift + 96, opacity: 0, duration: 0.3, ease: 'power2.in' },
+            expandStart - 0.04
         )
         .to(
             '.preloader-status',
-            { opacity: 0, y: 10, duration: 0.24, ease: 'power2.in' },
-            1.46
+            { opacity: 0, y: 10, duration: 0.22, ease: 'power2.in' },
+            expandStart - 0.04
         )
         .to(
             '#preloader-box',
@@ -127,19 +137,19 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
                 width: '100vw',
                 height: '100vh',
                 borderRadius: '0px',
-                duration: 0.56,
+                duration: 0.54,
                 ease: 'power3.inOut',
             },
-            1.5
+            expandStart
         )
         .to(
             '#preloader',
             {
                 autoAlpha: 0,
-                duration: 0.28,
+                duration: 0.26,
                 ease: 'power2.out',
             },
-            1.96
+            expandStart + 0.44
         );
 }
 

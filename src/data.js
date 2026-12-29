@@ -84,14 +84,27 @@ export const navLinks = [
     { id: 'contact', label: 'Contact' },
 ];
 
+// 6-frame rapid-flip preloader sequence (Frame 6 automatically matches the Hero backdrop)
 export const preloaderImages = [
     {
-        src: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80',
+        src: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80',
         alt: 'Full-stack code editor workspace',
     },
     {
-        src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80',
-        alt: 'Developer laptop coding session',
+        src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80',
+        alt: 'Minimal developer laptop workstation',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+        alt: 'Systems engineering and hardware architecture',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80',
+        alt: 'Structured AI data streams and terminal UI',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80',
+        alt: 'Web application deployment workspace',
     },
     {
         src: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1800&q=80',
