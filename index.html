@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RHAAZERM — Vibe Coder &amp; Full-Stack Laravel AI Engineer</title>
-    <meta name="description" content="I pair AI agents with real full-stack Laravel engineering to ship production multimodal and RAG web apps in days, not quarters." />
+    <title>RHAAZERM — Vibe Coder &amp; Full-Stack Laravel AI Developer</title>
+    <meta name="description" content="Kinetic Neo-Brutalist Swiss Editorial portfolio of Rhaazerm — Full-Stack Laravel 12 &amp; Gemini AI Application Developer." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,11 +15,11 @@
       @keydown.escape.window="closeAll()">
 
     <!-- ====================================================================== -->
-    <!-- 1. TOP FIXED EDITORIAL NAVBAR                                          -->
+    <!-- 1. FLOATING EDITORIAL NAVBAR                                           -->
     <!-- ====================================================================== -->
     <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
-        <div class="pointer-events-auto max-w-7xl mx-auto rounded-full border-2 border-[#0B0F19] bg-[#F6F7F9]/92 backdrop-blur-md px-3 sm:px-5 h-14 flex items-center justify-between gap-3 brutal-shadow-sm">
-            <!-- Brand Logo Badge + Email Copy Pill -->
+        <div class="pointer-events-auto max-w-7xl mx-auto rounded-full border-2 border-[#0B0F19] bg-[#F6F7F9]/92 backdrop-blur-md px-3 sm:px-5 h-14 flex items-center justify-between gap-2 brutal-shadow-sm">
+            <!-- Brand + Email Copy Pill -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <a href="#hero" class="inline-flex items-center gap-2 shrink-0 group">
                     <span class="w-8 h-8 rounded-full bg-[#0B0F19] text-[#F6F7F9] font-display text-sm tracking-wider flex items-center justify-center group-hover:bg-[#2563EB] transition"
@@ -30,41 +30,39 @@
                 <button type="button"
                         @click="copyEmail()"
                         title="Click to copy email"
-                        class="hidden lg:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DBEAFE] border border-[#2563EB]/30 hover:border-[#2563EB] text-[11px] font-mono font-medium text-[#0B0F19] transition cursor-pointer">
+                        class="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DBEAFE] border border-[#2563EB]/35 hover:border-[#2563EB] text-[11px] font-mono font-medium text-[#0B0F19] transition cursor-pointer">
                     <span class="relative flex h-2 w-2">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2563EB]"></span>
                     </span>
                     <span x-text="profile.availability"></span>
-                    <span class="text-[#2563EB] font-semibold">· Copy Email</span>
                 </button>
             </div>
 
-            <!-- Section Links -->
-            <nav class="hidden md:flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[#0B0F19]/75">
-                <a href="#about" class="px-3 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">About</a>
-                <a href="#workflow" class="px-3 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Workflow</a>
-                <a href="#projects" class="px-3 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Projects</a>
-                <a href="#contact" class="px-3 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Contact</a>
+            <!-- Anchor Links -->
+            <nav class="hidden md:flex items-center gap-0.5 font-mono text-[11px] uppercase tracking-wider text-[#0B0F19]/80">
+                <a href="#about-stage" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">About</a>
+                <a href="#workflow" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Workflow</a>
+                <a href="#projects" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Projects</a>
+                <a href="#playground" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Playground</a>
+                <a href="#contact" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Contact</a>
             </nav>
 
-            <!-- Actions -->
+            <!-- CTA + Mobile Trigger -->
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button"
                         @click="openCv()"
-                        class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#0B0F19]/25 hover:border-[#0B0F19] bg-white text-xs font-mono font-semibold text-[#0B0F19] transition cursor-pointer">
+                        class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#0B0F19]/25 hover:border-[#0B0F19] bg-white text-[11px] font-mono font-semibold text-[#0B0F19] transition cursor-pointer">
                     CV
                 </button>
-
                 <a href="#contact"
-                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white text-xs font-mono font-semibold uppercase tracking-wider transition">
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white text-[11px] font-mono font-semibold uppercase tracking-wider transition">
                     Let&rsquo;s Build
                     <span aria-hidden="true">&nearr;</span>
                 </a>
-
                 <button type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
-                        aria-label="Toggle navigation"
+                        aria-label="Toggle menu"
                         class="md:hidden w-9 h-9 rounded-full border border-[#0B0F19]/25 bg-white flex items-center justify-center text-[#0B0F19]">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -74,553 +72,457 @@
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
+        <!-- Mobile Menu -->
         <div x-show="mobileMenuOpen"
              x-cloak
              x-transition
-             class="pointer-events-auto md:hidden mt-2 max-w-7xl mx-auto rounded-2xl border-2 border-[#0B0F19] bg-[#F6F7F9] p-4 brutal-shadow-sm space-y-2 font-mono text-xs uppercase tracking-wider">
-            <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">01 / About</a>
-            <a href="#workflow" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">02 / Workflow</a>
-            <a href="#projects" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">03 / Projects</a>
-            <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">04 / Contact</a>
-            <div class="pt-2 border-t border-[#0B0F19]/15 flex items-center gap-2">
-                <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex-1 py-2 px-3 rounded-lg bg-[#DBEAFE] text-[#0B0F19] font-semibold">Copy Email</button>
-                <button type="button" @click="openCv()" class="py-2 px-4 rounded-lg bg-[#0B0F19] text-white font-semibold">CV</button>
+             class="pointer-events-auto md:hidden mt-2 max-w-7xl mx-auto rounded-2xl border-2 border-[#0B0F19] bg-[#F6F7F9] p-4 brutal-shadow-sm space-y-1.5 font-mono text-xs uppercase tracking-wider">
+            <a href="#about-stage" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">About</a>
+            <a href="#workflow" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Workflow</a>
+            <a href="#projects" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Projects</a>
+            <a href="#playground" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Playground</a>
+            <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Contact</a>
+            <div class="pt-2 border-t border-[#0B0F19]/15 flex gap-2">
+                <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex-1 py-2 rounded-lg bg-[#DBEAFE] text-[#0B0F19] font-semibold">Copy Email</button>
+                <button type="button" @click="openCv()" class="px-4 py-2 rounded-lg bg-[#0B0F19] text-white font-semibold">CV</button>
             </div>
         </div>
     </header>
 
     <main>
         <!-- ================================================================== -->
-        <!-- 2. HERO SECTION — OVERSIZED DISPLAY TYPE + 3D INTERACTIVE TILT     -->
+        <!-- 2. HERO SECTION & SCROLL-SCRUBBED FLOWER ZOOM TRANSITION           -->
         <!-- ================================================================== -->
-        <section id="hero" class="relative min-h-screen swiss-grid-bg border-b-2 border-[#0B0F19] pt-24 pb-16 sm:pt-28 sm:pb-20 flex flex-col justify-between overflow-hidden">
-            <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between gap-10">
-                <!-- Top Swiss Metadata Row -->
-                <div class="hero-stagger flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-[#0B0F19]/70 border-b border-[#0B0F19]/15 pb-4">
-                    <span class="inline-flex items-center gap-2">
-                        <span class="w-2 h-2 bg-[#2563EB] inline-block"></span>
-                        <span x-text="profile.studioTag"></span>
-                    </span>
-                    <span x-text="profile.location"></span>
-                    <span class="hidden sm:inline tabular-nums">PORTFOLIO EDITION // 2026</span>
+        <section id="hero" class="relative h-screen w-full bg-[#0B0F19] text-[#F6F7F9] overflow-hidden select-none">
+            <!-- Dark-Tinted Developer Workspace Architectural Backdrop -->
+            <div class="absolute inset-0 swiss-grid-dark pointer-events-none"></div>
+            <div class="absolute inset-0 pointer-events-none"
+                 style="background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.22), rgba(11, 15, 25, 0.92) 68%);"></div>
+
+            <!-- Subtle Atmospheric Workspace Code Wireframe Silhouette -->
+            <svg class="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <rect x="70" y="130" width="440" height="290" rx="14" stroke="#DBEAFE" stroke-width="1.2" />
+                <line x1="70" y1="168" x2="510" y2="168" stroke="#DBEAFE" stroke-width="1" />
+                <rect x="96" y="192" width="180" height="10" rx="4" fill="#2563EB" />
+                <rect x="96" y="216" width="310" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.5" />
+                <rect x="96" y="236" width="260" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.35" />
+                <rect x="96" y="256" width="340" height="8" rx="4" fill="#2563EB" fill-opacity="0.7" />
+                <rect x="96" y="286" width="210" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.4" />
+                <rect x="96" y="306" width="290" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.3" />
+                <rect x="930" y="170" width="440" height="260" rx="14" stroke="#DBEAFE" stroke-width="1.2" />
+                <line x1="930" y1="208" x2="1370" y2="208" stroke="#DBEAFE" stroke-width="1" />
+                <rect x="956" y="232" width="160" height="72" rx="8" stroke="#2563EB" stroke-width="1.5" />
+                <rect x="1136" y="232" width="206" height="72" rx="8" stroke="#DBEAFE" stroke-width="1" />
+                <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
+            </svg>
+
+            <!-- Hero Layout Container -->
+            <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pb-10 flex flex-col justify-between">
+                <!-- Giant Top Condensed Display Title -->
+                <div class="hero-brand-top text-center pt-2 sm:pt-4">
+                    <h1 class="font-display uppercase text-[#2563EB] text-[clamp(4.4rem,16.5vw,14.5rem)] leading-[0.84] tracking-tight">
+                        RHAAZERM
+                    </h1>
                 </div>
 
-                <!-- Giant Layered Display Headline + Central 3D Perspective Card -->
-                <div class="relative my-auto py-4 sm:py-8">
-                    <!-- Oversized Background Display Type -->
-                    <div class="hero-wordmark-parallax select-none pointer-events-none text-center">
-                        <h1 class="hero-stagger font-display uppercase text-[#0B0F19] text-[clamp(4.4rem,15.5vw,13.5rem)] leading-[0.86] tracking-tight">
-                            RHAAZERM
-                        </h1>
-                        <p class="hero-stagger font-display uppercase text-transparent text-[clamp(3.6rem,12.5vw,10.8rem)] leading-[0.88] tracking-tight"
-                           style="-webkit-text-stroke: 2px #2563EB;">
-                            VIBE CODER
+                <!-- Bottom Row: Split-Tone VIBE CODER (Left) + Intro Copy & CTA (Right) -->
+                <div class="hero-bottom-meta grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-2">
+                    <div class="md:col-span-6">
+                        <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/70 mb-2">
+                            LARAVEL 12 · MULTIMODAL AI · SCROLL TO ENTER
                         </p>
-                    </div>
-
-                    <!-- Central Interactive 3D Perspective Studio Card -->
-                    <div class="hero-stagger hero-tilt-stage relative z-10 -mt-10 sm:-mt-24 lg:-mt-32 flex justify-center px-2">
-                        <div class="hero-tilt-card relative w-full max-w-[390px] rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] p-6 brutal-shadow-cobalt cursor-pointer select-none"
-                             @mousemove="handleHeroTilt($event)"
-                             @mouseleave="resetHeroTilt()"
-                             :style="`transform: rotateX(${tiltX}deg) rotateY(${tiltY}deg);`">
-                            <!-- Subtle Cursor-Tracked Cobalt Glare -->
-                            <div class="pointer-events-none absolute inset-0 rounded-2xl opacity-30 transition-opacity"
-                                 :style="`background: radial-gradient(circle at ${glareX}% ${glareY}%, rgba(37,99,235,0.65), transparent 62%);`"></div>
-
-                            <div class="relative hero-tilt-layer space-y-5">
-                                <!-- Card Top Strip -->
-                                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]">
-                                    <span class="px-2 py-0.5 rounded bg-[#2563EB] text-white font-semibold">LARAVEL 12 · GEMINI AI</span>
-                                    <span class="tabular-nums">SYS // 05 APPS</span>
-                                </div>
-
-                                <!-- Geometric 3D SVG Core Emblem -->
-                                <div class="hero-tilt-layer-deep py-2 flex items-center justify-between gap-4">
-                                    <svg class="w-20 h-20 shrink-0" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                                        <rect x="6" y="6" width="84" height="84" rx="14" stroke="#2563EB" stroke-width="2" />
-                                        <polygon points="48,14 82,48 48,82 14,48" fill="#2563EB" fill-opacity="0.18" stroke="#DBEAFE" stroke-width="1.8" />
-                                        <polygon points="48,26 70,48 48,70 26,48" fill="#2563EB" />
-                                        <circle cx="48" cy="48" r="7" fill="#F6F7F9" />
-                                    </svg>
-
-                                    <div class="text-right space-y-1">
-                                        <p class="font-display text-3xl uppercase tracking-wide text-white leading-none">FULL-STACK</p>
-                                        <p class="font-display text-3xl uppercase tracking-wide text-[#DBEAFE] leading-none">AI STUDIO</p>
-                                        <p class="font-mono text-[10px] text-slate-400 pt-1">MOVE CURSOR TO TILT 3D</p>
-                                    </div>
-                                </div>
-
-                                <!-- Card Telemetry Footer -->
-                                <div class="pt-3.5 border-t border-white/15 grid grid-cols-3 gap-2 font-mono text-[10px]">
-                                    <div>
-                                        <p class="text-slate-400">BACKEND</p>
-                                        <p class="text-white font-semibold mt-0.5">PHP 8.3+</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-slate-400">AI ENGINE</p>
-                                        <p class="text-[#DBEAFE] font-semibold mt-0.5">VISION/RAG</p>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-slate-400">DELIVERY</p>
-                                        <p class="text-white font-semibold mt-0.5 tabular-nums">48H MVP</p>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="font-display uppercase text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.86] flex flex-wrap gap-x-4">
+                            <span class="text-white">VIBE</span>
+                            <span class="text-[#DBEAFE]">CODER</span>
                         </div>
                     </div>
-                </div>
 
-                <!-- Bottom Row: Left Quick Links + Right-Aligned Studio Positioning Statement -->
-                <div class="hero-stagger grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-4 border-t border-[#0B0F19]/15">
-                    <div class="lg:col-span-5 flex flex-wrap items-center gap-3">
-                        <a href="#projects"
-                           class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0B0F19] hover:bg-[#2563EB] text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
-                            Inspect 05 Builds
-                            <span aria-hidden="true">&darr;</span>
-                        </a>
-                        <a :href="githubUrl"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] text-[#0B0F19] font-mono text-xs font-semibold uppercase tracking-wider transition">
-                            GitHub &nearr;
-                        </a>
-                    </div>
-
-                    <div class="lg:col-span-7 lg:text-right">
-                        <p class="font-mono text-[11px] uppercase tracking-widest text-[#2563EB] font-semibold mb-2">
-                            STUDIO POSITIONING // PRODUCTION-FIRST
-                        </p>
-                        <p class="text-lg sm:text-xl lg:text-2xl font-semibold text-[#0B0F19] leading-snug max-w-2xl lg:ml-auto"
-                           x-text="profile.heroStatement"></p>
+                    <div class="md:col-span-6 md:text-right flex flex-col md:items-end gap-4">
+                        <p class="text-sm sm:text-base text-slate-300 max-w-md leading-relaxed" x-text="profile.heroIntro"></p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="#contact"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                                Start a project &nearr;
+                            </a>
+                            <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
+                                Scroll &darr;
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- ================================================================== -->
-        <!-- 3. INTERACTIVE WORKFLOW BLOOM (PROMPT -> BUILD -> SHIP ✓)          -->
-        <!-- ================================================================== -->
-        <section id="workflow" class="border-b-2 border-[#0B0F19] bg-[#F6F7F9] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-                <!-- Header -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    <div>
-                        <p class="font-mono text-xs uppercase tracking-widest text-[#2563EB] font-semibold">01 / ENGINEERING PROCESS</p>
-                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-7xl text-[#0B0F19]">
-                            PROMPT <span class="text-[#2563EB]">&rarr;</span> BUILD <span class="text-[#2563EB]">&rarr;</span> SHIP &#10003;
-                        </h2>
-                    </div>
-                    <p class="text-sm sm:text-base text-[#0B0F19]/70 max-w-md leading-relaxed">
-                        AI agents amplify speed only when anchored by clean system architecture. Click or hover any phase to inspect the pipeline bloom.
-                    </p>
-                </div>
+            <!-- Central Bottom 10-Petal Geometric SVG Flower (Scales to 22x on Scroll) -->
+            <div class="hero-flower-wrap absolute left-1/2 bottom-6 sm:bottom-8 -translate-x-1/2 z-20 w-40 h-40 sm:w-52 sm:h-52 pointer-events-none flex items-center justify-center">
+                <svg class="w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                    <!-- 10 crisp geometric petals (#DBEAFE fill, #0B0F19 brutalist stroke) spaced every 36deg -->
+                    <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
+                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
+                    </g>
+                    <!-- Electric Cobalt Core -->
+                    <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
+                    <circle cx="120" cy="120" r="14" fill="#0B0F19" />
+                    <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
+                </svg>
+            </div>
 
-                <!-- Geometric Workflow Bloom Diagram + 3 Interactive Swiss Stage Cards -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left 5 Cols: Scroll-Triggered Interactive Geometric Bloom -->
-                    <div class="lg:col-span-5 rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] p-7 sm:p-8 brutal-shadow">
-                        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE] mb-6">
-                            <span>KINETIC SYSTEM BLOOM</span>
-                            <span class="tabular-nums" x-text="'PHASE ' + workflowSteps[activeWorkflow].num + ' / 03'"></span>
-                        </div>
-
-                        <!-- Interactive SVG Geometric Bloom -->
-                        <div class="relative flex items-center justify-center py-4">
-                            <svg class="w-full max-w-[300px] h-auto" viewBox="0 0 320 260" fill="none" role="img" aria-label="Prompt Build Ship workflow diagram">
-                                <!-- Connecting Swiss Orbital Rings -->
-                                <circle cx="160" cy="130" r="96" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5" />
-                                <circle cx="160" cy="130" r="56" stroke="#DBEAFE" stroke-opacity="0.25" stroke-width="1.5" />
-
-                                <!-- Connecting Lines between 3 bloom vertices -->
-                                <line x1="160" y1="36" x2="72" y2="196" stroke="#2563EB" stroke-width="2" />
-                                <line x1="72" y1="196" x2="248" y2="196" stroke="#2563EB" stroke-width="2" />
-                                <line x1="248" y1="196" x2="160" y2="36" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 4" />
-
-                                <!-- Center Core -->
-                                <polygon points="160,104 186,130 160,156 134,130" fill="#2563EB" />
-                                <text x="160" y="134" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CORE</text>
-
-                                <!-- Node 01: PROMPT -->
-                                <g class="workflow-bloom-node cursor-pointer" @click="activeWorkflow = 0" @mouseenter="activeWorkflow = 0">
-                                    <circle cx="160" cy="36" r="28" :fill="activeWorkflow === 0 ? '#2563EB' : '#0B0F19'" stroke="#DBEAFE" stroke-width="2" />
-                                    <text x="160" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">01</text>
-                                    <text x="160" y="46" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono, monospace" font-size="8">PROMPT</text>
-                                </g>
-
-                                <!-- Node 02: BUILD -->
-                                <g class="workflow-bloom-node cursor-pointer" @click="activeWorkflow = 1" @mouseenter="activeWorkflow = 1">
-                                    <circle cx="72" cy="196" r="28" :fill="activeWorkflow === 1 ? '#2563EB' : '#0B0F19'" stroke="#DBEAFE" stroke-width="2" />
-                                    <text x="72" y="194" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">02</text>
-                                    <text x="72" y="206" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono, monospace" font-size="8">BUILD</text>
-                                </g>
-
-                                <!-- Node 03: SHIP -->
-                                <g class="workflow-bloom-node cursor-pointer" @click="activeWorkflow = 2" @mouseenter="activeWorkflow = 2">
-                                    <circle cx="248" cy="196" r="28" :fill="activeWorkflow === 2 ? '#2563EB' : '#0B0F19'" stroke="#DBEAFE" stroke-width="2" />
-                                    <text x="248" y="194" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">03</text>
-                                    <text x="248" y="206" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono, monospace" font-size="8">SHIP ✓</text>
-                                </g>
-                            </svg>
-                        </div>
-
-                        <!-- Active Stage Artifacts Readout -->
-                        <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-mono text-[11px] text-[#DBEAFE] font-semibold" x-text="workflowSteps[activeWorkflow].title"></span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <template x-for="art in workflowSteps[activeWorkflow].artifacts" :key="art">
-                                    <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-[10px] text-white" x-text="art"></span>
-                                </template>
-                            </div>
-                        </div>
+            <!-- 3 Tilted Brutalist Badges (Pop In at ~25% Hero Scroll) -->
+            <div class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+                <div class="relative w-full max-w-2xl h-[340px] sm:h-[400px]">
+                    <!-- 1. PROMPT (top-left, -10deg) -->
+                    <div class="hero-badge hero-badge-prompt opacity-0 absolute left-6 sm:left-16 top-8 sm:top-10 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
+                        PROMPT
                     </div>
 
-                    <!-- Right 7 Cols: 3 Interactive Process Cards -->
-                    <div class="lg:col-span-7 space-y-4">
-                        <template x-for="(step, idx) in workflowSteps" :key="step.num">
-                            <div @mouseenter="activeWorkflow = idx"
-                                 @click="activeWorkflow = idx"
-                                 :class="activeWorkflow === idx
-                                    ? 'bg-[#DBEAFE] border-[#0B0F19] brutal-shadow-sm -translate-y-0.5'
-                                    : 'bg-white border-[#0B0F19]/25 hover:border-[#0B0F19]'"
-                                 class="workflow-step-card rounded-2xl border-2 p-6 transition duration-200 cursor-pointer">
-                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                                    <div class="flex items-start gap-4">
-                                        <span class="font-display text-4xl leading-none tabular-nums"
-                                              :class="activeWorkflow === idx ? 'text-[#2563EB]' : 'text-[#0B0F19]/35'"
-                                              x-text="step.num"></span>
-                                        <div>
-                                            <div class="flex flex-wrap items-center gap-2">
-                                                <h3 class="text-lg font-bold text-[#0B0F19]" x-text="step.title"></h3>
-                                                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full"
-                                                      :class="activeWorkflow === idx ? 'bg-[#2563EB] text-white' : 'bg-[#F6F7F9] text-[#0B0F19]/70 border border-[#0B0F19]/15'"
-                                                      x-text="step.tag"></span>
-                                            </div>
-                                            <p class="font-mono text-xs text-[#2563EB] mt-0.5" x-text="step.subtitle"></p>
-                                            <p class="mt-2.5 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="step.description"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
+                    <!-- 2. BUILD (middle-right, +8deg) -->
+                    <div class="hero-badge hero-badge-build opacity-0 absolute right-6 sm:right-14 top-1/2 -translate-y-1/2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
+                        BUILD
+                    </div>
+
+                    <!-- 3. SHIP ✓ (bottom-right, -6deg) -->
+                    <div class="hero-badge hero-badge-ship opacity-0 absolute right-10 sm:right-24 bottom-4 sm:bottom-6 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#DBEAFE] text-[#0B0F19] border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
+                        SHIP &#10003;
                     </div>
                 </div>
             </div>
+
+            <!-- Seamless Full-Viewport Electric Cobalt Wipe Bridge into Section 3 -->
+            <div class="hero-cobalt-wipe pointer-events-none absolute inset-0 z-30 bg-[#2563EB] opacity-0"></div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 4. FULL-BLEED ELECTRIC COBALT MANIFESTO BANNER (#2563EB)           -->
+        <!-- 3. FULL-BLEED ELECTRIC COBALT MANIFESTO BANNER                     -->
         <!-- ================================================================== -->
-        <section id="manifesto" class="bg-[#2563EB] text-white border-b-2 border-[#0B0F19] py-24 sm:py-36 px-4 sm:px-8 overflow-hidden">
-            <div class="max-w-6xl mx-auto space-y-8">
-                <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#DBEAFE] border-b border-white/25 pb-4">
-                    <span>02 / MANIFESTO</span>
-                    <span>SCROLL-SCRUBBED REVEAL</span>
-                </div>
+        <section id="manifesto" class="relative min-h-screen bg-[#2563EB] text-white border-b-2 border-[#0B0F19] px-5 sm:px-10 py-24 sm:py-32 flex flex-col justify-between">
+            <div class="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] border-b border-white/25 pb-4">
+                <span>01 // MANIFESTO</span>
+                <span>SCROLL-SCRUBBED ILLUMINATION</span>
+            </div>
 
-                <h2 class="font-display uppercase text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.94] tracking-wide text-white flex flex-wrap gap-x-[0.22em] gap-y-2">
+            <div class="max-w-7xl w-full mx-auto my-auto py-14 sm:py-20">
+                <h2 class="font-display uppercase text-[clamp(2.9rem,8.4vw,7.4rem)] leading-[0.92] tracking-wide text-white flex flex-wrap gap-x-[0.22em] gap-y-2">
                     <template x-for="(word, idx) in manifestoWords" :key="idx">
                         <span class="manifesto-word" x-text="word"></span>
                     </template>
                 </h2>
+            </div>
 
-                <div class="pt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#DBEAFE]">
-                    <span>ZERO BLOAT · ATOMIC DATA INTEGRITY · REAL PRODUCTION DEPLOYMENTS</span>
-                    <span class="px-3 py-1 rounded-full border border-white/40 text-white">RHAAZERM STUDIO STANDARD</span>
-                </div>
+            <div class="max-w-7xl w-full mx-auto pt-5 border-t border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-[#DBEAFE]">
+                <span>Rhaazerm, vibe coder</span>
+                <span x-text="profile.locationCaption"></span>
             </div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 5. "PROMPT FIRST / SHIP DAILY" SPLIT BIO + METRICS STRIP           -->
+        <!-- 4. SCROLL-SHRINKING PORTRAIT TO DIAMOND FRAME + SPLIT BIO + METRICS-->
         <!-- ================================================================== -->
-        <section id="about" class="border-b-2 border-[#0B0F19] bg-[#F6F7F9] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-                <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#0B0F19]/60">
-                    <span class="text-[#2563EB] font-semibold">03 / OPERATOR PROFILE</span>
-                    <span>LARAVEL 12 · MULTIMODAL AI · REMOTE</span>
-                </div>
-
-                <!-- 3-Column Split: Bio Left | Diamond Portrait Center | Bio Right -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                    <!-- Left Column: Who I Am — Prompt First -->
-                    <div class="about-reveal lg:col-span-4 space-y-3">
+        <section id="about-stage" class="relative min-h-screen bg-[#F6F7F9] swiss-grid-light border-b-2 border-[#0B0F19] overflow-hidden flex items-center">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                    <!-- Left Editorial Bio Column: PROMPT FIRST -->
+                    <div class="bio-flank-left lg:col-span-4 space-y-3 order-2 lg:order-1">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
-                        <h3 class="font-display text-5xl sm:text-6xl uppercase text-[#0B0F19]" x-text="profile.bioLeft.title"></h3>
-                        <p class="text-sm sm:text-base text-[#0B0F19]/75 leading-relaxed" x-text="profile.bioLeft.body"></p>
+                        <h3 class="font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioLeft.title"></h3>
+                        <p class="text-sm sm:text-base text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioLeft.body"></p>
                     </div>
 
-                    <!-- Center Column: Diamond-Framed Developer Portrait Placeholder -->
-                    <div class="about-reveal lg:col-span-4 flex flex-col items-center justify-center py-8">
-                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
-                            <!-- Back Offset Cobalt Diamond -->
-                            <div class="absolute inset-4 rotate-45 rounded-2xl bg-[#2563EB] translate-x-3 translate-y-3"></div>
-                            <!-- Main Framed Diamond -->
-                            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rotate-45 rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] overflow-hidden flex items-center justify-center">
-                                <!-- Counter-rotated inner geometric portrait/monogram -->
-                                <div class="-rotate-45 w-64 h-64 flex flex-col items-center justify-center bg-[#0B0F19] text-[#F6F7F9] relative">
-                                    <svg class="w-40 h-40 opacity-95" viewBox="0 0 160 160" fill="none" aria-label="Rhaazerm developer monogram portrait">
-                                        <circle cx="80" cy="80" r="66" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4" />
-                                        <circle cx="80" cy="60" r="22" fill="#DBEAFE" />
-                                        <path d="M40 124c4-22 20-34 40-34s36 12 40 34" fill="#2563EB" />
-                                        <text x="80" y="66" text-anchor="middle" fill="#0B0F19" font-family="Anton, sans-serif" font-size="20">RZ</text>
+                    <!-- Center Scroll-Shrinking Portrait -> 45° Diamond Frame -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2 py-8">
+                        <div class="relative flex items-center justify-center">
+                            <div class="diamond-portrait-frame w-52 h-52 sm:w-64 sm:h-64 border-[3px] border-[#2563EB] bg-[#0B0F19] overflow-hidden flex items-center justify-center brutal-shadow">
+                                <!-- Counter-rotated Upright Editorial Developer Portrait Artwork -->
+                                <div class="diamond-portrait-inner w-full h-full flex items-center justify-center bg-[#0B0F19] relative">
+                                    <svg class="w-48 h-48 sm:w-56 sm:h-56" viewBox="0 0 220 220" fill="none" role="img" aria-label="Rhaazerm developer portrait">
+                                        <rect width="220" height="220" fill="#0B0F19" />
+                                        <!-- Architectural backdrop lines -->
+                                        <circle cx="110" cy="110" r="88" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="5 5" />
+                                        <circle cx="110" cy="110" r="68" stroke="#DBEAFE" stroke-opacity="0.2" stroke-width="1" />
+                                        <!-- Minimalist geometric silhouette portrait -->
+                                        <circle cx="110" cy="82" r="28" fill="#DBEAFE" />
+                                        <path d="M56 172c6-34 26-50 54-50s48 16 54 50" fill="#2563EB" />
+                                        <text x="110" y="90" text-anchor="middle" fill="#0B0F19" font-family="Anton, sans-serif" font-size="24">RZ</text>
+                                        <rect x="64" y="176" width="92" height="18" rx="9" fill="#0B0F19" stroke="#DBEAFE" stroke-width="1.2" />
+                                        <text x="110" y="188" text-anchor="middle" fill="#DBEAFE" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LARAVEL + AI</text>
                                     </svg>
                                 </div>
                             </div>
                         </div>
-                        <p class="mt-7 font-mono text-[11px] uppercase tracking-widest text-[#0B0F19]/60">
-                            <span x-text="profile.name"></span> · FULL-STACK ENGINEER
+                        <p class="diamond-caption mt-10 font-mono text-[11px] uppercase tracking-widest text-[#0B0F19]/60">
+                            RHAAZERM · PRODUCT ENGINEER
                         </p>
                     </div>
 
-                    <!-- Right Column: How I Work — Ship Daily -->
-                    <div class="about-reveal lg:col-span-4 space-y-3 lg:text-right">
+                    <!-- Right Editorial Bio Column: SHIP DAILY -->
+                    <div class="bio-flank-right lg:col-span-4 space-y-3 lg:text-right order-3">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioRight.eyebrow"></p>
-                        <h3 class="font-display text-5xl sm:text-6xl uppercase text-[#0B0F19]" x-text="profile.bioRight.title"></h3>
-                        <p class="text-sm sm:text-base text-[#0B0F19]/75 leading-relaxed" x-text="profile.bioRight.body"></p>
+                        <h3 class="font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioRight.title"></h3>
+                        <p class="text-sm sm:text-base text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioRight.body"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-Column Bold Electric Cobalt Metrics Strip -->
+        <section class="bg-[#F6F7F9] border-b-2 border-[#0B0F19]">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y-2 lg:divide-y-0 divide-x-0 sm:divide-x-2 divide-[#0B0F19]">
+                <template x-for="metric in metrics" :key="metric.label">
+                    <div class="p-6 sm:p-8 flex flex-col justify-between gap-2 bg-[#F6F7F9] hover:bg-[#DBEAFE]/50 transition">
+                        <p class="font-display uppercase text-4xl sm:text-6xl text-[#2563EB] tabular-nums leading-none"
+                           x-text="metric.value"></p>
+                        <div class="pt-2">
+                            <p class="text-sm sm:text-base font-bold text-[#0B0F19] uppercase tracking-wide" x-text="metric.label"></p>
+                            <p class="font-mono text-[11px] text-[#0B0F19]/60 mt-0.5" x-text="metric.note"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- 5. DUAL-DIRECTION SPLIT-SCREEN BILLBOARD                           -->
+        <!-- ================================================================== -->
+        <section id="split-billboard" class="relative min-h-[92vh] grid grid-cols-1 md:grid-cols-2 border-b-2 border-[#0B0F19] overflow-hidden bg-[#0B0F19]">
+            <!-- LEFT HALF: Visual Column Slides DOWNWARD on Scroll -->
+            <div class="relative min-h-[52vh] md:min-h-[92vh] overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-[#0B0F19]">
+                <div class="split-col-left absolute inset-x-0 -top-[12%] h-[138%] flex flex-col">
+                    <!-- Visual Panel A: Obsidian Engineering Console -->
+                    <div class="flex-1 bg-[#0B0F19] swiss-grid-dark p-8 flex flex-col justify-between border-b border-white/10">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/50">BUILD // LARAVEL 12 ARCHITECTURE</span>
+                        <div class="rounded-xl border border-white/15 bg-white/[0.03] p-5 font-mono text-[11px] text-[#DBEAFE]/60 space-y-1.5 max-w-sm">
+                            <p><span class="text-[#2563EB]">DB::transaction</span>(function () {</p>
+                            <p class="pl-4">$expense = Expense::create($data);</p>
+                            <p class="pl-4">$expense->items()->createMany($items);</p>
+                            <p>});</p>
+                        </div>
+                    </div>
+                    <!-- Visual Panel B: Cobalt Wireframe Studio -->
+                    <div class="flex-1 bg-[#12203F] p-8 flex flex-col justify-end">
+                        <div class="w-full h-36 rounded-xl border border-[#DBEAFE]/20 bg-[#2563EB]/20 p-4 flex items-end justify-between font-mono text-[10px] text-[#DBEAFE]/70">
+                            <span>API V1 // SANCTUM</span>
+                            <span>99.9% UPTIME TARGET</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 4-Column Bold Electric Cobalt Metrics Row -->
-                <div class="metrics-strip grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-2 border-[#0B0F19] rounded-2xl overflow-hidden bg-[#2563EB] text-white brutal-shadow">
-                    <template x-for="(metric, idx) in metrics" :key="metric.label">
-                        <div class="metric-tile p-6 sm:p-7 flex flex-col justify-between gap-2 border-b-2 sm:border-b-0 sm:border-r-2 border-[#0B0F19] last:border-0">
-                            <p class="font-display text-4xl sm:text-5xl uppercase tracking-wide text-white tabular-nums leading-none"
-                               x-text="metric.value"></p>
-                            <div class="pt-2">
-                                <p class="text-sm font-bold text-white uppercase tracking-wide" x-text="metric.label"></p>
-                                <p class="font-mono text-[11px] text-[#DBEAFE] mt-0.5" x-text="metric.detail"></p>
-                            </div>
+                <!-- Dark Contrast Overlay + Oversized Condensed White Typography -->
+                <div class="relative z-10 h-full bg-[#0B0F19]/45 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]">02 // CRAFT PHILOSOPHY</span>
+                    <div class="space-y-6 my-auto py-8">
+                        <h2 class="font-display uppercase text-white text-[clamp(3.2rem,6.8vw,6.2rem)] leading-[0.88]">
+                            I BUILD<br />SOFTWARE<br />THAT FEELS
+                        </h2>
+                        <a href="#projects"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#2563EB] text-[#0B0F19] hover:text-white font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                            See works &nearr;
+                        </a>
+                    </div>
+                    <span class="font-mono text-[11px] text-white/60">PARALLAX TRACK &darr;</span>
+                </div>
+            </div>
+
+            <!-- RIGHT HALF: Visual Column Slides UPWARD on Scroll -->
+            <div class="relative min-h-[52vh] md:min-h-[92vh] overflow-hidden">
+                <div class="split-col-right absolute inset-x-0 -top-[12%] h-[138%] flex flex-col">
+                    <!-- Visual Panel C: Electric Cobalt Pipeline Blueprint -->
+                    <div class="flex-1 bg-[#1D4ED8] p-8 flex flex-col justify-between border-b border-white/15">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/80">PIPELINE // GEMINI MULTIMODAL &amp; RAG</span>
+                        <div class="grid grid-cols-3 gap-3 max-w-sm">
+                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">VISION OCR</div>
+                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">CHUNK RAG</div>
+                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">QUEUES</div>
                         </div>
-                    </template>
+                    </div>
+                    <!-- Visual Panel D: Obsidian UI Spec Sheet -->
+                    <div class="flex-1 bg-[#0B0F19] swiss-grid-dark p-8 flex flex-col justify-center">
+                        <div class="rounded-xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5 font-mono text-[11px] text-[#DBEAFE]/70 max-w-sm">
+                            <p class="text-white font-semibold">PHPUnit Feature Suite</p>
+                            <p class="mt-1">PASS 31/31 tests · Http::fake() verified</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contrast Overlay + Oversized Condensed White Typography -->
+                <div class="relative z-10 h-full bg-[#0B0F19]/40 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] md:text-right">SPEED + PRECISION</span>
+                    <div class="space-y-6 my-auto py-8 md:text-right md:flex md:flex-col md:items-end">
+                        <h2 class="font-display uppercase text-white text-[clamp(3.2rem,6.8vw,6.2rem)] leading-[0.88]">
+                            LIKE MAGIC,<br /><span class="text-[#DBEAFE]">NOT</span><br />HOMEWORK.
+                        </h2>
+                        <a href="#workflow"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2563EB] hover:bg-white text-white hover:text-[#0B0F19] font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                            Services &nearr;
+                        </a>
+                    </div>
+                    <span class="font-mono text-[11px] text-white/60 md:text-right">PARALLAX TRACK &uarr;</span>
                 </div>
             </div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 6. INTERACTIVE PROJECT SHOWCASE STAGE (01 OF 05 TO 05 OF 05)       -->
+        <!-- 6. INTERACTIVE CAPABILITIES ACCORDION (BEYOND THE CODE.)           -->
         <!-- ================================================================== -->
-        <section id="projects" class="bg-[#0B0F19] text-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-                <!-- Section Header -->
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-6">
+        <section id="workflow" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
+                <!-- Giant Condensed Header -->
+                <div class="space-y-8">
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">04 / SELECTED BUILDS</p>
-                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-7xl text-white">
-                            PRODUCTION STAGE
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">03 // CAPABILITIES</p>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,9.5vw,8rem)] text-[#0B0F19]">
+                            BEYOND THE CODE<span class="text-[#2563EB]">.</span>
                         </h2>
                     </div>
-                    <div class="font-mono text-xs text-[#DBEAFE] flex items-center gap-3">
-                        <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white font-semibold tabular-nums"
-                              x-text="activeProject.index + ' OF 05'"></span>
-                        <span class="text-slate-400">HOVER OR CLICK TITLE TO SWITCH</span>
-                    </div>
-                </div>
 
-                <!-- Interactive Split Stage: Left Active Preview Card | Right Oversized List -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                    <!-- Left 6 Cols: Sticky Live Preview Stage Card -->
-                    <div class="lg:col-span-6 lg:sticky lg:top-24">
-                        <div class="rounded-2xl border-2 border-[#2563EB] bg-[#F6F7F9] text-[#0B0F19] overflow-hidden brutal-shadow-cobalt">
-                            <!-- Stage Top Bar -->
-                            <div class="px-5 py-3.5 bg-[#0B0F19] text-white flex items-center justify-between gap-3 border-b-2 border-[#0B0F19]">
-                                <div class="flex items-center gap-2 font-mono text-[11px]">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
-                                    <span class="text-[#DBEAFE] font-semibold" x-text="activeProject.repo"></span>
-                                </div>
-                                <span class="font-mono text-[11px] text-slate-400 tabular-nums" x-text="activeProject.index + ' / 05 · ' + activeProject.year"></span>
-                            </div>
-
-                            <!-- Stage Content -->
-                            <div class="p-6 sm:p-7 space-y-6">
-                                <div>
-                                    <p class="font-mono text-[11px] uppercase tracking-wider text-[#2563EB] font-semibold" x-text="activeProject.category"></p>
-                                    <h3 class="mt-1 font-display text-3xl sm:text-4xl uppercase text-[#0B0F19]" x-text="activeProject.title"></h3>
-                                    <p class="mt-2 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="activeProject.tagline"></p>
-                                </div>
-
-                                <!-- Live System Flow Strip -->
-                                <div class="rounded-xl border border-[#0B0F19]/15 bg-[#DBEAFE]/55 p-3.5 space-y-2">
-                                    <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB]">LIVE SYSTEM FLOW</p>
-                                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                                        <template x-for="(node, nIdx) in activeProject.architecture" :key="node.label">
-                                            <div class="inline-flex items-center gap-1.5">
-                                                <span class="px-2 py-0.5 rounded border border-[#0B0F19]/20 font-medium"
-                                                      :class="node.layer === 'ai' ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#0B0F19]'"
-                                                      x-text="node.label"></span>
-                                                <span x-show="nIdx < activeProject.architecture.length - 1" class="text-[#2563EB] font-bold">&rarr;</span>
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-
-                                <!-- System Specs Grid -->
-                                <div class="grid grid-cols-2 gap-3">
-                                    <template x-for="spec in activeProject.specs" :key="spec.k">
-                                        <div class="rounded-lg border border-[#0B0F19]/15 bg-white p-3">
-                                            <p class="font-mono text-[10px] uppercase tracking-wider text-[#0B0F19]/55" x-text="spec.k"></p>
-                                            <p class="mt-0.5 font-mono text-xs font-semibold text-[#0B0F19]" x-text="spec.v"></p>
-                                        </div>
-                                    </template>
-                                </div>
-
-                                <!-- Tech Stack Pills -->
-                                <div class="flex flex-wrap gap-1.5">
-                                    <template x-for="tech in activeProject.stack" :key="tech">
-                                        <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#0B0F19] text-[#F6F7F9]" x-text="tech"></span>
-                                    </template>
-                                </div>
-
-                                <!-- Stage Action Buttons -->
-                                <div class="pt-4 border-t border-[#0B0F19]/15 flex flex-wrap items-center gap-2.5">
-                                    <button type="button"
-                                            @click="openDrawer(activeProject)"
-                                            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
-                                        Architecture Drawer &nearr;
-                                    </button>
-
-                                    <template x-if="activeProject.demoUrl">
-                                        <a :href="activeProject.demoUrl"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] text-[#0B0F19] font-mono text-xs font-semibold uppercase tracking-wider transition">
-                                            Live Demo &nearr;
-                                        </a>
-                                    </template>
-
-                                    <template x-if="!activeProject.demoUrl">
-                                        <button type="button"
-                                                @click="openDrawer(activeProject)"
-                                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-dashed border-[#0B0F19]/35 text-[#0B0F19]/70 hover:border-[#0B0F19] hover:text-[#0B0F19] font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer"
-                                                title="Configure demoUrl in src/data.js">
-                                            Live Demo
-                                        </button>
-                                    </template>
-
-                                    <a :href="repo(activeProject)"
-                                       target="_blank"
-                                       rel="noopener noreferrer"
-                                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#0B0F19] hover:text-white text-[#0B0F19] font-mono text-xs font-semibold uppercase tracking-wider transition">
-                                        GitHub &nearr;
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right 6 Cols: Oversized Interactive Project Switcher List -->
-                    <div class="lg:col-span-6 divide-y divide-white/15 border-t border-b border-white/15">
-                        <template x-for="(project, idx) in projects" :key="project.slug">
-                            <div @mouseenter="selectProject(idx)"
-                                 @click="selectProject(idx); openDrawer(project)"
-                                 :class="activeProjectIndex === idx
-                                    ? 'bg-[#2563EB] text-white px-5 -mx-2 rounded-xl border-transparent'
-                                    : 'text-white/75 hover:text-white px-3'"
-                                 class="py-6 sm:py-7 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 group">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest mb-1.5"
-                                         :class="activeProjectIndex === idx ? 'text-[#DBEAFE]' : 'text-slate-400'">
-                                        <span class="tabular-nums font-bold" x-text="project.index + ' OF 05'"></span>
-                                        <span>·</span>
-                                        <span class="truncate" x-text="project.category"></span>
-                                    </div>
-                                    <h3 class="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.92] tracking-wide"
-                                        x-text="project.displayTitle"></h3>
-                                </div>
-
-                                <div class="shrink-0 w-11 h-11 rounded-full border flex items-center justify-center font-mono text-sm transition"
-                                     :class="activeProjectIndex === idx
-                                        ? 'border-white bg-white text-[#0B0F19] rotate-0'
-                                        : 'border-white/25 text-white/60 -rotate-45 group-hover:rotate-0'">
-                                    &rarr;
-                                </div>
+                    <!-- 3 Crisp Capability Pillars -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <template x-for="pillar in capabilityPillars" :key="pillar.num">
+                            <div class="rounded-2xl border-2 border-[#0B0F19] bg-white p-6 space-y-2.5">
+                                <span class="font-mono text-xs font-bold text-[#2563EB]" x-text="pillar.num"></span>
+                                <h3 class="text-lg font-bold text-[#0B0F19]" x-text="pillar.title"></h3>
+                                <p class="text-sm text-[#0B0F19]/75 leading-relaxed" x-text="pillar.detail"></p>
                             </div>
                         </template>
                     </div>
                 </div>
+
+                <!-- Interactive Selectable List + Dynamic Right Preview Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
+                    <!-- Left 6 Cols: Interactive Clickable/Hoverable List -->
+                    <div class="lg:col-span-6 divide-y-2 divide-[#0B0F19] border-t-2 border-b-2 border-[#0B0F19]">
+                        <template x-for="(cap, idx) in capabilities" :key="cap.id">
+                            <button type="button"
+                                    @click="activeCapabilityIdx = idx"
+                                    @mouseenter="activeCapabilityIdx = idx"
+                                    :class="activeCapabilityIdx === idx
+                                        ? 'bg-[#2563EB] text-white px-5'
+                                        : 'bg-transparent text-[#0B0F19] hover:bg-[#DBEAFE]/60 px-3'"
+                                    class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left transition duration-200 cursor-pointer">
+                                <div class="flex items-baseline gap-4 min-w-0">
+                                    <span class="font-mono text-xs font-bold tabular-nums"
+                                          :class="activeCapabilityIdx === idx ? 'text-[#DBEAFE]' : 'text-[#2563EB]'"
+                                          x-text="cap.num"></span>
+                                    <span class="font-display uppercase text-3xl sm:text-4xl tracking-wide truncate"
+                                          x-text="cap.title"></span>
+                                </div>
+                                <span class="font-mono text-sm shrink-0"
+                                      :class="activeCapabilityIdx === idx ? 'text-white' : 'text-[#0B0F19]/40'">&rarr;</span>
+                            </button>
+                        </template>
+                    </div>
+
+                    <!-- Right 6 Cols: Dynamic Swapping Preview Card -->
+                    <div class="lg:col-span-6 rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] p-7 sm:p-9 brutal-shadow-cobalt space-y-6">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white font-mono text-[11px] font-semibold uppercase tracking-wider"
+                                  x-text="activeCapability.badge"></span>
+                            <span class="font-mono text-xs text-[#DBEAFE] tabular-nums" x-text="'SPEC ' + activeCapability.num + ' / 04'"></span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display uppercase text-3xl sm:text-4xl text-white leading-tight"
+                                x-text="activeCapability.headline"></h3>
+                            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed"
+                               x-text="activeCapability.description"></p>
+                        </div>
+
+                        <!-- Architecture Pipeline Chip -->
+                        <div class="rounded-xl border border-[#2563EB]/40 bg-[#2563EB]/15 px-4 py-3 font-mono text-xs text-[#DBEAFE]"
+                             x-text="activeCapability.codeSnippet"></div>
+
+                        <!-- Deliverables -->
+                        <ul class="space-y-2 pt-1">
+                            <template x-for="deliv in activeCapability.deliverables" :key="deliv">
+                                <li class="flex items-center gap-2.5 text-sm text-white">
+                                    <span class="w-2 h-2 bg-[#2563EB] shrink-0"></span>
+                                    <span x-text="deliv"></span>
+                                </li>
+                            </template>
+                        </ul>
+
+                        <div class="pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+                            <a href="#contact"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-white hover:text-[#0B0F19] text-white font-mono text-xs font-bold uppercase tracking-wider transition">
+                                Book a call &nearr;
+                            </a>
+                            <span class="font-mono text-[11px] text-slate-400">DIRECT WITH ENGINEER</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 7. KINETIC "V-I-B-E" MODULAR GRID & INFINITE TECH MARQUEE          -->
+        <!-- 7. STUDIO STATEMENT + KINETIC STRIPED V-I-B-E GRID + MARQUEE       -->
         <!-- ================================================================== -->
-        <section id="vibe" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] pt-20 sm:pt-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-10">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <p class="font-mono text-xs uppercase tracking-widest text-[#2563EB] font-semibold">05 / ENGINEERING ETHOS</p>
-                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">THE VIBE SYSTEM</h2>
+        <section id="vibe-grid" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] pt-20 sm:pt-24">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20 space-y-14">
+                <!-- Top Editorial Intro + Brutalist Studio Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-3">04 // STUDIO STATEMENT</p>
+                        <p class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B0F19] leading-snug"
+                           x-text="profile.studioStatement"></p>
                     </div>
-                    <p class="font-mono text-xs text-[#0B0F19]/60 uppercase">HOVER OR TAP EACH BLOCK TO FLIP 3D</p>
+                    <div class="lg:col-span-4">
+                        <div class="rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-6 brutal-shadow-sm space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#2563EB]">
+                                <span>rhaazerm.dev</span>
+                                <span>● ONLINE</span>
+                            </div>
+                            <p class="font-display text-3xl uppercase text-[#0B0F19]">INDEPENDENT AI &amp; LARAVEL STUDIO</p>
+                            <p class="font-mono text-xs text-[#0B0F19]/75">Clean codebases · Seeded demos · Zero agency bloat</p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- 4-Column Geometric V-I-B-E Flip Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <template x-for="(card, idx) in vibeCards" :key="card.letter">
-                        <div class="vibe-card-scene h-72 sm:h-80 cursor-pointer"
-                             :class="{ 'is-flipped': flippedVibe[idx] }"
-                             @click="toggleVibeFlip(idx)"
-                             tabindex="0"
-                             role="button"
-                             :aria-label="card.letter + ' — ' + card.title">
-                            <div class="vibe-card-inner">
-                                <!-- Front Face -->
-                                <div class="vibe-card-face rounded-2xl border-2 border-[#0B0F19] p-6 flex flex-col justify-between brutal-shadow-sm"
-                                     :class="{
-                                        'bg-[#2563EB] text-white': card.surface === 'cobalt',
-                                        'bg-[#0B0F19] text-[#F6F7F9]': card.surface === 'obsidian',
-                                        'bg-[#DBEAFE] text-[#0B0F19]': card.surface === 'ice',
-                                        'bg-[#F6F7F9] text-[#0B0F19]': card.surface === 'alabaster'
-                                     }">
-                                    <div class="flex items-center justify-between font-mono text-xs font-semibold uppercase tracking-widest opacity-80">
-                                        <span class="tabular-nums" x-text="card.index"></span>
-                                        <span>FLIP &orarr;</span>
-                                    </div>
+                <!-- Scroll-Scrubbed Striped V-I-B-E 4-Block Modular Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <template x-for="block in vibeLetters" :key="block.letter">
+                        <div class="relative h-64 sm:h-80 rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-5 sm:p-6"
+                             :style="`background-color: ${block.bg}; color: ${block.text};`">
+                            <!-- Scroll-Scrubbed Horizontal Stripe Layer -->
+                            <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
+                                 :data-dir="block.direction"
+                                 :style="`background-image: repeating-linear-gradient(to bottom, ${block.stripeColor} 0px, ${block.stripeColor} 8px, transparent 8px, transparent 24px);`"></div>
 
-                                    <div class="my-auto text-center">
-                                        <span class="font-display text-[9.5rem] leading-none block select-none" x-text="card.letter"></span>
-                                    </div>
-
-                                    <p class="font-mono text-xs uppercase tracking-wider font-semibold" x-text="card.title"></p>
-                                </div>
-
-                                <!-- Back Face -->
-                                <div class="vibe-card-face vibe-card-back rounded-2xl border-2 border-[#0B0F19] p-6 flex flex-col justify-between brutal-shadow-sm"
-                                     :class="card.surface === 'obsidian' ? 'bg-[#2563EB] text-white' : 'bg-[#0B0F19] text-[#F6F7F9]'">
-                                    <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">
-                                        <span x-text="card.letter + ' // PRINCIPLE'"></span>
-                                        <span class="tabular-nums" x-text="card.index"></span>
-                                    </div>
-
-                                    <div class="space-y-3">
-                                        <h3 class="font-display text-3xl uppercase tracking-wide text-white" x-text="card.title"></h3>
-                                        <p class="text-sm leading-relaxed text-[#DBEAFE]/95" x-text="card.summary"></p>
-                                    </div>
-
-                                    <span class="font-mono text-[10px] uppercase tracking-widest text-white/60">RHAAZERM // ENGINEERING SPEC</span>
-                                </div>
+                            <div class="relative z-10 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest opacity-80">
+                                <span x-text="block.index"></span>
+                                <span x-text="block.label"></span>
                             </div>
+
+                            <div class="relative z-10 my-auto text-center">
+                                <span class="font-display text-[8.5rem] sm:text-[10.5rem] leading-none block select-none"
+                                      x-text="block.letter"></span>
+                            </div>
+
+                            <p class="relative z-10 font-mono text-[11px] uppercase tracking-wider font-semibold opacity-90"
+                               x-text="block.detail"></p>
                         </div>
                     </template>
                 </div>
             </div>
 
-            <!-- Seamless Infinite Horizontal Tech Marquee Ticker -->
+            <!-- Seamless Infinite Horizontal Marquee Ticker -->
             <div class="marquee-wrapper border-t-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] py-5 overflow-hidden select-none">
                 <div class="marquee-track">
-                    <!-- First Pass -->
                     <div class="flex items-center shrink-0">
-                        <template x-for="item in marqueeItems" :key="'a-' + item">
+                        <template x-for="item in marqueeItems" :key="'m1-' + item">
                             <div class="flex items-center">
                                 <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
                                 <span class="text-[#2563EB] text-2xl font-bold" aria-hidden="true">&#10033;</span>
                             </div>
                         </template>
                     </div>
-                    <!-- Duplicate Pass for Seamless Loop -->
                     <div class="flex items-center shrink-0" aria-hidden="true">
-                        <template x-for="item in marqueeItems" :key="'b-' + item">
+                        <template x-for="item in marqueeItems" :key="'m2-' + item">
                             <div class="flex items-center">
                                 <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
                                 <span class="text-[#2563EB] text-2xl font-bold">&#10033;</span>
@@ -632,44 +534,386 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 8. MINIMALIST CONTACT & FOOTER                                     -->
+        <!-- 8. INTERACTIVE PROJECT SHOWCASE STAGE (45° DIAMOND TRANSITION)     -->
         <!-- ================================================================== -->
-        <section id="contact" class="bg-[#F6F7F9] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="rounded-3xl border-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] p-8 sm:p-14 brutal-shadow-cobalt flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-                    <div class="space-y-4 max-w-2xl">
-                        <p class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">06 / INITIATE BUILD</p>
-                        <h2 class="font-display uppercase text-6xl sm:text-8xl text-white leading-[0.88]">
-                            LET&rsquo;S BUILD <span class="text-[#2563EB]">FAST.</span>
-                        </h2>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-                            Available for international remote engineering roles (US / Europe) and high-velocity Laravel 12 + AI MVP builds.
-                            <span x-text="profile.timezoneNote + '.'"></span>
-                        </p>
+        <section id="projects" class="relative min-h-screen bg-[#0B0F19] text-[#F6F7F9] border-b-2 border-[#0B0F19] overflow-hidden flex items-center py-20 sm:py-28">
+            <!-- Full-Bleed Background Stage Visual Animated with 45° Diamond Clip-Path -->
+            <div x-ref="diamondStage"
+                 class="diamond-stage-layer absolute inset-0 pointer-events-none"
+                 :style="`background-color: ${activeProject.stageBg};`">
+                <div class="absolute inset-0 swiss-grid-dark opacity-90"></div>
+                <div class="absolute inset-0"
+                     style="background: radial-gradient(circle at 28% 48%, rgba(37, 99, 235, 0.28), rgba(11, 15, 25, 0.94) 64%);"></div>
+                <!-- Giant Architectural Index Watermark Behind Stage -->
+                <div class="absolute -left-6 bottom-0 font-display text-[22rem] leading-none text-white/[0.035] select-none tabular-nums"
+                     x-text="activeProject.index"></div>
+            </div>
+
+            <!-- Interactive Stage Foreground -->
+            <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
+                <!-- Header Row -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-6">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">05 // PRODUCTION CASE STUDIES</p>
+                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-7xl text-white">FEATURED WORKS</h2>
+                    </div>
+                    <div class="flex items-center gap-3 font-mono text-xs">
+                        <span class="px-3.5 py-1.5 rounded-full bg-[#2563EB] text-white font-bold tabular-nums"
+                              x-text="activeProject.index + ' of 05'"></span>
+                        <span class="text-slate-400 hidden sm:inline">45&deg; DIAMOND STAGE TRANSITION</span>
+                    </div>
+                </div>
+
+                <!-- Split Stage: Left Active Summary Card | Right Oversized Switcher List -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left 5 Cols: Active Project Summary & Live Specs -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="rounded-2xl border-2 border-[#2563EB] bg-[#F6F7F9] text-[#0B0F19] p-6 sm:p-7 brutal-shadow-cobalt space-y-5">
+                            <div class="flex items-center justify-between font-mono text-[11px] uppercase">
+                                <span class="font-bold text-[#2563EB]" x-text="activeProject.category"></span>
+                                <span class="tabular-nums text-[#0B0F19]/60" x-text="activeProject.year"></span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-display uppercase text-3xl sm:text-4xl text-[#0B0F19]" x-text="activeProject.title"></h3>
+                                <p class="mt-2 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="activeProject.tagline"></p>
+                            </div>
+
+                            <!-- Mini System Flow Strip -->
+                            <div class="rounded-xl bg-[#DBEAFE]/65 border border-[#2563EB]/25 p-3.5">
+                                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">SYSTEM ARCHITECTURE</p>
+                                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                                    <template x-for="(node, nIdx) in activeProject.architecture" :key="node.label">
+                                        <div class="inline-flex items-center gap-1">
+                                            <span class="px-2 py-0.5 rounded font-semibold"
+                                                  :class="node.layer === 'ai' ? 'bg-[#2563EB] text-white' : 'bg-white text-[#0B0F19] border border-[#0B0F19]/15'"
+                                                  x-text="node.label"></span>
+                                            <span x-show="nIdx < activeProject.architecture.length - 1" class="text-[#2563EB]">&rarr;</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- Stack Chips -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <template x-for="tech in activeProject.stack" :key="tech">
+                                    <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#0B0F19] text-[#F6F7F9]" x-text="tech"></span>
+                                </template>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="pt-3 border-t border-[#0B0F19]/15 flex flex-wrap items-center gap-2.5">
+                                <button type="button"
+                                        @click="openDrawer(activeProject)"
+                                        class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                                    View case &nearr;
+                                </button>
+                                <a :href="repo(activeProject.repo)"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] text-[#0B0F19] font-mono text-xs font-bold uppercase tracking-wider transition">
+                                    GitHub &nearr;
+                                </a>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+                    <!-- Right 7 Cols: Oversized Vertical Project List -->
+                    <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
+                        <template x-for="(project, idx) in projects" :key="project.slug">
+                            <div @mouseenter="switchProject(idx)"
+                                 @click="switchProject(idx); openDrawer(project)"
+                                 :class="activeProjectIdx === idx
+                                    ? 'bg-[#2563EB] text-white px-5 -mx-2 rounded-xl border-transparent'
+                                    : 'text-white/70 hover:text-white px-2'"
+                                 class="py-5 sm:py-6 flex items-center justify-between gap-4 transition-all duration-200 cursor-pointer group">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest mb-1"
+                                         :class="activeProjectIdx === idx ? 'text-[#DBEAFE]' : 'text-slate-400'">
+                                        <span class="tabular-nums font-bold" x-text="project.index"></span>
+                                        <span>/</span>
+                                        <span class="truncate" x-text="project.repo"></span>
+                                    </div>
+                                    <h3 class="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.9] tracking-wide"
+                                        x-text="project.displayTitle"></h3>
+                                </div>
+                                <span class="w-11 h-11 rounded-full border flex items-center justify-center font-mono text-sm shrink-0 transition"
+                                      :class="activeProjectIdx === idx
+                                        ? 'border-white bg-white text-[#0B0F19]'
+                                        : 'border-white/25 text-white/60 -rotate-45 group-hover:rotate-0'">
+                                    &nearr;
+                                </span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- 9. PLAYGROUND BENTO GRID (5+ builds this year)                     -->
+        <!-- ================================================================== -->
+        <section id="playground" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">06 // LABS &amp; EXPERIMENTS</p>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(3.8rem,10vw,8.5rem)] text-[#0B0F19]">PLAYGROUND</h2>
+                    </div>
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full border-2 border-[#0B0F19] bg-[#DBEAFE] font-mono text-xs font-bold uppercase text-[#0B0F19] self-start sm:self-auto">
+                        5+ builds this year
+                    </span>
+                </div>
+
+                <!-- 2-Row Asymmetric Swiss Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <template x-for="item in playgroundItems" :key="item.id">
+                        <div :class="[
+                                item.span,
+                                item.theme === 'cobalt' ? 'bg-[#2563EB] text-white brutal-shadow' : '',
+                                item.theme === 'obsidian' ? 'bg-[#0B0F19] text-[#F6F7F9] brutal-shadow-cobalt' : '',
+                                item.theme === 'ice' ? 'bg-[#DBEAFE] text-[#0B0F19] brutal-shadow-sm' : '',
+                                item.theme === 'white' ? 'bg-white text-[#0B0F19] brutal-shadow-sm' : ''
+                             ]"
+                             class="rounded-2xl border-2 border-[#0B0F19] p-6 sm:p-7 flex flex-col justify-between gap-6 min-h-[230px]">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-widest"
+                                 :class="item.theme === 'cobalt' || item.theme === 'obsidian' ? 'text-[#DBEAFE]' : 'text-[#2563EB]'">
+                                <span x-text="item.tag"></span>
+                                <template x-if="item.repo">
+                                    <a :href="repo(item.repo)"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="hover:underline">REPO &nearr;</a>
+                                </template>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <h3 :class="item.isStatement ? 'font-display uppercase text-5xl sm:text-6xl leading-[0.9] text-white' : 'text-xl font-bold'"
+                                    x-text="item.title"></h3>
+                                <p class="text-sm leading-relaxed"
+                                   :class="item.theme === 'cobalt' || item.theme === 'obsidian' ? 'text-[#DBEAFE]/90' : 'text-[#0B0F19]/75'"
+                                   x-text="item.description"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- 10. CLIENT NOTES CAROUSEL & GIANT SPLIT WATERMARK                  -->
+        <!-- ================================================================== -->
+        <section class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
+                <!-- Header + Carousel Controls -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">07 // WHAT CLIENTS SAY</p>
+                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">CLIENT NOTES</h2>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-bold text-[#0B0F19]/70 tabular-nums" x-text="activeNote.index"></span>
+                        <button type="button"
+                                @click="prevNote()"
+                                aria-label="Previous note"
+                                class="w-10 h-10 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-sm transition cursor-pointer">
+                            &larr;
+                        </button>
+                        <button type="button"
+                                @click="nextNote()"
+                                aria-label="Next note"
+                                class="w-10 h-10 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-sm transition cursor-pointer">
+                            &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Minimalist Testimonial Card -->
+                <div class="rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-12 brutal-shadow max-w-4xl">
+                    <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] mb-5"
+                          x-text="activeNote.tag"></span>
+                    <blockquote class="text-xl sm:text-3xl font-semibold text-[#0B0F19] leading-snug"
+                                x-text="'“' + activeNote.quote + '”'"></blockquote>
+                    <div class="mt-7 pt-5 border-t border-[#0B0F19]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p class="font-bold text-sm text-[#0B0F19]" x-text="activeNote.author"></p>
+                        <p class="font-mono text-xs text-[#0B0F19]/60" x-text="activeNote.role"></p>
+                    </div>
+                </div>
+
+                <!-- Giant Split Watermark: CLIENT [Developer Badge] NOTES -->
+                <div class="pt-6 flex items-center justify-center gap-4 sm:gap-8 select-none overflow-hidden">
+                    <span class="font-display uppercase text-[clamp(3.2rem,11vw,9.5rem)] text-[#0B0F19]/[0.09] leading-none">CLIENT</span>
+                    <div class="shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-2xl rotate-45 border-2 border-[#2563EB] bg-[#0B0F19] flex items-center justify-center">
+                        <span class="-rotate-45 font-display text-xl sm:text-3xl text-[#DBEAFE]" x-text="profile.initials"></span>
+                    </div>
+                    <span class="font-display uppercase text-[clamp(3.2rem,11vw,9.5rem)] text-[#0B0F19]/[0.09] leading-none">NOTES</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- 11. INTERACTIVE CONTACT BRIEF BUILDER (LET'S VIBE SOMETHING REAL!) -->
+        <!-- ================================================================== -->
+        <section id="contact" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left 5 Cols: Oversized Headline + Signature Flower + Direct Info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // START A BUILD</p>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,7.2vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
+                            LET&rsquo;S VIBE<br />SOMETHING<br /><span class="text-[#2563EB]">REAL!</span>
+                        </h2>
+                    </div>
+
+                    <!-- Signature Geometric 10-Petal Flower SVG -->
+                    <div class="flex items-center gap-5">
+                        <svg class="contact-flower-spin w-20 h-20 shrink-0" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                            <g stroke="#0B0F19" stroke-width="3" fill="#DBEAFE">
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
+                            </g>
+                            <circle cx="120" cy="120" r="34" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
+                            <circle cx="120" cy="120" r="10" fill="#0B0F19" />
+                        </svg>
+                        <div class="space-y-1">
+                            <p class="font-mono text-xs font-bold uppercase text-[#0B0F19]">DIRECT RESPONSE IN &lt;24H</p>
+                            <p class="text-xs text-[#0B0F19]/70" x-text="profile.locationShort"></p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
                         <button type="button"
                                 @click="copyEmail()"
-                                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-white hover:text-[#0B0F19] text-white font-mono text-xs sm:text-sm font-semibold transition cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
+                                class="w-full sm:w-auto inline-flex items-center justify-between gap-3 px-5 py-3 rounded-xl border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] font-mono text-sm font-semibold text-[#0B0F19] transition cursor-pointer">
                             <span x-text="profile.email"></span>
+                            <span class="text-xs text-[#2563EB]">COPY</span>
                         </button>
 
-                        <div class="flex items-center gap-2.5">
+                        <div>
                             <button type="button"
                                     @click="openCv()"
-                                    class="flex-1 sm:flex-none px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-white font-mono text-xs uppercase tracking-wider transition cursor-pointer">
-                                Printable CV
+                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B0F19] hover:bg-[#2563EB] text-white font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+                                View Resume / CV &nearr;
                             </button>
-                            <a :href="githubUrl"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-full border border-white/25 hover:bg-[#DBEAFE] hover:text-[#0B0F19] hover:border-[#DBEAFE] text-white font-mono text-xs uppercase tracking-wider transition">
-                                GitHub &nearr;
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Brutalist Brief Builder Card (TELL ME ABOUT IT) -->
+                <div class="lg:col-span-7 rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-9 brutal-shadow">
+                    <div class="flex items-center justify-between gap-3 pb-5 border-b-2 border-[#0B0F19]/10 mb-6">
+                        <h3 class="font-display uppercase text-3xl sm:text-4xl text-[#0B0F19]">TELL ME ABOUT IT</h3>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] font-bold">BRIEF BUILDER</span>
+                    </div>
+
+                    <!-- Form State -->
+                    <form x-show="!briefSubmitted" @submit.prevent="submitBrief()" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="brief_name" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-1.5">Your Name</label>
+                                <input id="brief_name"
+                                       type="text"
+                                       x-model="brief.name"
+                                       required
+                                       placeholder="Alex Morgan"
+                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
+                            </div>
+                            <div>
+                                <label for="brief_email" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-1.5">Work Email</label>
+                                <input id="brief_email"
+                                       type="email"
+                                       x-model="brief.email"
+                                       required
+                                       placeholder="alex@company.com"
+                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="brief_message" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-1.5">What are we building?</label>
+                            <textarea id="brief_message"
+                                      rows="4"
+                                      x-model="brief.message"
+                                      required
+                                      placeholder="Tell me about the product, Laravel/AI features, or remote engineering role..."
+                                      class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-3 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition"></textarea>
+                        </div>
+
+                        <!-- Budget Pills -->
+                        <div>
+                            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Estimated Budget</p>
+                            <div class="flex flex-wrap gap-2">
+                                <template x-for="opt in budgetOptions" :key="opt">
+                                    <button type="button"
+                                            @click="brief.budget = opt"
+                                            :class="brief.budget === opt
+                                                ? 'bg-[#2563EB] text-white border-[#0B0F19]'
+                                                : 'bg-[#F6F7F9] text-[#0B0F19] border-[#0B0F19]/20 hover:border-[#0B0F19]'"
+                                            class="px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
+                                            x-text="opt"></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Pills -->
+                        <div>
+                            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Target Timeline</p>
+                            <div class="flex flex-wrap gap-2">
+                                <template x-for="opt in timelineOptions" :key="opt">
+                                    <button type="button"
+                                            @click="brief.timeline = opt"
+                                            :class="brief.timeline === opt
+                                                ? 'bg-[#0B0F19] text-white border-[#0B0F19]'
+                                                : 'bg-[#F6F7F9] text-[#0B0F19] border-[#0B0F19]/20 hover:border-[#0B0F19]'"
+                                            class="px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
+                                            x-text="opt"></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <p x-show="briefError" x-cloak class="font-mono text-xs text-[#2563EB] font-semibold" x-text="briefError"></p>
+
+                        <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-sm font-bold uppercase tracking-wider border-2 border-[#0B0F19] brutal-shadow-sm transition cursor-pointer">
+                            Send the brief &rarr;
+                        </button>
+                    </form>
+
+                    <!-- Instant Confirmation State -->
+                    <div x-show="briefSubmitted" x-cloak class="py-6 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DBEAFE] border border-[#2563EB] font-mono text-xs font-bold text-[#2563EB]">
+                            &#10003; BRIEF LOCKED IN
+                        </div>
+                        <h4 class="font-display uppercase text-4xl text-[#0B0F19]">
+                            THANKS, <span class="text-[#2563EB]" x-text="brief.name"></span>!
+                        </h4>
+                        <p class="text-sm text-[#0B0F19]/80 leading-relaxed">
+                            Your brief (<strong x-text="brief.budget"></strong> · <strong x-text="brief.timeline"></strong>) is formatted and ready. Launch it in your mail client or copy my direct email below.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a :href="mailtoBriefHref"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-xs font-bold uppercase tracking-wider transition">
+                                Open in Email App &nearr;
                             </a>
+                            <button type="button"
+                                    @click="copyEmail()"
+                                    class="px-5 py-3 rounded-full border-2 border-[#0B0F19] bg-[#F6F7F9] hover:bg-[#DBEAFE] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer">
+                                Copy Direct Email
+                            </button>
+                            <button type="button"
+                                    @click="resetBrief()"
+                                    class="text-xs font-mono text-[#0B0F19]/60 hover:text-[#0B0F19] underline cursor-pointer">
+                                Edit brief
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -677,14 +921,78 @@
         </section>
     </main>
 
-    <!-- Minimal Footer -->
-    <footer class="border-t-2 border-[#0B0F19] bg-[#F6F7F9]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#0B0F19]/70">
-            <p class="tabular-nums">&copy; <span x-text="year"></span> <span x-text="profile.brand"></span> // <span x-text="profile.role"></span></p>
-            <div class="flex items-center gap-5">
-                <button type="button" @click="copyEmail()" class="hover:text-[#2563EB] transition cursor-pointer" x-text="profile.email"></button>
-                <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] transition">GITHUB</a>
-                <button type="button" @click="openCv()" class="hover:text-[#2563EB] transition cursor-pointer">RESUME</button>
+    <!-- ====================================================================== -->
+    <!-- 12. GIANT EDITORIAL FOOTER WITH LIVE WITA CLOCK                        -->
+    <!-- ====================================================================== -->
+    <footer class="bg-[#F6F7F9] text-[#0B0F19] pt-16 overflow-hidden">
+        <!-- Top Metadata Row -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+            <!-- Say Hi -->
+            <div class="lg:col-span-3 space-y-2.5">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Say hi</p>
+                <button type="button"
+                        @click="copyEmail()"
+                        class="block font-semibold text-base text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer"
+                        x-text="profile.email"></button>
+                <button type="button"
+                        @click="openCv()"
+                        class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
+                    Open Printable CV &nearr;
+                </button>
+            </div>
+
+            <!-- Menu Links -->
+            <div class="lg:col-span-3 space-y-2">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Menu</p>
+                <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#0B0F19]/80">
+                    <a href="#about-stage" class="hover:text-[#2563EB]">About</a>
+                    <a href="#workflow" class="hover:text-[#2563EB]">Workflow</a>
+                    <a href="#projects" class="hover:text-[#2563EB]">Projects</a>
+                    <a href="#playground" class="hover:text-[#2563EB]">Playground</a>
+                    <a href="#contact" class="hover:text-[#2563EB]">Contact</a>
+                </div>
+            </div>
+
+            <!-- Live Real-Time WITA Clock -->
+            <div class="lg:col-span-4 space-y-1.5">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">
+                    LOCAL TIME · WITA (ASIA/MAKASSAR)
+                </p>
+                <p class="font-display text-4xl sm:text-5xl text-[#2563EB] tabular-nums tracking-wider leading-none"
+                   x-text="witaTime"></p>
+                <p class="font-mono text-[11px] text-[#0B0F19]/65">
+                    <span x-text="witaDate"></span> &middot; Working with clients worldwide
+                </p>
+            </div>
+
+            <!-- Circular Electric Cobalt Back to Top Button -->
+            <div class="lg:col-span-2 flex lg:justify-end">
+                <button type="button"
+                        @click="scrollToTop()"
+                        aria-label="Back to top"
+                        class="w-16 h-16 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white border-2 border-[#0B0F19] brutal-shadow-sm flex flex-col items-center justify-center font-mono text-[10px] font-bold uppercase transition cursor-pointer">
+                    <span class="text-base leading-none">&uarr;</span>
+                    <span class="mt-0.5">TOP</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Edge-to-Edge Giant Condensed Brand Display -->
+        <div class="w-full px-2 sm:px-4 leading-none select-none overflow-hidden text-center">
+            <p class="font-display uppercase text-[#2563EB] text-[clamp(4.8rem,20.5vw,21rem)] leading-[0.8] tracking-tight -mb-[0.06em]">
+                RHAAZERM
+            </p>
+        </div>
+
+        <!-- Solid Electric Cobalt Bottom Copyright Bar -->
+        <div class="bg-[#2563EB] text-white border-t-2 border-[#0B0F19]">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs">
+                <p>&copy; <span x-text="year"></span> Rhaazerm &mdash; Vibe coded with care</p>
+                <div class="flex items-center gap-3">
+                    <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a :href="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
+                </div>
             </div>
         </div>
     </footer>
@@ -695,7 +1003,7 @@
     <div x-show="drawerProject"
          x-cloak
          x-transition.opacity.duration.150ms
-         class="fixed inset-0 z-50 flex justify-end bg-[#0B0F19]/65 backdrop-blur-xs"
+         class="fixed inset-0 z-50 flex justify-end bg-[#0B0F19]/70 backdrop-blur-xs"
          @click.self="closeDrawer()"
          role="dialog"
          aria-modal="true">
@@ -709,7 +1017,6 @@
              class="w-full max-w-2xl bg-[#F6F7F9] text-[#0B0F19] border-l-2 border-[#0B0F19] h-full overflow-y-auto flex flex-col">
             <template x-if="drawerProject">
                 <div class="flex flex-col min-h-full">
-                    <!-- Drawer Header -->
                     <div class="sticky top-0 z-10 px-6 py-4 border-b-2 border-[#0B0F19] bg-[#0B0F19] text-white flex items-center justify-between gap-4">
                         <div class="min-w-0">
                             <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]">
@@ -719,7 +1026,7 @@
                         </div>
                         <button type="button"
                                 @click="closeDrawer()"
-                                aria-label="Close architecture drawer"
+                                aria-label="Close case study drawer"
                                 class="w-9 h-9 rounded-full border border-white/25 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition cursor-pointer shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -727,9 +1034,8 @@
                         </button>
                     </div>
 
-                    <!-- Drawer Body -->
                     <div class="p-6 sm:p-7 space-y-7 flex-1">
-                        <!-- System Architecture SVG Flow Diagram -->
+                        <!-- System Architecture SVG Flow -->
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#2563EB]">System Architecture Flow</p>
@@ -766,19 +1072,17 @@
                             </div>
                         </div>
 
-                        <!-- Problem & Solution Cards -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="rounded-xl border-2 border-[#0B0F19]/20 bg-white p-4">
                                 <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB] mb-1.5">Problem</p>
                                 <p class="text-xs text-[#0B0F19]/80 leading-relaxed" x-text="drawerProject.problem"></p>
                             </div>
-                            <div class="rounded-xl border-2 border-[#0B0F19] bg-[#DBEAFE]/60 p-4">
+                            <div class="rounded-xl border-2 border-[#0B0F19] bg-[#DBEAFE]/65 p-4">
                                 <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0B0F19] mb-1.5">Engineering Solution</p>
                                 <p class="text-xs text-[#0B0F19] leading-relaxed" x-text="drawerProject.solution"></p>
                             </div>
                         </div>
 
-                        <!-- Engineering Highlights -->
                         <div>
                             <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#0B0F19] mb-3">Key Engineering Highlights</p>
                             <ul class="space-y-2.5">
@@ -791,7 +1095,6 @@
                             </ul>
                         </div>
 
-                        <!-- Stack Tags -->
                         <div class="flex flex-wrap gap-1.5">
                             <template x-for="tech in drawerProject.stack" :key="tech">
                                 <span class="font-mono text-xs font-medium px-3 py-1 rounded-full bg-[#0B0F19] text-[#F6F7F9]" x-text="tech"></span>
@@ -799,9 +1102,8 @@
                         </div>
                     </div>
 
-                    <!-- Drawer Footer -->
                     <div class="sticky bottom-0 px-6 py-4 border-t-2 border-[#0B0F19] bg-[#F6F7F9] flex flex-wrap items-center justify-between gap-3">
-                        <a :href="repo(drawerProject)"
+                        <a :href="repo(drawerProject.repo)"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider transition">
@@ -835,7 +1137,7 @@
     <div x-show="cvOpen"
          x-cloak
          x-transition.opacity.duration.150ms
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B0F19]/70 backdrop-blur-xs"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B0F19]/75 backdrop-blur-xs"
          @click.self="closeCv()"
          role="dialog"
          aria-modal="true">
@@ -865,7 +1167,7 @@
                     <div class="font-mono text-[11px] text-[#0B0F19]/75 sm:text-right space-y-0.5">
                         <p x-text="profile.email"></p>
                         <p x-text="githubUrl.replace('https://', '')"></p>
-                        <p x-text="profile.location"></p>
+                        <p x-text="profile.locationShort"></p>
                     </div>
                 </div>
 

@@ -7,19 +7,24 @@ import {
     profile,
     githubUrl,
     repoUrl,
-    metrics,
-    workflowSteps,
     manifestoWords,
-    vibeCards,
+    metrics,
+    capabilityPillars,
+    capabilities,
+    vibeLetters,
     marqueeItems,
     projects,
+    playgroundItems,
+    clientNotes,
+    budgetOptions,
+    timelineOptions,
 } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 let lenisInstance = null;
 
-function initSmoothScrollAndMotion() {
+function initScrollChoreography() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReducedMotion) {
@@ -36,7 +41,7 @@ function initSmoothScrollAndMotion() {
         gsap.ticker.lagSmoothing(0);
     }
 
-    // Intercept hash anchor links for silky Lenis navigation
+    // Smooth Lenis anchor links
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (event) => {
             const targetId = anchor.getAttribute('href');
@@ -46,7 +51,7 @@ function initSmoothScrollAndMotion() {
 
             event.preventDefault();
             if (lenisInstance) {
-                lenisInstance.scrollTo(targetEl, { offset: -76, duration: 1.05 });
+                lenisInstance.scrollTo(targetEl, { offset: 0, duration: 1.1 });
             } else {
                 targetEl.scrollIntoView({ behavior: 'smooth' });
             }
@@ -56,211 +61,432 @@ function initSmoothScrollAndMotion() {
     if (prefersReducedMotion) {
         document.querySelectorAll('.manifesto-word').forEach((el) => {
             el.style.opacity = '1';
+        });
+        document.querySelectorAll('.hero-badge, .bio-flank-left, .bio-flank-right').forEach((el) => {
+            el.style.opacity = '1';
             el.style.transform = 'none';
         });
         return;
     }
 
-    // Hero entrance choreography
-    gsap.from('.hero-stagger', {
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-    });
+    const mm = gsap.matchMedia();
 
-    // Subtle parallax on giant hero display type
-    const heroWordmark = document.querySelector('.hero-wordmark-parallax');
-    if (heroWordmark) {
-        gsap.to(heroWordmark, {
-            yPercent: 18,
+    // -----------------------------------------------------------------------
+    // SECTION 2: HERO + SCROLL-SCRUBBED 10-PETAL FLOWER ZOOM TRANSITION
+    // -----------------------------------------------------------------------
+    mm.add(
+        {
+            isDesktop: '(min-width: 768px)',
+            isMobile: '(max-width: 767px)',
+        },
+        (context) => {
+            const { isDesktop } = context.conditions;
+
+            const heroTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: isDesktop ? '+=200%' : '+=135%',
+                    pin: true,
+                    scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                },
+            });
+
+            // Phase 1 (0% -> 28%): Top display title glides up, hero copy fades, flower centers, 3 badges pop in
+            heroTl
+                .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0)
+                .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.22, ease: 'power2.in' }, 0.04)
+                .to(
+                    '.hero-flower-wrap',
+                    {
+                        y: isDesktop ? '-24vh' : '-20vh',
+                        scale: isDesktop ? 1.2 : 1.08,
+                        rotation: 32,
+                        duration: 0.26,
+                        ease: 'power2.out',
+                    },
+                    0
+                )
+                .fromTo(
+                    '.hero-badge-prompt',
+                    { scale: 0.45, opacity: 0, rotation: -22, y: 24 },
+                    { scale: 1, opacity: 1, rotation: -10, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
+                    0.14
+                )
+                .fromTo(
+                    '.hero-badge-build',
+                    { scale: 0.45, opacity: 0, rotation: 20, y: 24 },
+                    { scale: 1, opacity: 1, rotation: 8, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
+                    0.18
+                )
+                .fromTo(
+                    '.hero-badge-ship',
+                    { scale: 0.45, opacity: 0, rotation: -16, y: 24 },
+                    { scale: 1, opacity: 1, rotation: -6, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
+                    0.22
+                )
+                // Brief hold so user reads PROMPT / BUILD / SHIP ✓
+                .to('.hero-badge', { opacity: 0, scale: 0.7, duration: 0.14, ease: 'power2.in' }, 0.44)
+                // Phase 2 (42% -> 100%): Full 360deg rotation & scale: 22 viewport wipe into Cobalt Manifesto
+                .to(
+                    '.hero-flower-wrap',
+                    {
+                        rotation: 392,
+                        scale: isDesktop ? 22 : 18,
+                        duration: 0.56,
+                        ease: 'power2.in',
+                    },
+                    0.42
+                )
+                .to(
+                    '.hero-cobalt-wipe',
+                    {
+                        opacity: 1,
+                        duration: 0.24,
+                        ease: 'power1.inOut',
+                    },
+                    0.76
+                );
+
+            // -----------------------------------------------------------------
+            // SECTION 4: SCROLL-SHRINKING PORTRAIT TO 45° DIAMOND + SPLIT BIO
+            // -----------------------------------------------------------------
+            const diamondTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#about-stage',
+                    start: 'top top',
+                    end: isDesktop ? '+=155%' : '+=110%',
+                    pin: true,
+                    scrub: 0.9,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                },
+            });
+
+            diamondTl
+                .fromTo(
+                    '.diamond-portrait-frame',
+                    {
+                        scale: isDesktop ? 2.15 : 1.55,
+                        rotation: 0,
+                        borderRadius: '0px',
+                    },
+                    {
+                        scale: 1,
+                        rotation: 45,
+                        borderRadius: '20px',
+                        duration: 0.55,
+                        ease: 'power2.inOut',
+                    },
+                    0
+                )
+                .fromTo(
+                    '.diamond-portrait-inner',
+                    { rotation: 0, scale: 1.04 },
+                    { rotation: -45, scale: 1.28, duration: 0.55, ease: 'power2.inOut' },
+                    0
+                )
+                .fromTo(
+                    '.bio-flank-left',
+                    { x: isDesktop ? -44 : 0, y: isDesktop ? 0 : 24, opacity: 0 },
+                    { x: 0, y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+                    0.42
+                )
+                .fromTo(
+                    '.bio-flank-right',
+                    { x: isDesktop ? 44 : 0, y: isDesktop ? 0 : 24, opacity: 0 },
+                    { x: 0, y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+                    0.46
+                )
+                .fromTo(
+                    '.diamond-caption',
+                    { opacity: 0, y: 12 },
+                    { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+                    0.56
+                );
+
+            // -----------------------------------------------------------------
+            // SECTION 5: DUAL-DIRECTION SPLIT-SCREEN BILLBOARD PARALLAX
+            // -----------------------------------------------------------------
+            gsap.fromTo(
+                '.split-col-left',
+                { yPercent: -24 },
+                {
+                    yPercent: 4,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#split-billboard',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: true,
+                        invalidateOnRefresh: true,
+                    },
+                }
+            );
+
+            gsap.fromTo(
+                '.split-col-right',
+                { yPercent: 4 },
+                {
+                    yPercent: -24,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#split-billboard',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: true,
+                        invalidateOnRefresh: true,
+                    },
+                }
+            );
+        }
+    );
+
+    // -----------------------------------------------------------------------
+    // SECTION 3: ELECTRIC COBALT MANIFESTO WORD-BY-WORD SCRUBBED REVEAL
+    // -----------------------------------------------------------------------
+    const manifestoEl = document.querySelector('#manifesto');
+    const words = gsap.utils.toArray('.manifesto-word');
+    if (manifestoEl && words.length) {
+        gsap.to(words, {
+            opacity: 1,
+            stagger: 0.08,
             ease: 'none',
             scrollTrigger: {
-                trigger: '#hero',
-                start: 'top top',
+                trigger: manifestoEl,
+                start: 'top 76%',
+                end: 'bottom 58%',
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+            },
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // SECTION 7: SCROLL-SCRUBBED HORIZONTAL STRIPE SHIFT ON V-I-B-E BLOCKS
+    // -----------------------------------------------------------------------
+    document.querySelectorAll('.vibe-stripe-layer').forEach((layer) => {
+        const dir = Number(layer.getAttribute('data-dir') || 1);
+        gsap.fromTo(
+            layer,
+            { backgroundPositionY: '0px' },
+            {
+                backgroundPositionY: dir > 0 ? '96px' : '-96px',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#vibe-grid',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                },
+            }
+        );
+    });
+
+    // Subtle rotation on Contact flower
+    const contactFlower = document.querySelector('.contact-flower-spin');
+    if (contactFlower) {
+        gsap.to(contactFlower, {
+            rotation: 180,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#contact',
+                start: 'top bottom',
                 end: 'bottom top',
                 scrub: true,
             },
         });
     }
 
-    // Workflow Bloom geometric reveal
-    const workflowSection = document.querySelector('#workflow');
-    if (workflowSection) {
-        gsap.from('.workflow-bloom-node', {
-            scale: 0.78,
-            opacity: 0,
-            y: 22,
-            duration: 0.7,
-            stagger: 0.14,
-            ease: 'back.out(1.4)',
-            scrollTrigger: {
-                trigger: workflowSection,
-                start: 'top 76%',
-                once: true,
-            },
-        });
-
-        gsap.from('.workflow-step-card', {
-            y: 30,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: workflowSection,
-                start: 'top 72%',
-                once: true,
-            },
-        });
+    // Recalculate triggers after web fonts settle and on resize
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
-    // Full-Bleed Electric Cobalt Manifesto — Scroll-scrubbed word-by-word kinetic reveal
-    const manifestoSection = document.querySelector('#manifesto');
-    const words = gsap.utils.toArray('.manifesto-word');
-    if (manifestoSection && words.length > 0) {
-        gsap.to(words, {
-            opacity: 1,
-            y: 0,
-            stagger: 0.06,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: manifestoSection,
-                start: 'top 78%',
-                end: 'bottom 58%',
-                scrub: 0.6,
-            },
-        });
-    }
-
-    // Diamond Portrait & Bio Split reveal
-    const aboutSection = document.querySelector('#about');
-    if (aboutSection) {
-        gsap.from('.about-reveal', {
-            y: 28,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: aboutSection,
-                start: 'top 75%',
-                once: true,
-            },
-        });
-
-        gsap.from('.metric-tile', {
-            y: 20,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: '.metrics-strip',
-                start: 'top 84%',
-                once: true,
-            },
-        });
-    }
-
-    // V-I-B-E 4-column modular grid stagger
-    const vibeSection = document.querySelector('#vibe');
-    if (vibeSection) {
-        gsap.from('.vibe-card-scene', {
-            y: 34,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: vibeSection,
-                start: 'top 78%',
-                once: true,
-            },
-        });
-    }
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
 }
 
 Alpine.data('vibePortfolio', () => ({
     profile,
     githubUrl,
-    metrics,
-    workflowSteps,
     manifestoWords,
-    vibeCards,
+    metrics,
+    capabilityPillars,
+    capabilities,
+    vibeLetters,
     marqueeItems,
     projects,
+    playgroundItems,
+    clientNotes,
+    budgetOptions,
+    timelineOptions,
     year: new Date().getFullYear(),
 
-    // Interactive states
-    activeWorkflow: 0,
-    activeProjectIndex: 0,
+    // Section 6: Capabilities accordion
+    activeCapabilityIdx: 0,
+
+    // Section 8: Interactive Project Showcase Stage + 45° Diamond Wipe
+    activeProjectIdx: 0,
     drawerProject: null,
+
+    // Section 10: Client Notes Carousel
+    activeNoteIdx: 0,
+
+    // Section 11: Contact Brief Builder
+    brief: {
+        name: '',
+        email: '',
+        message: '',
+        budget: '$1k–$3k',
+        timeline: '1–2 weeks',
+    },
+    briefSubmitted: false,
+    briefError: '',
+
+    // Section 12: Live WITA Clock
+    witaTime: '--:--:--',
+    witaDate: '',
+
+    // Modals, Mobile Nav & Toast
     cvOpen: false,
     mobileMenuOpen: false,
-    flippedVibe: {},
-
-    // 3D Hero Tilt state
-    tiltX: 0,
-    tiltY: 0,
-    glareX: 50,
-    glareY: 50,
-
-    // Toast notification
     toast: '',
     toastTimer: null,
 
     init() {
+        this.updateWitaClock();
+        setInterval(() => this.updateWitaClock(), 1000);
+
         window.addEventListener('afterprint', () => {
             document.documentElement.classList.remove('print-cv');
         });
 
         this.$nextTick(() => {
-            initSmoothScrollAndMotion();
+            initScrollChoreography();
         });
     },
 
-    get activeProject() {
-        return this.projects[this.activeProjectIndex] || this.projects[0];
+    get activeCapability() {
+        return this.capabilities[this.activeCapabilityIdx] || this.capabilities[0];
     },
 
-    repo(project) {
-        return repoUrl(project.repo);
+    get activeProject() {
+        return this.projects[this.activeProjectIdx] || this.projects[0];
+    },
+
+    get activeNote() {
+        return this.clientNotes[this.activeNoteIdx] || this.clientNotes[0];
+    },
+
+    repo(repoName) {
+        return repoUrl(repoName);
     },
 
     layerLabel(layer) {
         return { client: 'UI', service: 'SVC', ai: 'AI', data: 'DB' }[layer] ?? layer;
     },
 
-    selectProject(index) {
-        this.activeProjectIndex = index;
+    // 45° Diamond Wipe Transition when switching projects
+    switchProject(index) {
+        if (index === this.activeProjectIdx) return;
+
+        const stageLayer = this.$refs.diamondStage;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!stageLayer || reduced) {
+            this.activeProjectIdx = index;
+            return;
+        }
+
+        gsap.killTweensOf(stageLayer);
+        gsap.to(stageLayer, {
+            clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)',
+            duration: 0.22,
+            ease: 'power2.in',
+            onComplete: () => {
+                this.activeProjectIdx = index;
+                gsap.fromTo(
+                    stageLayer,
+                    { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)', scale: 1.06 },
+                    {
+                        clipPath: 'polygon(50% -55%, 155% 50%, 50% 155%, -55% 50%)',
+                        scale: 1,
+                        duration: 0.45,
+                        ease: 'power3.out',
+                    }
+                );
+            },
+        });
     },
 
-    handleHeroTilt(event) {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        this.tiltY = Number(((px - 0.5) * 22).toFixed(2));
-        this.tiltX = Number(((0.5 - py) * 20).toFixed(2));
-        this.glareX = Math.round(px * 100);
-        this.glareY = Math.round(py * 100);
+    prevNote() {
+        this.activeNoteIdx = (this.activeNoteIdx - 1 + this.clientNotes.length) % this.clientNotes.length;
     },
 
-    resetHeroTilt() {
-        this.tiltX = 0;
-        this.tiltY = 0;
-        this.glareX = 50;
-        this.glareY = 50;
+    nextNote() {
+        this.activeNoteIdx = (this.activeNoteIdx + 1) % this.clientNotes.length;
     },
 
-    toggleVibeFlip(index) {
-        this.flippedVibe[index] = !this.flippedVibe[index];
+    submitBrief() {
+        if (!this.brief.name.trim() || !this.brief.email.trim() || !this.brief.message.trim()) {
+            this.briefError = 'Please fill in your name, email, and a short project summary.';
+            return;
+        }
+        this.briefError = '';
+        this.briefSubmitted = true;
+        this.notify('BRIEF PREPARED — READY TO LAUNCH');
+    },
+
+    resetBrief() {
+        this.briefSubmitted = false;
+        this.brief.name = '';
+        this.brief.email = '';
+        this.brief.message = '';
+    },
+
+    get mailtoBriefHref() {
+        const subject = encodeURIComponent(`Project Brief from ${this.brief.name} (${this.brief.budget} · ${this.brief.timeline})`);
+        const body = encodeURIComponent(
+            `Name: ${this.brief.name}\nEmail: ${this.brief.email}\nBudget: ${this.brief.budget}\nTimeline: ${this.brief.timeline}\n\nProject Brief:\n${this.brief.message}`
+        );
+        return `mailto:${this.profile.email}?subject=${subject}&body=${body}`;
+    },
+
+    updateWitaClock() {
+        try {
+            const now = new Date();
+            this.witaTime = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Makassar',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+            }).format(now);
+            this.witaDate = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Makassar',
+                weekday: 'short',
+                month: 'short',
+                day: '2-digit',
+            }).format(now);
+        } catch (_) {
+            const now = new Date();
+            this.witaTime = now.toTimeString().slice(0, 8);
+        }
+    },
+
+    scrollToTop() {
+        if (lenisInstance) {
+            lenisInstance.scrollTo(0, { duration: 1.2 });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     },
 
     setScrollLock(locked) {
@@ -308,7 +534,7 @@ Alpine.data('vibePortfolio', () => ({
         clearTimeout(this.toastTimer);
         this.toastTimer = setTimeout(() => {
             this.toast = '';
-        }, 2200);
+        }, 2400);
     },
 
     async copyEmail() {

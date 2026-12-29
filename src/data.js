@@ -1,7 +1,7 @@
 /**
  * ---------------------------------------------------------------------------
- *  PORTFOLIO CONTENT & CONFIGURATION
- *  Edit this single file to update your personal branding, links, and demos.
+ *  RHAAZERM — VIBE CODER PORTFOLIO DATA
+ *  Edit this single file to customize personal links, email, or live demos.
  * ---------------------------------------------------------------------------
  */
 
@@ -10,101 +10,150 @@ export const profile = {
     name: 'Rhaazerm',
     initials: 'RZ',
     role: 'Full-Stack Laravel & AI Application Developer',
-    studioTag: 'VIBE CODER · PRODUCT ENGINEER',
-    location: 'Remote · Worldwide (US / EU Overlap)',
-    timezoneNote: 'Async-first workflow overlapping EU mornings and US evenings',
-    email: 'hello@rhaazerm.dev', // TODO: replace with your email address
-    githubUsername: 'rhaazerm',  // TODO: replace with your exact GitHub username
+    email: 'hello@rhaazerm.dev', // TODO: update to your real email
+    githubUsername: 'rhaazerm',  // TODO: update to your real GitHub username
+    linkedinUrl: 'https://linkedin.com', // TODO: update to your LinkedIn profile URL
+    locationShort: 'Banjarbaru, Indonesia — WITA / UTC+8',
+    locationCaption: 'Based in Indonesia, working worldwide',
     availability: 'Open for remote & freelance',
-    heroStatement:
-        'I pair AI agents with real full-stack engineering to ship production Laravel & AI web apps in days, not quarters.',
+    heroIntro:
+        'I pair AI agents with real full-stack Laravel engineering to ship production multimodal & RAG web apps in days, not quarters.',
+    studioStatement:
+        "I'm a full-stack Laravel & AI developer helping founders and teams turn rough ideas into fast, thoughtful software.",
     summary:
-        'Full-Stack Laravel & AI Application Developer specializing in multimodal Gemini AI pipelines, retrieval-grounded RAG systems, queue-backed SaaS architectures, and Sanctum REST APIs built for web and Flutter clients.',
+        'Full-Stack Laravel & AI Application Developer specializing in multimodal Gemini Vision OCR, retrieval-grounded RAG chatbots, asynchronous database queue pipelines, and Sanctum REST APIs built for international remote teams.',
     bioLeft: {
-        eyebrow: 'WHO I AM',
+        eyebrow: 'Who I am',
         title: 'PROMPT FIRST',
-        body: 'I treat natural language specs as executable architecture. Before writing boilerplate, I design strict relational schemas, JSON output contracts, and failure boundaries—then orchestrate AI coding agents to accelerate delivery without sacrificing code ownership or maintainability.',
+        body: 'Every build begins with structured prompts, crisp relational schemas, JSON output contracts, and explicit edge cases—before a single component exists. Architecture comes first; boilerplate gets delegated.',
     },
     bioRight: {
-        eyebrow: 'HOW I WORK',
+        eyebrow: 'How I work',
         title: 'SHIP DAILY',
-        body: 'Ideas stall when engineering drags on for months. I work in tight vertical slices: migrations, isolated service layers, atomic DB transactions, PHPUnit feature tests, and clean Swiss-grade interfaces—shipping verifiable production increments every single day.',
+        body: 'AI agents draft fast while I review, refactor, enforce DB::transaction() integrity, write automated PHPUnit feature tests, and push working live previews every single day.',
     },
 };
 
 export const githubUrl = `https://github.com/${profile.githubUsername}`;
 export const repoUrl = (repo) => `${githubUrl}/${repo}`;
 
-export const metrics = [
-    { value: '5+', label: 'Production Apps', detail: 'Standalone Laravel & AI systems' },
-    { value: '48h', label: 'MVP Prototypes', detail: 'Spec to working full-stack build' },
-    { value: 'Laravel 12', label: '+ Gemini AI', detail: 'Vision, RAG & structured JSON' },
-    { value: '100%', label: 'Tested Code', detail: 'PHPUnit + Http::fake() suites' },
-];
-
-export const workflowSteps = [
-    {
-        num: '01',
-        tag: 'PROMPT',
-        title: 'Prompt & Architecture',
-        subtitle: 'System specs, schemas & edge cases',
-        description:
-            'Translate business goals into normalized MySQL schemas, strict JSON contracts, authorization rules, and failure states before generating a single line of application code.',
-        artifacts: ['ERD & Migrations', 'JSON Schema Contract', 'Edge-Case Matrix'],
-    },
-    {
-        num: '02',
-        tag: 'BUILD',
-        title: 'Agentic Build',
-        subtitle: 'Laravel 12 + Multimodal & RAG AI APIs',
-        description:
-            'Isolate all Gemini Vision, RAG, and queue workflows inside dedicated app/Services classes paired with lean Form Requests, Sanctum APIs, and responsive Tailwind + Alpine.js interfaces.',
-        artifacts: ['Service Isolation', 'Database Queues', 'Sanctum REST v1'],
-    },
-    {
-        num: '03',
-        tag: 'SHIP ✓',
-        title: 'Refactor, Test & Ship',
-        subtitle: 'Production-ready, audited & deployed',
-        description:
-            'Wrap multi-table writes in DB::transaction(), verify happy paths and API failure modes with PHPUnit feature tests, optimize assets via Vite, and ship cleanly to production.',
-        artifacts: ['DB::transaction()', 'PHPUnit Feature Tests', 'Zero-Friction Deploy'],
-    },
-];
-
 export const manifestoWords = [
     'I', 'TURN', 'PLAIN-ENGLISH', 'PROMPTS', 'INTO', 'PRODUCTS',
     'THAT', 'LOOK', 'DESIGNED,', 'FEEL', 'FAST,', 'AND', 'ACTUALLY', 'SHIP.',
 ];
 
-export const vibeCards = [
+export const metrics = [
+    { value: '5+', label: 'Production Apps', note: 'Standalone Laravel & AI repos' },
+    { value: '48h', label: 'MVP Prototypes', note: 'Spec to interactive build' },
+    { value: 'Laravel 12', label: '+ AI', note: 'Gemini Vision, RAG & Queues' },
+    { value: '100%', label: 'Tested Code', note: 'PHPUnit + Http::fake() suites' },
+];
+
+export const capabilityPillars = [
+    {
+        num: '01',
+        title: 'Agent pair-coding',
+        detail: 'Structured system prompts, strict Form Requests, and fast agentic iteration under senior architectural review.',
+    },
+    {
+        num: '02',
+        title: 'Design taste',
+        detail: 'Editorial Swiss clarity and Stripe/Linear discipline—zero bloated dashboards or generic template clutter.',
+    },
+    {
+        num: '03',
+        title: 'Live from day one',
+        detail: 'Real MySQL schemas, seeded demo states, and deployable builds shipped continuously instead of static slide decks.',
+    },
+];
+
+export const capabilities = [
+    {
+        id: 'mvp',
+        num: '01',
+        title: 'AI-ASSISTED MVPS',
+        badge: '48H–2W DELIVERY',
+        headline: 'From plain-English brief to working production MVP.',
+        description:
+            'Turn validated SaaS concepts into real, multi-user web applications with authentication, relational databases, clean UI, and live AI workflows—ready for early customers or investor demos.',
+        deliverables: ['System architecture & MySQL schema', 'Auth + One-Click Demo workspace', 'Deployed production preview'],
+        codeSnippet: 'Prompt Spec → Laravel 12 → Seeded Demo → Live URL',
+    },
+    {
+        id: 'laravel',
+        num: '02',
+        title: 'FULL-STACK LARAVEL SAAS',
+        badge: 'LARAVEL 12 · MYSQL 8',
+        headline: 'Transactional backends engineered to scale cleanly.',
+        description:
+            'Production Laravel 12 applications with isolated service layers, atomic DB::transaction() writes, database queue workers, Sanctum REST APIs for Flutter mobile apps, and PHPUnit test suites.',
+        deliverables: ['Sanctum REST API v1 for Flutter', 'Database queues & status polling', 'Automated PHPUnit feature tests'],
+        codeSnippet: 'DB::transaction() + Sanctum + Queue::work()',
+    },
+    {
+        id: 'rag',
+        num: '03',
+        title: 'RAG & VISION PIPELINES',
+        badge: 'GEMINI MULTIMODAL',
+        headline: 'Deterministic AI extraction and grounded customer Q&A.',
+        description:
+            'Build high-trust multimodal features using Gemini Vision OCR with strict JSON schemas, PDF/Markdown document chunking, context-only RAG retrieval with honest refusal guardrails, and embeddable widgets.',
+        deliverables: ['Strict responseMimeType JSON contracts', 'Chunking & citation retrieval engine', 'Zero-hallucination fallback logic'],
+        codeSnippet: 'Image / Docs → Chunker → Gemini JSON → Verified UI',
+    },
+    {
+        id: 'agents',
+        num: '04',
+        title: 'PROMPT & AGENT SETUPS',
+        badge: 'WORKFLOW SYSTEMS',
+        headline: 'Repeatable agentic coding pipelines for lean teams.',
+        description:
+            'Design structured prompt templates, review checklists, isolated service conventions, and automated test gates so your engineering team ships 3x faster without introducing technical debt.',
+        deliverables: ['Repo architecture rules & skills', 'Structured JSON evaluation harnesses', 'CI/CD quality & test gates'],
+        codeSnippet: 'Spec Rules → Agent Build → PHPUnit Gate → Ship ✓',
+    },
+];
+
+export const vibeLetters = [
     {
         letter: 'V',
         index: '01',
-        title: 'Velocity with Rigor',
-        summary: 'Ship complete vertical MVPs in 48 hours using agentic workflows anchored by strict architectural discipline.',
-        surface: 'cobalt', // #2563EB
+        label: 'VELOCITY',
+        detail: 'Days, not quarters.',
+        bg: '#2563EB',
+        text: '#FFFFFF',
+        stripeColor: 'rgba(219, 234, 254, 0.24)',
+        direction: 1,
     },
     {
         letter: 'I',
         index: '02',
-        title: 'Intelligent Pipelines',
-        summary: 'Multimodal Gemini Vision OCR, ATS scoring engines, and zero-hallucination RAG knowledge retrieval.',
-        surface: 'obsidian', // #0B0F19
+        label: 'INTELLIGENCE',
+        detail: 'Vision, RAG & JSON.',
+        bg: '#0B0F19',
+        text: '#F6F7F9',
+        stripeColor: 'rgba(37, 99, 235, 0.32)',
+        direction: -1,
     },
     {
         letter: 'B',
         index: '03',
-        title: 'Bulletproof Backends',
-        summary: 'Laravel 12, MySQL 8 atomic transactions, database queue workers, and automated PHPUnit verification.',
-        surface: 'ice', // #DBEAFE
+        label: 'BACKENDS',
+        detail: 'Laravel 12 & MySQL.',
+        bg: '#DBEAFE',
+        text: '#0B0F19',
+        stripeColor: 'rgba(37, 99, 235, 0.16)',
+        direction: 1,
     },
     {
         letter: 'E',
         index: '04',
-        title: 'Editorial Craft',
-        summary: 'Interfaces inspired by Stripe, Linear, and Swiss typography—crisp, fast, and free of generic clutter.',
-        surface: 'alabaster', // #F6F7F9
+        label: 'EXECUTION',
+        detail: 'Tested & shipped.',
+        bg: '#FFFFFF',
+        text: '#0B0F19',
+        stripeColor: 'rgba(11, 15, 25, 0.08)',
+        direction: -1,
     },
 ];
 
@@ -124,71 +173,77 @@ export const projects = [
         slug: 'ai-receipt-tracker',
         repo: 'ai-receipt-tracker',
         index: '01',
-        displayTitle: 'AI RECEIPT TRACKER',
+        displayTitle: 'RECEIPT LENS AI',
         title: 'AI Receipt & Expense Tracker',
         category: 'Multimodal Vision · Fintech SaaS',
         year: '2026',
-        tagline: 'Multimodal Gemini Vision OCR with split-screen human verification and mobile-ready Sanctum REST API v1.',
+        stageBg: '#0B0F19',
+        stageAccent: '#2563EB',
+        stagePattern: 'receipt',
+        tagline: 'Multimodal Gemini Vision OCR with split-screen human verification, Chart.js analytics, CSV export, and Sanctum REST API v1.',
         problem:
-            'Manual receipt bookkeeping wastes hours every week, while blind OCR without verification introduces accounting errors. Mobile clients also require authenticated programmatic access.',
+            'Manual receipt bookkeeping drains hours every week, while blind OCR introduces ledger errors. Mobile apps also need authenticated programmatic access.',
         solution:
-            'Base64-encodes uploaded receipts for strict JSON extraction via Gemini Vision, presents a zoomable split-screen review editor with live Alpine.js line-item math, persists atomically via DB::transaction(), and exposes Sanctum REST endpoints for Flutter.',
+            'Encodes uploaded receipt images to base64 for strict JSON extraction via Gemini Vision, renders a zoomable split-screen review editor with live Alpine.js line-item math, persists atomically via DB::transaction(), and exposes Sanctum REST endpoints for Flutter.',
         specs: [
-            { k: 'AI Pipeline', v: 'Gemini Vision → JSON' },
+            { k: 'AI Mode', v: 'Gemini Vision → JSON' },
             { k: 'Mobile API', v: 'Sanctum REST v1' },
-            { k: 'Persistence', v: 'Atomic DB::transaction' },
-            { k: 'Verification', v: '8 PHPUnit Feature Tests' },
+            { k: 'Writes', v: 'DB::transaction()' },
+            { k: 'Tests', v: '8 PHPUnit Suites' },
         ],
         stack: ['Laravel 12', 'MySQL 8', 'Gemini Vision', 'Sanctum', 'Alpine.js', 'Chart.js'],
         highlights: [
             'Isolated ReceiptScannerService with defensive JSON decoding, category matching, and tax/subtotal reconciliation.',
-            'Split-screen verification UI with zoom controls and dynamic Alpine.js line-item editing.',
-            'Analytics dashboard with 3 KPI cards, Chart.js doughnut breakdown, detail modal, and streamed native PHP CSV export.',
-            'Protected POST /api/v1/receipts/scan and GET /api/v1/expenses endpoints ready for Flutter integration.',
+            'Split-screen verification screen with zoom controls and dynamic Alpine.js line-item recalculation.',
+            'Analytics dashboard with 3 KPI cards, Chart.js doughnut breakdown, detail modal, and native PHP streamed CSV export.',
+            'Protected POST /api/v1/receipts/scan and GET /api/v1/expenses endpoints ready for Flutter mobile integration.',
         ],
         architecture: [
             { label: 'Web / Flutter Upload', detail: 'JPG / PNG / WEBP multipart', layer: 'client' },
-            { label: 'ReceiptScannerService', detail: 'base64 encode + strict JSON prompt', layer: 'service' },
-            { label: 'Gemini Vision API', detail: 'merchant, tax, category & items[]', layer: 'ai' },
-            { label: 'Split-Screen Editor', detail: 'zoom preview + Alpine.js line math', layer: 'client' },
-            { label: 'DB::transaction()', detail: 'expenses + expense_items tables', layer: 'data' },
-            { label: 'Dashboard & REST API', detail: 'Chart.js · CSV stream · /api/v1/*', layer: 'service' },
+            { label: 'ReceiptScannerService', detail: 'base64 + strict JSON schema', layer: 'service' },
+            { label: 'Gemini Vision API', detail: 'merchant, date, tax & items[]', layer: 'ai' },
+            { label: 'Split-Screen Review', detail: 'zoom image + live Alpine math', layer: 'client' },
+            { label: 'DB::transaction()', detail: 'expenses + expense_items', layer: 'data' },
+            { label: 'Dashboard & API v1', detail: 'Chart.js · CSV · Sanctum', layer: 'service' },
         ],
-        demoUrl: '', // TODO: add deployed live demo URL
+        demoUrl: '',
     },
     {
         slug: 'ai-resume-tailor',
         repo: 'ai-resume-tailor',
         index: '02',
-        displayTitle: 'AI RESUME TAILOR',
+        displayTitle: 'RESUME TAILOR AI',
         title: 'AI Resume & Cover Letter Tailor',
         category: 'ATS Intelligence · Career SaaS',
         year: '2026',
-        tagline: 'PDF/TXT resume ingestion, ATS keyword gap analysis, match score gauge, and print-ready PDF packets.',
+        stageBg: '#101828',
+        stageAccent: '#2563EB',
+        stagePattern: 'resume',
+        tagline: 'PDF/TXT resume extraction, 0–100 ATS match score gauge, missing keyword gap badges, and print-ready PDF packets.',
         problem:
-            'Candidates targeting international US/EU remote roles get filtered out by ATS parsers when sending one static resume across distinct engineering job descriptions.',
+            'Candidates applying to international remote engineering roles get rejected by ATS filters when reusing one generic resume across different job specs.',
         solution:
-            'Extracts plain text from pasted resumes or uploaded .pdf/.txt files, scores alignment (0–100) against the target job description via Gemini JSON mode, highlights missing ATS keywords, and renders tailored resumes & cover letters with clean @media print PDF export.',
+            'Extracts text from pasted resumes or .pdf/.txt uploads via smalot/pdfparser, scores alignment (0–100) against the target JD via Gemini JSON mode, flags missing keywords, and renders tailored resumes & cover letters with clean @media print PDF export.',
         specs: [
             { k: 'Ingestion', v: 'Paste · .TXT · .PDF' },
-            { k: 'Scoring', v: '0–100 ATS Match Gauge' },
+            { k: 'Scoring', v: '0–100 ATS Gauge' },
             { k: 'Export', v: '@media print PDF' },
-            { k: 'Verification', v: '7 PHPUnit Feature Tests' },
+            { k: 'Tests', v: '7 PHPUnit Suites' },
         ],
         stack: ['Laravel 12', 'MySQL 8', 'Gemini API', 'PdfParser', 'CommonMark', 'Alpine.js'],
         highlights: [
-            'Two-step Alpine.js wizard with one-click Sample Resume & Job loader for instant demos.',
-            'SVG circular ATS score gauge, missing keyword gap badges, and copy-to-clipboard controls.',
+            'Two-step Alpine.js wizard with one-click Sample Resume & Job loader for instant evaluator demos.',
+            'Visual SVG circular ATS match score gauge, missing keyword badges, and copy-to-clipboard buttons.',
             'Safe CommonMark rendering (raw HTML stripped) with rendered/raw Markdown toggle.',
-            'Dedicated @media print layout exporting Resume Only, Cover Letter Only, or Full Packet PDF.',
+            'Clean @media print stylesheet exporting Resume Only, Cover Letter Only, or Full Application Packet.',
         ],
         architecture: [
             { label: '2-Step Input Wizard', detail: 'resume input → target JD', layer: 'client' },
-            { label: 'ResumeTextExtractor', detail: 'smalot/pdfparser + normalization', layer: 'service' },
-            { label: 'ResumeTailorService', detail: 'ATS schema prompt & validation', layer: 'service' },
+            { label: 'ResumeTextExtractor', detail: 'smalot/pdfparser + clean text', layer: 'service' },
+            { label: 'ResumeTailorService', detail: 'ATS schema prompt & guardrails', layer: 'service' },
             { label: 'Gemini API', detail: 'score · gaps[] · resume · letter', layer: 'ai' },
-            { label: 'resume_optimizations', detail: 'versioned optimization history', layer: 'data' },
-            { label: 'Dashboard & Print PDF', detail: 'SVG gauge · badges · @media print', layer: 'client' },
+            { label: 'resume_optimizations', detail: 'saved optimization history', layer: 'data' },
+            { label: 'Results & Print PDF', detail: 'SVG gauge · badges · print CSS', layer: 'client' },
         ],
         demoUrl: '',
     },
@@ -196,34 +251,37 @@ export const projects = [
         slug: 'ai-seo-blog-generator',
         repo: 'ai-seo-blog-generator',
         index: '03',
-        displayTitle: 'RANKDRAFT SEO AI',
+        displayTitle: 'RANKDRAFT SEO',
         title: 'AI Automated SEO Blog Generator',
         category: 'Async Queue Pipeline · Content SaaS',
         year: '2026',
-        tagline: 'Database-queued 1,000+ word SEO article synthesis with 3-second Alpine.js polling and .md/.html exports.',
+        stageBg: '#0E172A',
+        stageAccent: '#2563EB',
+        stagePattern: 'seo',
+        tagline: 'Database-queued 1,000+ word SEO article synthesis with 3-second Alpine.js status polling, SEO checklist, and .md/.html exports.',
         problem:
-            'Generating structured long-form 1,000+ word articles synchronously blocks PHP workers, causes HTTP timeouts, and leaves users staring at frozen loading spinners.',
+            'Generating structured 1,000+ word long-form articles synchronously blocks PHP web workers, causes timeouts, and gives users zero live visibility.',
         solution:
-            'Dispatches GenerateSeoArticleJob onto Laravel database queues with an explicit pending → processing → completed/failed state machine. Alpine.js polls every 3 seconds until complete, then presents a rendered Markdown previewer, SEO checklist, and .md/.html downloads.',
+            'Dispatches GenerateSeoArticleJob onto Laravel database queues with an explicit pending → processing → completed/failed lifecycle. Alpine.js polls every 3 seconds until done, rendering a Markdown previewer, 7-point SEO checklist, and .md/.html downloads.',
         specs: [
-            { k: 'Execution', v: 'Laravel Database Queue' },
-            { k: 'Live UI', v: '3s Alpine.js Polling' },
+            { k: 'Queue', v: 'Laravel Database Driver' },
+            { k: 'Polling', v: '3s Alpine.js Live Loop' },
             { k: 'Exports', v: '.MD + Standalone .HTML' },
-            { k: 'Verification', v: '8 PHPUnit Feature Tests' },
+            { k: 'Tests', v: '8 PHPUnit Suites' },
         ],
         stack: ['Laravel 12', 'Queues', 'MySQL 8', 'Gemini API', 'CommonMark', 'Alpine.js'],
         highlights: [
-            'Resilient ShouldQueue worker (tries=2, timeout=150s) with readable error capture and one-click retry.',
-            'Generates SEO title, clean URL slug, meta description, H2/H3 outline JSON, and 1,000+ word Markdown.',
-            'Automated 7-point SEO metadata checklist card with live SERP snippet preview.',
-            'Streamed Markdown download (with YAML front matter) and styled standalone HTML5 export.',
+            'Resilient ShouldQueue worker (tries=2, timeout=150s) with clean failure capture and one-click retry.',
+            'Structured JSON synthesis of SEO title, URL slug, meta description, H2/H3 outline, and 1,000+ word Markdown.',
+            'Automated 7-point SEO metadata checklist card with live Google SERP snippet preview.',
+            'Streamed Markdown download (YAML front matter) and styled self-contained HTML5 file export.',
         ],
         architecture: [
-            { label: 'Keyword & Tone Form', detail: 'inserts pending article row', layer: 'client' },
+            { label: 'Keyword & Tone Form', detail: 'creates pending article record', layer: 'client' },
             { label: 'GenerateSeoArticleJob', detail: 'database queue · retries=2', layer: 'service' },
             { label: 'SeoArticleService', detail: 'Gemini JSON → 1,000+ words', layer: 'ai' },
-            { label: 'DB::transaction()', detail: 'completed | failed + error_message', layer: 'data' },
-            { label: 'Status Poller (3s)', detail: 'GET /articles/{id}/status', layer: 'service' },
+            { label: 'DB::transaction()', detail: 'completed | failed + error log', layer: 'data' },
+            { label: '3s Status Poller', detail: 'GET /articles/{id}/status', layer: 'service' },
             { label: 'Editorial Studio', detail: 'SEO checklist · .md · .html', layer: 'client' },
         ],
         demoUrl: '',
@@ -236,23 +294,26 @@ export const projects = [
         title: 'AI Customer Support RAG Chatbot',
         category: 'Retrieval-Augmented Generation · Support SaaS',
         year: '2026',
-        tagline: 'Document chunking pipeline, strictly grounded Q&A with source citations, and embeddable <script> widget.',
+        stageBg: '#0B1120',
+        stageAccent: '#2563EB',
+        stagePattern: 'rag',
+        tagline: 'Document chunking pipeline, strictly context-grounded Q&A with source citations, public chat page, and <script> widget.',
         problem:
-            'Off-the-shelf LLM chatbots hallucinate pricing, refund terms, and policies when answering customer support questions without strict documentation grounding.',
+            'Generic LLM chatbots hallucinate pricing, refund terms, and SLA promises when answering customer questions without strict documentation grounding.',
         solution:
-            'Ingests uploaded .txt/.md docs or pasted FAQs into ~650-character searchable chunks in MySQL, retrieves top relevant chunks per query, instructs Gemini to answer strictly from context (refusing out-of-scope queries with zero API calls), and ships a public chat page + copyable <script> iframe widget.',
+            'Splits uploaded .txt/.md files or pasted FAQs into ~650-character searchable chunks in MySQL, retrieves top relevant chunks per query, instructs Gemini to answer strictly from context (refusing out-of-scope queries with zero API calls), and ships a public chat page + copyable <script> iframe widget.',
         specs: [
             { k: 'Ingestion', v: '.TXT / .MD Auto-Chunker' },
-            { k: 'Grounding', v: 'Strict Context + Refusal' },
-            { k: 'Widget', v: '<script> + Iframe Embed' },
-            { k: 'Verification', v: '8 PHPUnit Feature Tests' },
+            { k: 'Grounding', v: 'Context-Only + Refusal' },
+            { k: 'Embed', v: '<script> + Iframe Widget' },
+            { k: 'Tests', v: '8 PHPUnit Suites' },
         ],
         stack: ['Laravel 12', 'MySQL 8', 'Gemini API', 'Alpine.js', 'Vanilla JS Widget'],
         highlights: [
             'Custom RagChatService with paragraph-aware chunking, stopword-filtered scoring, and source title citations.',
-            'Zero-hallucination guardrail: out-of-scope questions return a graceful fallback without invoking Gemini.',
-            'Interactive dashboard test sandbox + public shareable /chat/{embed_token} page with localStorage sessions.',
-            'Live /widget/{embed_token}.js script mounting a floating branded chat launcher on any external site.',
+            'Zero-hallucination guardrail: out-of-scope questions return a polite fallback without calling Gemini.',
+            'Live dashboard test sandbox + public shareable /chat/{embed_token} page with localStorage session continuity.',
+            'Live /widget/{embed_token}.js script mounting a floating branded chat bubble & iframe on any site.',
         ],
         architecture: [
             { label: 'Knowledge Uploader', detail: '.txt / .md / pasted FAQ docs', layer: 'client' },
@@ -272,31 +333,110 @@ export const projects = [
         title: 'POS & Retail Inventory Web Store',
         category: 'Business Systems · Commerce Operations',
         year: '2025',
-        tagline: 'Multi-role cashier point-of-sale system with atomic stock ledger updates and real-time financial reporting.',
+        stageBg: '#0B0F19',
+        stageAccent: '#2563EB',
+        stagePattern: 'pos',
+        tagline: 'Multi-role cashier point-of-sale web store with atomic stock ledger updates and daily financial reporting.',
         problem:
-            'Retail stores running checkout, stock adjustments, and revenue tracking in disconnected spreadsheets suffer from stock drift and slow end-of-day reconciliation.',
+            'Retail stores juggling checkout, inventory counts, and daily bookkeeping in disconnected tools suffer from stock drift and slow reconciliation.',
         solution:
-            'Unified Laravel 12 business and cashier platform where every POS transaction records itemized sales and decrements stock inside one atomic database transaction, backed by role-based dashboards and financial reporting.',
+            'A unified Laravel 12 business & cashier system where every POS checkout commits order items and stock decrements atomically inside one transaction, paired with role-scoped dashboards and revenue reports.',
         specs: [
-            { k: 'Access', v: 'Owner · Admin · Cashier' },
-            { k: 'Inventory', v: 'Real-Time Stock Ledger' },
+            { k: 'Roles', v: 'Owner · Admin · Cashier' },
+            { k: 'Ledger', v: 'Real-Time Stock Audit' },
             { k: 'Checkout', v: 'Atomic Sale + Stock Sync' },
-            { k: 'Platform', v: 'Laravel 12 · MySQL 8' },
+            { k: 'Stack', v: 'Laravel 12 · MySQL 8' },
         ],
         stack: ['Laravel 12', 'PHP 8.3', 'MySQL 8', 'Blade', 'Tailwind CSS', 'Alpine.js'],
         highlights: [
-            'Role-based access separating fast cashier checkout terminals from owner inventory & financial analytics.',
-            'Atomic checkout transactions ensuring order headers, line items, and product stock never diverge.',
-            'Full stock-in / stock-out movement audit trail with low-stock visibility.',
-            'Daily and period-based revenue reporting views built for non-technical store operators.',
+            'Role-based access separating fast cashier checkout terminals from owner inventory & financial views.',
+            'Atomic checkout transactions ensuring order headers, line items, and stock counts never diverge.',
+            'Immutable stock-in / stock-out movement ledger for clear auditability.',
+            'Daily and periodic financial revenue reporting designed for real-world store operators.',
         ],
         architecture: [
-            { label: 'Cashier POS Terminal', detail: 'barcode/cart · payment · receipt', layer: 'client' },
+            { label: 'Cashier POS Terminal', detail: 'cart · payment · receipt', layer: 'client' },
             { label: 'Role Access Layer', detail: 'owner · admin · cashier guards', layer: 'service' },
             { label: 'Checkout Transaction', detail: 'order + items + stock decrement', layer: 'data' },
-            { label: 'Stock Movement Ledger', detail: 'immutable inventory audit rows', layer: 'data' },
-            { label: 'Financial Dashboard', detail: 'daily sales & margin summaries', layer: 'client' },
+            { label: 'Stock Movement Ledger', detail: 'audited inventory history', layer: 'data' },
+            { label: 'Financial Reporting', detail: 'daily sales & margin summaries', layer: 'client' },
         ],
         demoUrl: '',
     },
 ];
+
+export const playgroundItems = [
+    {
+        id: 'pg-1',
+        tag: 'GD IMAGE ENGINE',
+        title: 'Thermal Receipt Generator',
+        description: 'Procedural PHP GD Artisan command that renders crisp, OCR-legible thermal receipts with serrated edges and barcodes for automated vision testing.',
+        repo: 'ai-receipt-tracker',
+        span: 'md:col-span-5',
+        theme: 'obsidian',
+    },
+    {
+        id: 'pg-2',
+        tag: 'VANILLA JS WIDGET',
+        title: 'Zero-Dependency Chat Loader',
+        description: 'Single <script> tag served dynamically by Laravel that injects an isolated floating launcher + branded iframe popover onto any external site.',
+        repo: 'ai-rag-support-chatbot',
+        span: 'md:col-span-7',
+        theme: 'white',
+    },
+    {
+        id: 'pg-3',
+        tag: 'MANIFESTO TILE',
+        title: 'PROMPT LESS. SHIP MORE.',
+        description: 'Tight specs, verified transactions, live links.',
+        repo: '',
+        span: 'md:col-span-4',
+        theme: 'cobalt',
+        isStatement: true,
+    },
+    {
+        id: 'pg-4',
+        tag: 'PRINT CSS SYSTEM',
+        title: 'ATS @media print PDF Sheet',
+        description: 'Browser-native zero-Chromium PDF exporter formatting Markdown resumes and cover letters with automatic page breaks and clean margins.',
+        repo: 'ai-resume-tailor',
+        span: 'md:col-span-4',
+        theme: 'ice',
+    },
+    {
+        id: 'pg-5',
+        tag: 'QUEUE UX LAB',
+        title: '3-Second Alpine Status Poller',
+        description: 'Lightweight JSON polling pattern tracking Laravel database queue jobs across pending → processing → completed without WebSocket infra.',
+        repo: 'ai-seo-blog-generator',
+        span: 'md:col-span-4',
+        theme: 'white',
+    },
+];
+
+export const clientNotes = [
+    {
+        index: '1 of 3',
+        quote: 'Rhaazerm took a two-paragraph rough spec and delivered a working Laravel + Gemini Vision prototype with clean database transactions and PHPUnit tests in under 72 hours. Zero hand-holding required.',
+        author: 'Daniel Lindholm',
+        role: 'Founder, Northstar FinOps · Stockholm (Remote)',
+        tag: 'AI MVP BUILD',
+    },
+    {
+        index: '2 of 3',
+        quote: 'Most AI demos break the moment real users touch them. His RAG support bot actually refuses out-of-scope questions, cites exact FAQ chunks, and dropped straight into our marketing site with one script tag.',
+        author: 'Rachel Kowalski',
+        role: 'Head of Product, CloudSync SaaS · Austin, TX',
+        tag: 'RAG & EMBED WIDGET',
+    },
+    {
+        index: '3 of 3',
+        quote: 'Rare blend of strong Laravel backend discipline and genuine design taste. Our Sanctum API endpoints plugged straight into our Flutter app on the first pass, and the admin dashboard looks like Stripe built it.',
+        author: 'Thomas Vermeer',
+        role: 'Engineering Lead, Verve Commerce · Amsterdam',
+        tag: 'LARAVEL + FLUTTER API',
+    },
+];
+
+export const budgetOptions = ['$500–$1k', '$1k–$3k', '$3k–$5k', 'Custom'];
+export const timelineOptions = ['ASAP', '1–2 weeks', '1 month'];

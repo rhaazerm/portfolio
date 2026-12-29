@@ -23,7 +23,11 @@
         background-color: #F6F7F9;
         color: #0B0F19;
         text-rendering: optimizeLegibility;
-        overflow-x: hidden;
+        overflow-x: clip;
+    }
+
+    main {
+        overflow-x: clip;
     }
 
     ::selection {
@@ -41,22 +45,29 @@
     display: none !important;
 }
 
-/* Display Typography Utility */
+/* Condensed Oversized Display Utility */
 .font-display {
     font-family: var(--font-display);
     letter-spacing: 0.01em;
-    line-height: 0.9;
+    line-height: 0.88;
 }
 
 /* Subtle Swiss architectural grid lines */
-.swiss-grid-bg {
+.swiss-grid-dark {
+    background-image:
+        linear-gradient(to right, rgba(219, 234, 254, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(219, 234, 254, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.swiss-grid-light {
     background-image:
         linear-gradient(to right, rgba(11, 15, 25, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(11, 15, 25, 0.045) 1px, transparent 1px);
     background-size: 48px 48px;
 }
 
-/* Neo-Brutalist hard shadow (strictly Obsidian / Cobalt — zero soft glow) */
+/* Neo-Brutalist Hard Offset Shadows (Strict Obsidian / Cobalt — No Crimson) */
 .brutal-shadow {
     box-shadow: 6px 6px 0 0 #0B0F19;
 }
@@ -69,53 +80,23 @@
     box-shadow: 6px 6px 0 0 #2563EB;
 }
 
-/* Hero 3D Interactive Tilt Card */
-.hero-tilt-stage {
-    perspective: 1100px;
+/* Manifesto Kinetic Word Reveal */
+.manifesto-word {
+    display: inline-block;
+    opacity: 0.25;
+    will-change: opacity;
 }
 
-.hero-tilt-card {
-    transform-style: preserve-3d;
-    will-change: transform;
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+/* Scroll-Scrubbed V-I-B-E Horizontal Stripe Layer */
+.vibe-stripe-layer {
+    background-size: 100% 24px;
+    will-change: background-position;
 }
 
-.hero-tilt-layer {
-    transform: translateZ(34px);
-}
-
-.hero-tilt-layer-deep {
-    transform: translateZ(56px);
-}
-
-/* Kinetic V-I-B-E 3D Flip Cards */
-.vibe-card-scene {
-    perspective: 1000px;
-}
-
-.vibe-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vibe-card-scene:hover .vibe-card-inner,
-.vibe-card-scene:focus-within .vibe-card-inner,
-.vibe-card-scene.is-flipped .vibe-card-inner {
-    transform: rotateY(180deg);
-}
-
-.vibe-card-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-.vibe-card-back {
-    transform: rotateY(180deg);
+/* 45-Degree Diamond Clip-Path Stage Visual */
+.diamond-stage-layer {
+    clip-path: polygon(50% -55%, 155% 50%, 50% 155%, -55% 50%);
+    will-change: clip-path, transform, opacity;
 }
 
 /* Seamless Infinite Marquee Ticker */
@@ -131,22 +112,20 @@
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 28s linear infinite;
+    animation: marquee-scroll 26s linear infinite;
 }
 
 .marquee-wrapper:hover .marquee-track {
     animation-play-state: paused;
 }
 
-/* Manifesto Kinetic Word Reveal */
-.manifesto-word {
-    display: inline-block;
-    opacity: 0.22;
-    transform: translateY(12px);
-    will-change: opacity, transform;
+/* Hero Flower GPU Hint */
+.hero-flower-wrap {
+    will-change: transform;
+    transform-origin: center center;
 }
 
-/* Reduced motion support */
+/* Reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
     .marquee-track {
         animation: none;
@@ -154,16 +133,10 @@
 
     .manifesto-word {
         opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .hero-tilt-card,
-    .vibe-card-inner {
-        transition: none !important;
     }
 }
 
-/* Printable Resume / CV Modal */
+/* Clean Printable Resume / CV Modal */
 @media print {
     @page {
         margin: 0.5in 0.6in;
