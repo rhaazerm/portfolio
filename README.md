@@ -1,31 +1,27 @@
-# Personal Developer Portfolio — Full-Stack Laravel & AI Application Developer
+# RHAAZERM — Neo-Brutalist Swiss Editorial Developer Portfolio
 
-A fast, zero-clutter, static personal developer portfolio built with **Vite 6, Tailwind CSS v4, and Alpine.js**, designed with a monochrome **Editorial Bento & Precision Engineering** aesthetic inspired by Linear, Vercel, and Stripe.
-
-It showcases **5 production full-stack & AI Micro-SaaS systems** with category filters, interactive system architecture diagrams, dark/light mode persistence, one-click email copy, and a print-ready Resume/CV modal.
+A high-craft, scroll-driven **Neo-Brutalist Swiss Editorial** developer portfolio built with **Vite 6, Tailwind CSS v4, Alpine.js, GSAP + ScrollTrigger, and Lenis** smooth scrolling, styled in an **Electric Cobalt (`#2563EB`) & Cool Alabaster (`#F6F7F9`)** palette paired with Deep Obsidian (`#0B0F19`) and Soft Ice Blue (`#DBEAFE`).
 
 ---
 
 ## Key Features
 
-- **Editorial Monochrome Aesthetic (Light & Dark Mode):**
-  - `#FAFAFA` light mode and `#09090B` dark mode with instant persistence (`localStorage` + `prefers-color-scheme`) and zero flash on reload.
-  - Crisp `1px` hairline borders (`border-zinc-200` / `dark:border-zinc-800`), subtle hero dot-grid texture, `Inter` UI typography, and `JetBrains Mono` for technical metadata, specs, and code labels.
-- **Asymmetric Engineering Capabilities Bento Grid:**
-  - Highlights Backend & Queue Architecture, Multimodal & RAG AI Pipelines, Database Transaction Integrity, and Mobile-Ready Sanctum REST APIs & Embeddable Widgets.
-- **Interactive 5-Project Case Study Showcase:**
-  - Category filter pills (`All (5)`, `AI & Micro-SaaS (4)`, `Business Systems (1)`).
-  - Structured cards featuring inline Architecture Flows, Problem → Engineering Solution breakdowns, System Specs, monospace Tech Stack tags, Live Demo buttons, and GitHub Repository links:
-    1. **AI Receipt & Expense Tracker** (`ai-receipt-tracker`)
-    2. **AI Resume & Cover Letter Tailor** (`ai-resume-tailor`)
-    3. **AI Automated SEO Blog Generator** (`ai-seo-blog-generator`)
-    4. **AI Customer Support RAG Chatbot** (`ai-rag-support-chatbot`)
-    5. **POS & Retail Inventory Web Store** (`pos-inventory-store`)
-- **Slide-Over System Architecture Drawer:**
-  - Clicking any project opens a responsive slide-over drawer rendering a clean HTML/CSS/SVG layered system architecture diagram (`UI` → `Service` → `AI` → `Data`), engineering highlights, and repository links.
-- **Printable Resume / CV Modal & Direct Contact:**
-  - Clean `@media print` stylesheet that prints only the monochrome CV sheet when saving to PDF.
-  - One-click Copy Email with toast feedback.
+- **Inertial Smooth Scroll & GSAP Choreography:**
+  - Powered by **Lenis** synchronized with **GSAP ScrollTrigger** for butter-smooth scrolling, hero parallax, scroll-scrubbed manifesto typography, and `prefers-reduced-motion` accessibility.
+- **Oversized Swiss Hero + 3D Cursor-Tilt Studio Card:**
+  - Giant `Anton` display typography (`RHAAZERM — VIBE CODER`) layered behind an interactive 3D CSS/SVG perspective card that tilts smoothly with cursor movement.
+- **Interactive Workflow Bloom (`PROMPT → BUILD → SHIP ✓`):**
+  - Scroll-triggered geometric SVG bloom diagram synchronized with 3 clickable engineering stage cards (`01. Prompt & Architecture`, `02. Agentic Build`, `03. Refactor, Test & Ship`).
+- **Full-Bleed Electric Cobalt Manifesto Banner (`#2563EB`):**
+  - Word-by-word GSAP scroll-scrubbed reveal statement.
+- **"Prompt First / Ship Daily" Split Bio & Metrics Strip:**
+  - Center Swiss diamond-framed developer portrait slot flanked by crisp two-column engineering philosophy and a 4-column Electric Cobalt metrics row (`5+ Production Apps`, `48h MVP Prototypes`, `Laravel 12 + AI`, `100% Tested Code`).
+- **Interactive Project Showcase Stage (`01 of 05` to `05 of 05`):**
+  - Hover or click oversized project titles to switch the sticky live preview card, system flow strip, specs, Live Demo & GitHub links, and open the slide-over **Architecture Case Study Drawer** for all 5 Laravel & AI systems.
+- **Kinetic 3D `V-I-B-E` Modular Grid & Seamless Tech Marquee:**
+  - 4-column 3D flip cards in `#2563EB`, `#0B0F19`, `#DBEAFE`, and `#F6F7F9` above an infinite horizontal stack ticker.
+- **Minimalist Contact & Printable Resume / CV Modal:**
+  - One-click Copy Email pill with toast feedback, GitHub profile link, and `@media print` Resume/CV modal.
 
 ---
 
@@ -33,42 +29,35 @@ It showcases **5 production full-stack & AI Micro-SaaS systems** with category f
 
 | Layer | Technology |
 | :--- | :--- |
-| **Build Tool** | Vite 6 (`base: './'` for universal static hosting) |
+| **Build Tool** | Vite 6 (`base: './'` for Vercel, Netlify & GitHub Pages) |
 | **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) |
+| **Motion & Smooth Scroll** | GSAP 3 + ScrollTrigger, Lenis |
 | **Interactivity** | Alpine.js 3 |
-| **Typography** | Inter + JetBrains Mono |
-| **CI/CD** | Ready for Vercel, Netlify, or GitHub Pages (`.github/workflows/deploy.yml` included) |
+| **Typography** | Anton (Display), Plus Jakarta Sans (Editorial Body), JetBrains Mono (Specs/Labels) |
 
 ---
 
-## Personalizing Your Details
+## Personalization
 
-All personal details, GitHub username, email, live demo URLs, and project copy are centralized in a single file:
+Update all personal branding, email, GitHub username, and deployed `demoUrl` links in a single file:
 
-- Edit [`src/data.js`](src/data.js):
-  - Update `profile.name`, `profile.initials`, `profile.email`, `profile.githubUsername`, and `profile.location`.
-  - Add your deployed live URLs to each project's `demoUrl` field when deployed.
+- [`src/data.js`](src/data.js)
 
 ---
 
-## Local Installation & Build
+## Local Development & Build
 
 ```bash
 cd developer-portfolio
 npm install
-npm run dev       # Local dev server with HMR
+npm run dev       # Local Vite dev server with HMR
 npm run build     # Production static build -> ./dist
-npm run preview   # Preview production build locally
+npm run preview   # Preview built site locally
 ```
 
 ---
 
 ## Deployment
 
-### Vercel / Netlify
-1. Import the `developer-portfolio` GitHub repository.
-2. Build Command: `npm run build`
-3. Output Directory: `dist`
-
-### GitHub Pages
-A GitHub Actions workflow is pre-configured in `.github/workflows/deploy.yml`. Push to `main` (or `master`) and enable **Settings → Pages → Source: GitHub Actions**.
+- **Vercel / Netlify:** Connect this repository with Build Command `npm run build` and Output Directory `dist`.
+- **GitHub Pages:** Pre-configured in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).

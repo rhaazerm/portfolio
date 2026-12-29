@@ -1,37 +1,39 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-alabaster: #F6F7F9;
+    --color-obsidian: #0B0F19;
+    --color-cobalt: #2563EB;
+    --color-ice: #DBEAFE;
 }
 
 @layer base {
     html {
-        scroll-behavior: smooth;
+        background-color: #F6F7F9;
+        color: #0B0F19;
         -webkit-tap-highlight-color: transparent;
     }
 
     body {
-        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+        font-family: var(--font-sans);
+        background-color: #F6F7F9;
+        color: #0B0F19;
         text-rendering: optimizeLegibility;
+        overflow-x: hidden;
     }
 
     ::selection {
-        background: #18181b;
-        color: #fafafa;
-    }
-
-    .dark ::selection {
-        background: #fafafa;
-        color: #09090b;
+        background: #2563EB;
+        color: #FFFFFF;
     }
 
     :focus-visible {
-        outline: 2px solid currentColor;
+        outline: 2px solid #2563EB;
         outline-offset: 2px;
-        border-radius: 4px;
     }
 }
 
@@ -39,36 +41,132 @@
     display: none !important;
 }
 
-/* Hero dot-grid texture, faded with a radial mask */
-.dot-grid {
-    --dot: rgb(24 24 27 / 0.14);
-    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-    background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 35%, transparent 80%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 35%, transparent 80%);
+/* Display Typography Utility */
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    line-height: 0.9;
 }
 
-.dark .dot-grid {
-    --dot: rgb(250 250 250 / 0.12);
+/* Subtle Swiss architectural grid lines */
+.swiss-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(11, 15, 25, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 15, 25, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
 }
 
+/* Neo-Brutalist hard shadow (strictly Obsidian / Cobalt — zero soft glow) */
+.brutal-shadow {
+    box-shadow: 6px 6px 0 0 #0B0F19;
+}
+
+.brutal-shadow-sm {
+    box-shadow: 4px 4px 0 0 #0B0F19;
+}
+
+.brutal-shadow-cobalt {
+    box-shadow: 6px 6px 0 0 #2563EB;
+}
+
+/* Hero 3D Interactive Tilt Card */
+.hero-tilt-stage {
+    perspective: 1100px;
+}
+
+.hero-tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-tilt-layer {
+    transform: translateZ(34px);
+}
+
+.hero-tilt-layer-deep {
+    transform: translateZ(56px);
+}
+
+/* Kinetic V-I-B-E 3D Flip Cards */
+.vibe-card-scene {
+    perspective: 1000px;
+}
+
+.vibe-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vibe-card-scene:hover .vibe-card-inner,
+.vibe-card-scene:focus-within .vibe-card-inner,
+.vibe-card-scene.is-flipped .vibe-card-inner {
+    transform: rotateY(180deg);
+}
+
+.vibe-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.vibe-card-back {
+    transform: rotateY(180deg);
+}
+
+/* Seamless Infinite Marquee Ticker */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Manifesto Kinetic Word Reveal */
+.manifesto-word {
+    display: inline-block;
+    opacity: 0.22;
+    transform: translateY(12px);
+    will-change: opacity, transform;
+}
+
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+    .marquee-track {
+        animation: none;
     }
 
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+    .manifesto-word {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hero-tilt-card,
+    .vibe-card-inner {
+        transition: none !important;
     }
 }
 
-/* Print only the CV sheet when triggered from the CV modal */
+/* Printable Resume / CV Modal */
 @media print {
     @page {
-        margin: 0.55in 0.6in;
+        margin: 0.5in 0.6in;
     }
 
     html.print-cv body * {
@@ -78,9 +176,10 @@
     html.print-cv #cv-sheet,
     html.print-cv #cv-sheet * {
         visibility: visible !important;
-        color: #09090b !important;
-        background: transparent !important;
-        border-color: #d4d4d8 !important;
+        color: #0B0F19 !important;
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        box-shadow: none !important;
     }
 
     html.print-cv #cv-sheet {
@@ -89,7 +188,6 @@
         width: 100%;
         padding: 0 !important;
         border: 0 !important;
-        box-shadow: none !important;
     }
 
     html.print-cv .no-print {
