@@ -17,6 +17,7 @@ export const profile = {
     locationShort: 'Banjarbaru, Indonesia — WITA / UTC+8',
     locationCaption: 'Based in Indonesia, working worldwide',
     availability: 'Open for remote & freelance',
+    portraitImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=80', // TODO: swap with your personal developer portrait URL
     heroIntro:
         'I pair AI agents with real full-stack Laravel engineering to ship production multimodal & RAG web apps in days, not quarters.',
     studioStatement:

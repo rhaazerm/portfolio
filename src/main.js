@@ -30,18 +30,58 @@ let lenisInstance = null;
 function initScrollChoreography(alpineComponent) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // -----------------------------------------------------------------------
+    // 1. SMART AUTO-HIDE / REVEAL NAVBAR ON SCROLL DIRECTION
+    // -----------------------------------------------------------------------
+    let lastScrollY = window.scrollY || 0;
+    const handleScrollDirection = (currentY) => {
+        if (alpineComponent.mobileMenuOpen || alpineComponent.cvOpen || alpineComponent.drawerProject) {
+            alpineComponent.navHidden = false;
+            lastScrollY = currentY;
+            return;
+        }
+
+        if (currentY <= 72) {
+            alpineComponent.navHidden = false;
+            lastScrollY = currentY;
+            return;
+        }
+
+        const delta = currentY - lastScrollY;
+        if (Math.abs(delta) < 5) return;
+
+        if (delta > 0) {
+            // Scrolling DOWN -> hide navbar smoothly
+            alpineComponent.navHidden = true;
+        } else {
+            // Scrolling UP -> immediately reveal navbar
+            alpineComponent.navHidden = false;
+        }
+
+        lastScrollY = currentY;
+    };
+
     if (!prefersReducedMotion) {
         lenisInstance = new Lenis({
             lerp: 0.085,
             smoothWheel: true,
         });
 
-        lenisInstance.on('scroll', ScrollTrigger.update);
+        lenisInstance.on('scroll', (e) => {
+            ScrollTrigger.update();
+            handleScrollDirection(e.scroll);
+        });
 
         gsap.ticker.add((time) => {
             lenisInstance.raf(time * 1000);
         });
         gsap.ticker.lagSmoothing(0);
+    } else {
+        window.addEventListener(
+            'scroll',
+            () => handleScrollDirection(window.scrollY || 0),
+            { passive: true }
+        );
     }
 
     // Smooth Lenis anchor scrolling
@@ -87,10 +127,12 @@ function initScrollChoreography(alpineComponent) {
         document.querySelectorAll('.studio-word').forEach((el) => {
             el.style.color = el.dataset.accent === 'true' ? '#2563EB' : '#0B0F19';
         });
-        document.querySelectorAll('.hero-badge, .bio-flank-left, .bio-flank-right').forEach((el) => {
+        document.querySelectorAll('.hero-badge, .bio-flank-left, .bio-flank-right, .unified-metrics-row').forEach((el) => {
             el.style.opacity = '1';
             el.style.transform = 'none';
         });
+        gsap.set('.split-curtain-left, .split-curtain-right', { yPercent: 0 });
+        gsap.set('.billboard-headline-left, .billboard-headline-right', { color: '#FFFFFF' });
         return;
     }
 
@@ -166,7 +208,6 @@ function initScrollChoreography(alpineComponent) {
 
             // ---------------------------------------------------------------
             // SECTION 3: 3-STAGE CONTRAST MANIFESTO SCRUB-REVEAL (PINNED 100VH)
-            // 18% faint translucent + blur(1px) -> 55% active -> 100% crisp white
             // ---------------------------------------------------------------
             const manifestoWordsEls = gsap.utils.toArray('.manifesto-word');
             if (manifestoWordsEls.length) {
@@ -180,20 +221,16 @@ function initScrollChoreography(alpineComponent) {
                     invalidateOnRefresh: true,
                     onUpdate: (self) => {
                         const total = manifestoWordsEls.length;
-                        // Cursor travels from -0.5 to total + 0.5 across scroll progress
                         const cursor = self.progress * (total + 1.5) - 0.5;
 
                         manifestoWordsEls.forEach((wordEl, idx) => {
                             if (idx <= cursor - 1.1) {
-                                // Already scrolled: 100% pure crisp white, 0px blur
                                 wordEl.style.color = '#FFFFFF';
                                 wordEl.style.filter = 'blur(0px)';
                             } else if (idx <= cursor + 0.9) {
-                                // Currently active / transitional wave: 55% white, subtle clearing blur
                                 wordEl.style.color = 'rgba(255, 255, 255, 0.55)';
                                 wordEl.style.filter = 'blur(0.35px)';
                             } else {
-                                // Upcoming un-scrolled: 18% faint translucent white + blur(1px)
                                 wordEl.style.color = 'rgba(255, 255, 255, 0.18)';
                                 wordEl.style.filter = 'blur(1px)';
                             }
@@ -203,99 +240,132 @@ function initScrollChoreography(alpineComponent) {
             }
 
             // ---------------------------------------------------------------
-            // SECTION 4: SCROLL-SHRINKING PORTRAIT TO 45° DIAMOND + SPLIT BIO
+            // SECTION 4: FULL-VIEWPORT (100VW x 100VH) PHOTO ENTRY -> 45° DIAMOND
+            //            + SPLIT BIO + UNIFIED 4-METRICS BAR IN SAME 100VH
             // ---------------------------------------------------------------
+            const diamondSize = isDesktop ? 196 : 132;
+            const diamondLiftY = isDesktop ? -78 : -118;
+
             const diamondTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#about-stage',
                     start: 'top top',
-                    end: isDesktop ? '+=155%' : '+=110%',
+                    end: isDesktop ? '+=210%' : '+=155%',
                     pin: true,
-                    scrub: 0.9,
+                    scrub: 1,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
                 },
             });
 
+            // 0% -> 40%: Edge-to-edge 100vw x 100vh full-bleed photo shrinks & rotates 45deg into centered Diamond Frame
             diamondTl
                 .fromTo(
                     '.diamond-portrait-frame',
                     {
-                        scale: isDesktop ? 2.1 : 1.5,
+                        width: '100vw',
+                        height: '100vh',
                         rotation: 0,
                         borderRadius: '0px',
+                        borderWidth: '0px',
+                        y: 0,
                     },
                     {
-                        scale: 1,
+                        width: `${diamondSize}px`,
+                        height: `${diamondSize}px`,
                         rotation: 45,
-                        borderRadius: '20px',
-                        duration: 0.55,
+                        borderRadius: '18px',
+                        borderWidth: '3px',
+                        y: diamondLiftY,
+                        duration: 0.42,
                         ease: 'power2.inOut',
                     },
                     0
                 )
                 .fromTo(
                     '.diamond-portrait-inner',
-                    { rotation: 0, scale: 1.04 },
-                    { rotation: -45, scale: 1.28, duration: 0.55, ease: 'power2.inOut' },
+                    { rotation: 0, scale: 1 },
+                    { rotation: -45, scale: 1.44, duration: 0.42, ease: 'power2.inOut' },
                     0
                 )
+                .to('.diamond-fullbleed-label', { opacity: 0, y: -24, duration: 0.16, ease: 'power1.in' }, 0.04)
+                // 38% -> 62%: Flanking PROMPT FIRST / SHIP DAILY columns appear
                 .fromTo(
                     '.bio-flank-left',
-                    { x: isDesktop ? -44 : 0, y: isDesktop ? 0 : 24, opacity: 0 },
-                    { x: 0, y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
-                    0.42
+                    { x: isDesktop ? -40 : 0, y: isDesktop ? 0 : 20, opacity: 0 },
+                    { x: 0, y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+                    0.38
                 )
                 .fromTo(
                     '.bio-flank-right',
-                    { x: isDesktop ? 44 : 0, y: isDesktop ? 0 : 24, opacity: 0 },
-                    { x: 0, y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
-                    0.46
+                    { x: isDesktop ? 40 : 0, y: isDesktop ? 0 : 20, opacity: 0 },
+                    { x: 0, y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+                    0.42
                 )
+                // 52% -> 78%: Unified 4-Metrics Strip glides in beneath the diamond inside the SAME 100vh viewport
                 .fromTo(
-                    '.diamond-caption',
-                    { opacity: 0, y: 12 },
-                    { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
-                    0.56
-                );
+                    '.unified-metrics-row',
+                    { y: 42, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out' },
+                    0.52
+                )
+                // Brief reading dwell until 100% before unpinning to Section 5
+                .to({}, { duration: 0.22 });
 
             // ---------------------------------------------------------------
-            // SECTION 5: STEPPED FULL-BLEED DUAL-COLUMN IMAGE SWITCHER (PINNED)
-            // Left stack slides DOWNWARD (-66.666% -> -33.333% -> 0%)
-            // Right stack slides UPWARD  (0% -> -33.333% -> -66.666%)
+            // SECTION 5: STAGGERED DUAL-IMAGE ENTRANCE + STEPPED IMAGE SWITCHER
+            // 0% -> 35%: Clean #F6F7F9 canvas with Obsidian headline; Left photo rises FIRST,
+            //            then Right photo rises staggered while headline turns crisp white
+            // 35% -> 100%: Stepped opposite-axis 3-photo switcher (Left ↓, Right ↑)
             // ---------------------------------------------------------------
             const splitTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#split-billboard',
                     start: 'top top',
-                    end: isDesktop ? '+=230%' : '+=160%',
+                    end: isDesktop ? '+=310%' : '+=220%',
                     pin: true,
                     scrub: 1,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
                     onUpdate: (self) => {
-                        const step = self.progress < 0.34 ? 1 : self.progress < 0.68 ? 2 : 3;
-                        alpineComponent.billboardStep = step;
+                        if (self.progress < 0.36) {
+                            alpineComponent.billboardStep = 1;
+                        } else if (self.progress < 0.68) {
+                            alpineComponent.billboardStep = 2;
+                        } else {
+                            alpineComponent.billboardStep = 3;
+                        }
                     },
                 },
             });
 
-            // Initialize starting positions
+            // Starting positions: curtains off-screen below (yPercent: 100), internal tracks ready for Step 1
+            gsap.set('.split-curtain-left, .split-curtain-right', { yPercent: 100 });
             gsap.set('.split-track-left', { yPercent: -66.6667 });
             gsap.set('.split-track-right', { yPercent: 0 });
+            gsap.set('.billboard-headline-left, .billboard-headline-right', { color: '#0B0F19' });
+            gsap.set('.billboard-accent-word', { color: '#2563EB' });
+            gsap.set('.billboard-dark-meta', { color: '#0B0F19', opacity: 0.55 });
 
-            // Step 1 -> Step 2 (with deliberate visual dwell)
+            // Part A (0% -> 35%): Staggered dual-curtain rise from bottom + Obsidian -> White headline transition
             splitTl
-                .to('.split-track-left', { yPercent: -33.3333, duration: 0.34, ease: 'power2.inOut' }, 0.14)
-                .to('.split-track-right', { yPercent: -33.3333, duration: 0.34, ease: 'power2.inOut' }, 0.14)
-                // Step 2 -> Step 3
-                .to('.split-track-left', { yPercent: 0, duration: 0.34, ease: 'power2.inOut' }, 0.56)
-                .to('.split-track-right', { yPercent: -66.6667, duration: 0.34, ease: 'power2.inOut' }, 0.56);
+                .to('.split-curtain-left', { yPercent: 0, duration: 0.22, ease: 'power3.out' }, 0.02)
+                .to('.billboard-headline-left', { color: '#FFFFFF', duration: 0.14, ease: 'none' }, 0.09)
+                .to('.billboard-meta-left', { color: '#DBEAFE', opacity: 1, duration: 0.14, ease: 'none' }, 0.09)
+                .to('.split-curtain-right', { yPercent: 0, duration: 0.22, ease: 'power3.out' }, 0.12)
+                .to('.billboard-headline-right', { color: '#FFFFFF', duration: 0.14, ease: 'none' }, 0.19)
+                .to('.billboard-accent-word', { color: '#DBEAFE', duration: 0.14, ease: 'none' }, 0.19)
+                .to('.billboard-meta-right', { color: '#DBEAFE', opacity: 1, duration: 0.14, ease: 'none' }, 0.19)
+                // Part B (35% -> 100%): Stepped opposite-axis 3-photo switcher
+                .to('.split-track-left', { yPercent: -33.3333, duration: 0.24, ease: 'power2.inOut' }, 0.42)
+                .to('.split-track-right', { yPercent: -33.3333, duration: 0.24, ease: 'power2.inOut' }, 0.42)
+                .to('.split-track-left', { yPercent: 0, duration: 0.24, ease: 'power2.inOut' }, 0.72)
+                .to('.split-track-right', { yPercent: -66.6667, duration: 0.24, ease: 'power2.inOut' }, 0.72);
 
             // ---------------------------------------------------------------
             // SECTION 7: PINNED EDITORIAL STATEMENT + VIBE -> CODE MORPH
             // 0% -> 50%: Studio statement illuminates muted gray -> Obsidian/Cobalt
-            // 40% -> 100%: Stripes slide downward + 4 blocks flip VIBE -> CODE
+            // 40% -> 100%: Stripes slide downward + 4 oversized blocks flip VIBE -> CODE
             // ---------------------------------------------------------------
             const studioWordsEls = gsap.utils.toArray('.studio-word');
             const morphInners = gsap.utils.toArray('.vibe-morph-inner');
@@ -311,7 +381,6 @@ function initScrollChoreography(alpineComponent) {
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
                     onUpdate: (self) => {
-                        // Part 1 (0% -> 50%): Progressive studio statement illumination completes first
                         const textProgress = Math.min(1, Math.max(0, self.progress / 0.5));
                         const totalWords = studioWordsEls.length;
                         const activeCount = textProgress * (totalWords + 0.5);
@@ -332,7 +401,6 @@ function initScrollChoreography(alpineComponent) {
                 },
             });
 
-            // Part 2 (40% -> 100%): Horizontal stripes slide downward + staggered 3D flip V-I-B-E -> C-O-D-E
             vibeMorphTl.fromTo(
                 stripeLayers,
                 { backgroundPositionY: '0px' },
@@ -373,6 +441,8 @@ function initScrollChoreography(alpineComponent) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+
     let resizeTimer = null;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -399,7 +469,8 @@ Alpine.data('vibePortfolio', () => ({
     timelineOptions,
     year: new Date().getFullYear(),
 
-    // Active section & scrubbed step readouts
+    // Smart auto-hide navbar + scrubbed indicators
+    navHidden: false,
     activeNav: 'about-stage',
     billboardStep: 1,
     vibePhase: 'VIBE',
@@ -468,7 +539,6 @@ Alpine.data('vibePortfolio', () => ({
         return { client: 'UI', service: 'SVC', ai: 'AI', data: 'DB' }[layer] ?? layer;
     },
 
-    // 45° Diamond Wipe Transition when switching projects
     switchProject(index) {
         if (index === this.activeProjectIdx) return;
 
@@ -557,6 +627,7 @@ Alpine.data('vibePortfolio', () => ({
     },
 
     scrollToTop() {
+        this.navHidden = false;
         if (lenisInstance) {
             lenisInstance.scrollTo(0, { duration: 1.2 });
         } else {
