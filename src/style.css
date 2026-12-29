@@ -122,9 +122,21 @@
 }
 
 .vibe-stripe-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.vibe-stripe-layer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -120%;
+    bottom: -120%;
+    background-image: var(--band-bg);
     background-size: 100% 340px;
     background-repeat: repeat-y;
-    will-change: background-position;
 }
 
 /* Section 8: 45-Degree Diamond Clip-Path Stage Visual */

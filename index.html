@@ -492,8 +492,8 @@
                                 <div class="vibe-morph-face rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.frontBg}; color: ${card.frontText};`">
                                     <!-- Minimal 2-3 Wide Geometric Color-Block Bands -->
-                                    <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
-                                         :style="`background-image: ${card.frontBands};`"></div>
+                                    <div class="vibe-stripe-layer pointer-events-none"
+                                         :style="`--band-bg: ${card.frontBands};`"></div>
 
                                     <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
                                         <span x-text="card.index"></span>
@@ -511,8 +511,8 @@
                                 <div class="vibe-morph-face vibe-morph-back rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.backBg}; color: ${card.backText};`">
                                     <!-- Minimal 2-3 Wide Geometric Color-Block Bands -->
-                                    <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
-                                         :style="`background-image: ${card.backBands};`"></div>
+                                    <div class="vibe-stripe-layer pointer-events-none"
+                                         :style="`--band-bg: ${card.backBands};`"></div>
 
                                     <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
                                         <span x-text="card.index"></span>

@@ -369,7 +369,13 @@ function initScrollChoreography(alpineComponent) {
             // ---------------------------------------------------------------
             const studioWordsEls = gsap.utils.toArray('.studio-word');
             const morphInners = gsap.utils.toArray('.vibe-morph-inner');
-            const stripeLayers = gsap.utils.toArray('.vibe-stripe-layer');
+            const vibeCards = gsap.utils.toArray('#vibe-grid .vibe-morph-scene');
+            const cardBandMotions = [
+                { from: -60, to: 80 },  // Card 01 (V/C): Fast downward travel
+                { from: 75, to: -75 },  // Card 02 (I/O): Faster upward counter-travel
+                { from: -85, to: 95 },  // Card 03 (B/D): High-speed downward travel
+                { from: 55, to: -65 },  // Card 04 (E/E): Medium-fast upward counter-travel
+            ];
 
             const vibeMorphTl = gsap.timeline({
                 scrollTrigger: {
@@ -401,12 +407,16 @@ function initScrollChoreography(alpineComponent) {
                 },
             });
 
-            vibeMorphTl.fromTo(
-                stripeLayers,
-                { backgroundPositionY: '0px' },
-                { backgroundPositionY: '140px', duration: 0.6, ease: 'none' },
-                0.4
-            );
+            vibeCards.forEach((cardEl, idx) => {
+                const motion = cardBandMotions[idx % cardBandMotions.length];
+                const cardStripeLayers = cardEl.querySelectorAll('.vibe-stripe-layer');
+                vibeMorphTl.fromTo(
+                    cardStripeLayers,
+                    { yPercent: motion.from },
+                    { yPercent: motion.to, duration: 0.6, ease: 'none' },
+                    0.4
+                );
+            });
 
             vibeMorphTl.fromTo(
                 morphInners,
