@@ -778,19 +778,55 @@ function initScrollChoreography(alpineComponent) {
             scrollTrigger: { trigger: '#split-billboard', start: 'top 84%', once: true },
         });
 
-        // Section 7 (Studio Statement & V-I-B-E Grid): Clean illuminated words + fast fade-up cards (zero pin)
+        // Section 7 (Studio Statement & V-I-B-E -> C-O-D-E Grid): Non-pinned natural scroll morph on mobile
         document.querySelectorAll('.studio-word').forEach((wordEl) => {
             wordEl.style.color = wordEl.dataset.accent === 'true' ? '#2563EB' : '#0B0F19';
         });
-        gsap.from('#vibe-grid .vibe-morph-scene', {
-            y: 26,
-            opacity: 0,
-            scale: 0.96,
-            duration: 0.45,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: '#vibe-grid', start: 'top 82%', once: true },
+
+        const mobileVibeCards = gsap.utils.toArray('#vibe-grid .vibe-morph-scene');
+        const mobileMorphInners = gsap.utils.toArray('#vibe-grid .vibe-morph-inner');
+        const mobileCardMotions = [
+            { from: -60, to: 80 },
+            { from: 75, to: -75 },
+            { from: -85, to: 95 },
+            { from: 55, to: -65 },
+        ];
+
+        const mobileVibeTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#vibe-grid .vibe-cards-grid',
+                start: 'top 65%',
+                end: 'bottom 45%',
+                scrub: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                    alpineComponent.vibePhase = self.progress >= 0.5 ? 'CODE' : 'VIBE';
+                },
+            },
         });
+
+        mobileVibeCards.forEach((cardEl, idx) => {
+            const motion = mobileCardMotions[idx % mobileCardMotions.length];
+            const cardStripeLayers = cardEl.querySelectorAll('.vibe-stripe-layer');
+            mobileVibeTl.fromTo(
+                cardStripeLayers,
+                { yPercent: motion.from },
+                { yPercent: motion.to, duration: 1, ease: 'none' },
+                0
+            );
+        });
+
+        mobileVibeTl.fromTo(
+            mobileMorphInners,
+            { rotateX: 0 },
+            {
+                rotateX: 180,
+                duration: 0.72,
+                stagger: 0.08,
+                ease: 'power2.inOut',
+            },
+            0.06
+        );
     });
 
     // Subtle rotation on Contact flower
@@ -920,6 +956,28 @@ Alpine.data('vibePortfolio', () => ({
 
     layerLabel(layer) {
         return { client: 'UI', service: 'SVC', ai: 'AI', data: 'DB' }[layer] ?? layer;
+    },
+
+    cycleBillboardStep(delta = 1) {
+        if (window.innerWidth >= 768) return;
+        const nextStep = ((this.billboardStep - 1 + delta + 3) % 3) + 1;
+        this.billboardStep = nextStep;
+
+        const leftTargets = [-66.6667, -33.3333, 0];
+        const rightTargets = [0, -33.3333, -66.6667];
+        const curtains = document.querySelectorAll('#split-billboard .split-curtain-left, #split-billboard .split-curtain-right');
+
+        gsap.killTweensOf(['#split-billboard .split-track-left', '#split-billboard .split-track-right', ...curtains]);
+        gsap.to(curtains, {
+            opacity: 0.45,
+            duration: 0.16,
+            ease: 'power1.in',
+            onComplete: () => {
+                gsap.set('#split-billboard .split-track-left', { yPercent: leftTargets[nextStep - 1] });
+                gsap.set('#split-billboard .split-track-right', { yPercent: rightTargets[nextStep - 1] });
+                gsap.to(curtains, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+            },
+        });
     },
 
     selectProject(index, project) {

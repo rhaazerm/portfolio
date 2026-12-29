@@ -318,8 +318,25 @@
                 <div class="relative z-10 h-full p-6 sm:p-12 lg:p-16 flex flex-col justify-between">
                     <div class="billboard-dark-meta billboard-meta-left flex items-center justify-between font-mono text-[11px] uppercase tracking-widest pt-8 md:pt-10">
                         <span>03 // CRAFT</span>
-                        <span class="px-2.5 py-0.5 rounded-full border border-current tabular-nums"
+                        <!-- Desktop static badge (100% unchanged) -->
+                        <span class="hidden md:inline-block px-2.5 py-0.5 rounded-full border border-current tabular-nums"
                               x-text="'0' + billboardStep + ' / 03'"></span>
+                        <!-- Mobile interactive 3-slide switcher (tap pill or ‹ / ›) -->
+                        <div class="md:hidden inline-flex items-center gap-0.5 rounded-full bg-[#0B0F19]/65 backdrop-blur-sm border border-[#DBEAFE]/40 p-0.5">
+                            <button type="button"
+                                    @click="cycleBillboardStep(-1)"
+                                    aria-label="Previous slide"
+                                    class="w-9 h-9 rounded-full hover:bg-[#2563EB] text-[#DBEAFE] flex items-center justify-center text-base leading-none cursor-pointer transition">&lsaquo;</button>
+                            <button type="button"
+                                    @click="cycleBillboardStep(1)"
+                                    aria-label="Cycle slide"
+                                    class="px-2 h-9 rounded-full hover:bg-[#2563EB] text-white font-mono text-[11px] font-bold tabular-nums cursor-pointer transition"
+                                    x-text="'0' + billboardStep + ' / 03'"></button>
+                            <button type="button"
+                                    @click="cycleBillboardStep(1)"
+                                    aria-label="Next slide"
+                                    class="w-9 h-9 rounded-full hover:bg-[#2563EB] text-[#DBEAFE] flex items-center justify-center text-base leading-none cursor-pointer transition">&rsaquo;</button>
+                        </div>
                     </div>
 
                     <div class="space-y-5 my-auto">
@@ -494,7 +511,7 @@
                 </div>
 
                 <!-- Part 2 (40% -> 100% scroll): 4 Oversized Minimal Band Blocks Morphing V-I-B-E -> C-O-D-E -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="vibe-cards-grid grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     <template x-for="card in vibeMorphCards" :key="card.index">
                         <div class="vibe-morph-scene h-60 sm:h-72 lg:h-80">
                             <div class="vibe-morph-inner">
