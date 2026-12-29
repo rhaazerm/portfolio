@@ -131,6 +131,16 @@ function initScrollChoreography(alpineComponent) {
             el.style.opacity = '1';
             el.style.transform = 'none';
         });
+        gsap.set('.diamond-portrait-frame', {
+            width: '196px',
+            height: '196px',
+            rotation: 45,
+            borderRadius: '18px',
+            borderWidth: '3px',
+            y: -78,
+        });
+        gsap.set('.diamond-portrait-inner', { rotation: -45, scale: 1.42 });
+        gsap.set('.diamond-fullbleed-label', { opacity: 0 });
         gsap.set('.split-curtain-left, .split-curtain-right', { yPercent: 0 });
         gsap.set('.billboard-headline-left, .billboard-headline-right', { color: '#FFFFFF' });
         return;
@@ -333,7 +343,7 @@ function initScrollChoreography(alpineComponent) {
                 .fromTo(
                     '.diamond-portrait-inner',
                     { rotation: 0, scale: 1 },
-                    { rotation: -45, scale: 1.44, duration: 0.42, ease: 'power2.inOut' },
+                    { rotation: -45, scale: 1.42, duration: 0.42, ease: 'power2.inOut' },
                     0
                 )
                 .to('.diamond-fullbleed-label', { opacity: 0, y: -24, duration: 0.16, ease: 'power1.in' }, 0.04)

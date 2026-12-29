@@ -25,7 +25,7 @@ export const profile = {
     locationCaption: 'Banjarbaru, Indonesia — working worldwide',
     manifestoAuthor: 'Muhammad Rakha (Rhaazerm), Vibe Coder',
     availability: 'Available for Freelance & MVP Builds',
-    portraitImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=80', // TODO: swap with your personal developer portrait URL
+    portraitImage: './images/profile.png',
     heroIntro:
         "I'm Muhammad Rakha Azhar Ramadhani (Rhaazerm) — a Software Engineering student at SMK Telkom Banjarbaru building fast, production-ready Laravel & AI web applications for founders and businesses.",
     studioStatement:

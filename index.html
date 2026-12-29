@@ -218,18 +218,11 @@
         <section id="about-stage" class="relative h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden">
             <!-- Full-Bleed 100vw x 100vh Portrait Layer -> Shrinks & Rotates 45° into Centered Diamond -->
             <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-                <div class="diamond-portrait-frame relative border-[#2563EB] bg-[#0B0F19] overflow-hidden flex items-center justify-center brutal-shadow">
-                    <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#0B0F19]">
+                <div class="diamond-portrait-frame relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
+                    <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#DBEAFE]">
                         <img :src="profile.portraitImage"
-                             alt="Rhaazerm full-stack developer workspace portrait"
-                             class="w-full h-full object-cover object-center opacity-85" />
-                        <div class="absolute inset-0 bg-[#0B0F19]/35"></div>
-                        <!-- Crisp Center Monogram Seal -->
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="px-3 py-1 rounded-full bg-[#0B0F19]/80 border border-[#DBEAFE]/40 font-display text-lg sm:text-xl tracking-widest text-[#DBEAFE]">
-                                RZ
-                            </span>
-                        </div>
+                             alt="Muhammad Rakha Azhar Ramadhani (Rhaazerm) portrait"
+                             class="w-full h-full object-cover object-top" />
                         <!-- Subtle Full-Bleed Caption (Fades out as photo shrinks) -->
                         <div class="diamond-fullbleed-label absolute bottom-10 inset-x-0 text-center px-4">
                             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0F19]/85 border border-white/20 font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]">
