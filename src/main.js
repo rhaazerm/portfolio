@@ -97,23 +97,41 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
             0.52
         );
 
-    // 0.72s -> 1.44s: Rapid 6-frame flipbook swap (~120ms per image)
+    // 0.72s -> 1.32s: Rapid 6-frame flipbook swap (120ms per image for Frames 1–5)
+    // Frame 6 lands with a subtle micro-scale settle (1.03 -> 1.0) and holds for a 0.38s beat pause
+    const finalIndex = frames.length - 1;
+    const finalBeatPause = 0.38;
+
     frames.forEach((frameEl, idx) => {
         if (idx === 0) return;
         const swapTime = flipStart + idx * frameInterval;
         const prevFrame = frames[idx - 1];
-        introTl
-            .set(prevFrame, { opacity: 0 }, swapTime)
-            .fromTo(
+        const isFinal = idx === finalIndex;
+
+        introTl.set(prevFrame, { opacity: 0 }, swapTime);
+
+        if (isFinal) {
+            introTl
+                .set(frameEl, { opacity: 1 }, swapTime)
+                .fromTo(
+                    frameEl,
+                    { scale: 1.03 },
+                    { scale: 1, duration: finalBeatPause, ease: 'power2.out' },
+                    swapTime
+                );
+        } else {
+            introTl.fromTo(
                 frameEl,
                 { opacity: 0, scale: 1.05 },
                 { opacity: 1, scale: 1, duration: 0.08, ease: 'power2.out' },
                 swapTime
             );
+        }
     });
 
-    // Expand final 6th frame smoothly to full viewport (100vw x 100vh) into live Hero
-    const expandStart = flipStart + frames.length * frameInterval + 0.06;
+    // Expand final 6th frame smoothly to full viewport (100vw x 100vh) right after the 0.38s beat hold
+    const finalFrameTime = flipStart + Math.max(0, finalIndex) * frameInterval;
+    const expandStart = finalFrameTime + finalBeatPause;
 
     introTl
         .to(
