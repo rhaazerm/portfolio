@@ -147,12 +147,18 @@ function initScrollChoreography(alpineComponent) {
             const { isDesktop } = context.conditions;
 
             // ---------------------------------------------------------------
-            // SECTION 2: HERO & SCROLL-SCRUBBED 10-PETAL FLOWER ZOOM WIPE
-            // 0% -> 20%: Fade RHAAZERM + VIBE CODER, expand flower to 1.95x center FIRST
-            // 20% -> 35%: Keep 3 wide-spaced pill badges (PROMPT, BUILD, SHIP ✓) visible
-            // 35% -> 55%: Fade out (autoAlpha: 0, scale: 0.85) + drift outward as zoom begins
-            // 55% -> 100%: Flower alone fills screen (+360deg, scale: 22) into Section 3
+            // SECTION 2: HERO & LOCKED-ANCHOR 10-PETAL FLOWER ZOOM WIPE
+            // Flower stays locked at bottom-center (y: 0, transformOrigin: 50% 50%)
+            // 0% -> 18%: Fade RHAAZERM + VIBE CODER as flower starts scaling outward
+            // 15% -> 30%: 3 badges (PROMPT, BUILD, SHIP ✓) appear around flower
+            // 30% -> 65%: Badges subtly drift outward in sync with expanding flower
+            // 65% -> 82%: Badges fade out (autoAlpha: 0) as petals cover viewport
             // ---------------------------------------------------------------
+            gsap.set('.hero-flower-wrap', {
+                y: 0,
+                transformOrigin: '50% 50%',
+            });
+
             const heroTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#hero',
@@ -165,68 +171,85 @@ function initScrollChoreography(alpineComponent) {
                 },
             });
 
-            const driftX = isDesktop ? 48 : 26;
+            const driftX = isDesktop ? 52 : 28;
+            const exitDriftX = isDesktop ? 82 : 44;
 
             heroTl
                 .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0)
                 .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.16, ease: 'power2.in' }, 0.02)
+                // Locked bottom-center flower: rotates & scales purely from its own 50% 50% center (no y shift)
                 .to(
                     '.hero-flower-wrap',
                     {
-                        y: isDesktop ? '-34vh' : '-28vh',
-                        scale: isDesktop ? 1.95 : 1.5,
-                        rotation: 36,
-                        duration: 0.2,
-                        ease: 'power2.out',
+                        scale: isDesktop ? 2.1 : 1.7,
+                        rotation: 40,
+                        duration: 0.3,
+                        ease: 'power1.out',
                     },
                     0
                 )
-                .fromTo(
-                    '.hero-badge-prompt',
-                    { scale: 0.55, autoAlpha: 0, rotation: -20, x: 0, y: 18 },
-                    { scale: 1, autoAlpha: 1, rotation: -10, x: 0, y: 0, duration: 0.09, ease: 'back.out(1.6)' },
-                    0.18
-                )
-                .fromTo(
-                    '.hero-badge-build',
-                    { scale: 0.55, autoAlpha: 0, rotation: 18, x: 0, y: 18 },
-                    { scale: 1, autoAlpha: 1, rotation: 8, x: 0, y: 0, duration: 0.09, ease: 'back.out(1.6)' },
-                    0.2
-                )
-                .fromTo(
-                    '.hero-badge-ship',
-                    { scale: 0.55, autoAlpha: 0, rotation: -15, x: 0, y: 18 },
-                    { scale: 1, autoAlpha: 1, rotation: -5, x: 0, y: 0, duration: 0.09, ease: 'back.out(1.6)' },
-                    0.22
-                )
-                // 35% -> 53%: Smoothly fade out + drift outward BEFORE flower fills screen
-                .to(
-                    '.hero-badge-prompt',
-                    { autoAlpha: 0, scale: 0.85, x: -driftX, y: -8, duration: 0.18, ease: 'power2.in' },
-                    0.35
-                )
-                .to(
-                    '.hero-badge-build',
-                    { autoAlpha: 0, scale: 0.85, x: driftX, y: -14, duration: 0.18, ease: 'power2.in' },
-                    0.35
-                )
-                .to(
-                    '.hero-badge-ship',
-                    { autoAlpha: 0, scale: 0.85, x: driftX, y: 14, duration: 0.18, ease: 'power2.in' },
-                    0.35
-                )
-                // 35% -> 100%: Final full-screen flower rotation & zoom wipe
                 .to(
                     '.hero-flower-wrap',
                     {
-                        rotation: 396,
-                        scale: isDesktop ? 22 : 18,
-                        duration: 0.65,
+                        scale: isDesktop ? 25 : 22,
+                        rotation: 400,
+                        duration: 0.7,
                         ease: 'power2.in',
                     },
-                    0.35
+                    0.3
                 )
-                .to('.hero-cobalt-wipe', { opacity: 1, duration: 0.22, ease: 'power1.inOut' }, 0.78);
+                // 15% -> 30%: 3 badges appear around the expanding flower
+                .fromTo(
+                    '.hero-badge-prompt',
+                    { scale: 0.6, autoAlpha: 0, rotation: -20, x: 0, y: 16 },
+                    { scale: 1, autoAlpha: 1, rotation: -10, x: 0, y: 0, duration: 0.1, ease: 'back.out(1.5)' },
+                    0.15
+                )
+                .fromTo(
+                    '.hero-badge-build',
+                    { scale: 0.6, autoAlpha: 0, rotation: 18, x: 0, y: 16 },
+                    { scale: 1, autoAlpha: 1, rotation: 8, x: 0, y: 0, duration: 0.1, ease: 'back.out(1.5)' },
+                    0.18
+                )
+                .fromTo(
+                    '.hero-badge-ship',
+                    { scale: 0.6, autoAlpha: 0, rotation: -15, x: 0, y: 16 },
+                    { scale: 1, autoAlpha: 1, rotation: -5, x: 0, y: 0, duration: 0.1, ease: 'back.out(1.5)' },
+                    0.2
+                )
+                // 30% -> 65%: Subtly drift outward in sync with flower expansion
+                .to(
+                    '.hero-badge-prompt',
+                    { x: -driftX, y: isDesktop ? -22 : -12, duration: 0.35, ease: 'none' },
+                    0.3
+                )
+                .to(
+                    '.hero-badge-build',
+                    { x: driftX, y: isDesktop ? -28 : -16, duration: 0.35, ease: 'none' },
+                    0.3
+                )
+                .to(
+                    '.hero-badge-ship',
+                    { x: driftX, y: isDesktop ? 16 : 10, duration: 0.35, ease: 'none' },
+                    0.3
+                )
+                // 65% -> 82%: Smoothly fade out right as petals cover the entire viewport
+                .to(
+                    '.hero-badge-prompt',
+                    { autoAlpha: 0, scale: 0.88, x: -exitDriftX, y: isDesktop ? -34 : -20, duration: 0.17, ease: 'power2.in' },
+                    0.65
+                )
+                .to(
+                    '.hero-badge-build',
+                    { autoAlpha: 0, scale: 0.88, x: exitDriftX, y: isDesktop ? -40 : -24, duration: 0.17, ease: 'power2.in' },
+                    0.65
+                )
+                .to(
+                    '.hero-badge-ship',
+                    { autoAlpha: 0, scale: 0.88, x: exitDriftX, y: isDesktop ? 24 : 16, duration: 0.17, ease: 'power2.in' },
+                    0.65
+                )
+                .to('.hero-cobalt-wipe', { opacity: 1, duration: 0.2, ease: 'power1.inOut' }, 0.8);
 
             // ---------------------------------------------------------------
             // SECTION 3: 3-STAGE CONTRAST MANIFESTO SCRUB-REVEAL (PINNED 100VH)
