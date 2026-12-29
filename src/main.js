@@ -8,6 +8,7 @@ import {
     githubUrl,
     repoUrl,
     navLinks,
+    preloaderImages,
     manifestoWords,
     studioStatementWords,
     metrics,
@@ -27,6 +28,120 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 let lenisInstance = null;
+
+function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
+    const preloaderEl = document.getElementById('preloader');
+    if (!preloaderEl) return;
+
+    const unlockScroll = () => {
+        document.documentElement.classList.remove('overflow-hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lenisInstance) lenisInstance.start();
+        ScrollTrigger.refresh();
+    };
+
+    if (prefersReducedMotion) {
+        preloaderEl.style.display = 'none';
+        unlockScroll();
+        return;
+    }
+
+    // Lock scroll cleanly while intro plays
+    window.scrollTo(0, 0);
+    document.documentElement.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+    if (lenisInstance) lenisInstance.stop();
+
+    const isDesktop = window.innerWidth >= 768;
+    const boxW = isDesktop ? 280 : 148;
+    const boxH = isDesktop ? 190 : 104;
+    const splitShift = isDesktop ? boxW / 2 + 24 : boxW / 2 + 12;
+
+    const introTl = gsap.timeline({
+        onComplete: () => {
+            preloaderEl.style.display = 'none';
+            unlockScroll();
+        },
+    });
+
+    // 0.0s -> 0.3s: Hold seamless centered RHAAZERM
+    // 0.3s -> 0.8s: Split RHAA left & ZERM right + open rounded center box
+    introTl
+        .to(
+            '.preloader-left',
+            { x: -splitShift, duration: 0.5, ease: 'power3.inOut' },
+            0.3
+        )
+        .to(
+            '.preloader-right',
+            { x: splitShift, duration: 0.5, ease: 'power3.inOut' },
+            0.3
+        )
+        .fromTo(
+            '#preloader-box',
+            { width: 0, height: 0, opacity: 0, borderRadius: '12px' },
+            { width: `${boxW}px`, height: `${boxH}px`, opacity: 1, borderRadius: '12px', duration: 0.5, ease: 'power3.inOut' },
+            0.3
+        )
+        .call(
+            () => {
+                alpineComponent.preloaderStatus = 'Warming up the prompts...';
+            },
+            null,
+            0.55
+        )
+        // 0.8s -> 1.5s: 3-frame rapid workspace image flip (~230ms cadence)
+        .to('.preloader-img-1', { opacity: 0, duration: 0.06, ease: 'none' }, 0.86)
+        .fromTo(
+            '.preloader-img-2',
+            { opacity: 0, scale: 1.06 },
+            { opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out' },
+            0.86
+        )
+        .to('.preloader-img-2', { opacity: 0, duration: 0.06, ease: 'none' }, 1.12)
+        .fromTo(
+            '.preloader-img-3',
+            { opacity: 0, scale: 1.06 },
+            { opacity: 1, scale: 1, duration: 0.16, ease: 'power2.out' },
+            1.12
+        )
+        // 1.5s -> 2.1s: Expand Frame 3 to 100vw x 100vh + fade split text & overlay into Hero
+        .to(
+            '.preloader-left',
+            { x: -(splitShift + 90), opacity: 0, duration: 0.34, ease: 'power2.in' },
+            1.46
+        )
+        .to(
+            '.preloader-right',
+            { x: splitShift + 90, opacity: 0, duration: 0.34, ease: 'power2.in' },
+            1.46
+        )
+        .to(
+            '.preloader-status',
+            { opacity: 0, y: 10, duration: 0.24, ease: 'power2.in' },
+            1.46
+        )
+        .to(
+            '#preloader-box',
+            {
+                width: '100vw',
+                height: '100vh',
+                borderRadius: '0px',
+                duration: 0.56,
+                ease: 'power3.inOut',
+            },
+            1.5
+        )
+        .to(
+            '#preloader',
+            {
+                autoAlpha: 0,
+                duration: 0.28,
+                ease: 'power2.out',
+            },
+            1.96
+        );
+}
 
 function initScrollChoreography(alpineComponent) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,6 +236,7 @@ function initScrollChoreography(alpineComponent) {
     });
 
     if (prefersReducedMotion) {
+        runPreloaderIntro(alpineComponent, true);
         document.querySelectorAll('.manifesto-word').forEach((el) => {
             el.style.color = '#FFFFFF';
             el.style.filter = 'none';
@@ -145,6 +261,19 @@ function initScrollChoreography(alpineComponent) {
         gsap.set('.split-curtain-left, .split-curtain-right', { yPercent: 0 });
         gsap.set('.billboard-headline-left, .billboard-headline-right', { color: '#FFFFFF' });
         return;
+    }
+
+    // Continuous slow idle rotation on inner Hero Flower SVG (blends seamlessly with scroll zoom)
+    const heroFlowerSvg = document.querySelector('.hero-flower-svg');
+    if (heroFlowerSvg) {
+        gsap.to(heroFlowerSvg, {
+            rotation: 360,
+            duration: 20,
+            ease: 'none',
+            repeat: -1,
+            transformOrigin: '50% 50%',
+            force3D: false,
+        });
     }
 
     const mm = gsap.matchMedia();
@@ -517,12 +646,17 @@ function initScrollChoreography(alpineComponent) {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
     });
+
+    // Launch Split-Text & 3-Frame Preloader Intro
+    runPreloaderIntro(alpineComponent, false);
 }
 
 Alpine.data('vibePortfolio', () => ({
     profile,
     githubUrl,
     navLinks,
+    preloaderImages,
+    preloaderStatus: 'Loading...',
     manifestoWords,
     studioStatementWords,
     metrics,

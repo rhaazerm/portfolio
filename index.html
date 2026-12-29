@@ -15,6 +15,46 @@
       @keydown.escape.window="closeAll()">
 
     <!-- ====================================================================== -->
+    <!-- 0. SPLIT-TEXT & 3-FRAME RAPID-FLIP PRELOADER OVERLAY (GSAP INTRO)      -->
+    <!-- ====================================================================== -->
+    <div id="preloader"
+         class="fixed inset-0 z-[9999] bg-[#F6F7F9] text-[#0B0F19] overflow-hidden flex items-center justify-center select-none"
+         aria-label="Loading portfolio">
+        <!-- Expanding Center Image Box (Opens Between RHAA & ZERM -> Expands to 100vw x 100vh) -->
+        <div id="preloader-box"
+             class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-0 h-0 opacity-0 rounded-xl overflow-hidden bg-[#0B0F19]">
+            <img :src="preloaderImages[0].src"
+                 :alt="preloaderImages[0].alt"
+                 loading="eager"
+                 class="preloader-img preloader-img-1 absolute inset-0 w-full h-full object-cover object-center" />
+            <img :src="preloaderImages[1].src"
+                 :alt="preloaderImages[1].alt"
+                 loading="eager"
+                 class="preloader-img preloader-img-2 absolute inset-0 w-full h-full object-cover object-center opacity-0" />
+            <!-- Frame 3: Exact dark-tinted developer workspace matching Hero backdrop -->
+            <div class="preloader-img preloader-img-3 absolute inset-0 w-full h-full opacity-0">
+                <img :src="preloaderImages[2].src"
+                     :alt="preloaderImages[2].alt"
+                     loading="eager"
+                     class="w-full h-full object-cover object-center opacity-25" />
+                <div class="absolute inset-0 swiss-grid-dark pointer-events-none"></div>
+                <div class="absolute inset-0 pointer-events-none"
+                     style="background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.22), rgba(11, 15, 25, 0.92) 68%);"></div>
+            </div>
+        </div>
+
+        <!-- Split Condensed Brand Title: RHAA | ZERM -->
+        <div class="relative z-20 flex items-center justify-center pointer-events-none">
+            <span class="preloader-left font-display uppercase text-[#2563EB] text-[clamp(3.4rem,10.5vw,9.2rem)] leading-none tracking-tight inline-block">RHAA</span>
+            <span class="preloader-right font-display uppercase text-[#2563EB] text-[clamp(3.4rem,10.5vw,9.2rem)] leading-none tracking-tight inline-block">ZERM</span>
+        </div>
+
+        <!-- Subtle Bottom Status Label -->
+        <p class="preloader-status absolute bottom-10 inset-x-0 z-20 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#0B0F19]/55"
+           x-text="preloaderStatus">Loading...</p>
+    </div>
+
+    <!-- ====================================================================== -->
     <!-- 1. COMPACT 3-PART CENTERED PILL-ISLAND NAVBAR (AUTO-HIDE ON SCROLL)    -->
     <!-- ====================================================================== -->
     <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
@@ -97,6 +137,12 @@
         <!-- 2. HERO SECTION & SCROLL-SCRUBBED FLOWER ZOOM TRANSITION (100VH)   -->
         <!-- ================================================================== -->
         <section id="hero" class="relative h-screen w-full bg-[#0B0F19] text-[#F6F7F9] overflow-hidden select-none">
+            <!-- Matching Dark-Tinted Developer Workspace Photo (Seamless Match with Preloader Frame 3) -->
+            <img :src="preloaderImages[2].src"
+                 alt=""
+                 aria-hidden="true"
+                 loading="eager"
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none" />
             <div class="absolute inset-0 swiss-grid-dark pointer-events-none"></div>
             <div class="absolute inset-0 pointer-events-none"
                  style="background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.22), rgba(11, 15, 25, 0.92) 68%);"></div>
@@ -153,7 +199,7 @@
 
             <!-- Central Bottom 10-Petal Geometric SVG Flower (Raised Above Bottom Edge) -->
             <div class="hero-flower-wrap absolute bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 z-20 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none flex items-center justify-center">
-                <svg class="w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+                <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
                     <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
