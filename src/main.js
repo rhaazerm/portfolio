@@ -7,11 +7,14 @@ import {
     profile,
     githubUrl,
     repoUrl,
+    navLinks,
     manifestoWords,
+    studioStatementWords,
     metrics,
+    splitBillboardImages,
     capabilityPillars,
     capabilities,
-    vibeLetters,
+    vibeMorphCards,
     marqueeItems,
     projects,
     playgroundItems,
@@ -24,7 +27,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenisInstance = null;
 
-function initScrollChoreography() {
+function initScrollChoreography(alpineComponent) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReducedMotion) {
@@ -41,7 +44,7 @@ function initScrollChoreography() {
         gsap.ticker.lagSmoothing(0);
     }
 
-    // Smooth Lenis anchor links
+    // Smooth Lenis anchor scrolling
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (event) => {
             const targetId = anchor.getAttribute('href');
@@ -51,16 +54,38 @@ function initScrollChoreography() {
 
             event.preventDefault();
             if (lenisInstance) {
-                lenisInstance.scrollTo(targetEl, { offset: 0, duration: 1.1 });
+                lenisInstance.scrollTo(targetEl, { offset: 0, duration: 1.05 });
             } else {
                 targetEl.scrollIntoView({ behavior: 'smooth' });
             }
         });
     });
 
+    // Active section tracker for centered pill-island navbar
+    const trackedSections = ['about-stage', 'workflow', 'projects', 'contact'];
+    trackedSections.forEach((secId) => {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        ScrollTrigger.create({
+            trigger: el,
+            start: 'top 55%',
+            end: 'bottom 45%',
+            onEnter: () => {
+                alpineComponent.activeNav = secId;
+            },
+            onEnterBack: () => {
+                alpineComponent.activeNav = secId;
+            },
+        });
+    });
+
     if (prefersReducedMotion) {
         document.querySelectorAll('.manifesto-word').forEach((el) => {
-            el.style.opacity = '1';
+            el.style.color = '#FFFFFF';
+            el.style.filter = 'none';
+        });
+        document.querySelectorAll('.studio-word').forEach((el) => {
+            el.style.color = el.dataset.accent === 'true' ? '#2563EB' : '#0B0F19';
         });
         document.querySelectorAll('.hero-badge, .bio-flank-left, .bio-flank-right').forEach((el) => {
             el.style.opacity = '1';
@@ -71,9 +96,6 @@ function initScrollChoreography() {
 
     const mm = gsap.matchMedia();
 
-    // -----------------------------------------------------------------------
-    // SECTION 2: HERO + SCROLL-SCRUBBED 10-PETAL FLOWER ZOOM TRANSITION
-    // -----------------------------------------------------------------------
     mm.add(
         {
             isDesktop: '(min-width: 768px)',
@@ -82,6 +104,9 @@ function initScrollChoreography() {
         (context) => {
             const { isDesktop } = context.conditions;
 
+            // ---------------------------------------------------------------
+            // SECTION 2: HERO & SCROLL-SCRUBBED 10-PETAL FLOWER ZOOM WIPE
+            // ---------------------------------------------------------------
             const heroTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#hero',
@@ -94,7 +119,6 @@ function initScrollChoreography() {
                 },
             });
 
-            // Phase 1 (0% -> 28%): Top display title glides up, hero copy fades, flower centers, 3 badges pop in
             heroTl
                 .to('.hero-brand-top', { y: -140, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0)
                 .to('.hero-bottom-meta', { y: 40, opacity: 0, duration: 0.22, ease: 'power2.in' }, 0.04)
@@ -127,9 +151,7 @@ function initScrollChoreography() {
                     { scale: 1, opacity: 1, rotation: -6, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
                     0.22
                 )
-                // Brief hold so user reads PROMPT / BUILD / SHIP ✓
                 .to('.hero-badge', { opacity: 0, scale: 0.7, duration: 0.14, ease: 'power2.in' }, 0.44)
-                // Phase 2 (42% -> 100%): Full 360deg rotation & scale: 22 viewport wipe into Cobalt Manifesto
                 .to(
                     '.hero-flower-wrap',
                     {
@@ -140,19 +162,49 @@ function initScrollChoreography() {
                     },
                     0.42
                 )
-                .to(
-                    '.hero-cobalt-wipe',
-                    {
-                        opacity: 1,
-                        duration: 0.24,
-                        ease: 'power1.inOut',
-                    },
-                    0.76
-                );
+                .to('.hero-cobalt-wipe', { opacity: 1, duration: 0.24, ease: 'power1.inOut' }, 0.76);
 
-            // -----------------------------------------------------------------
+            // ---------------------------------------------------------------
+            // SECTION 3: 3-STAGE CONTRAST MANIFESTO SCRUB-REVEAL (PINNED 100VH)
+            // 18% faint translucent + blur(1px) -> 55% active -> 100% crisp white
+            // ---------------------------------------------------------------
+            const manifestoWordsEls = gsap.utils.toArray('.manifesto-word');
+            if (manifestoWordsEls.length) {
+                ScrollTrigger.create({
+                    trigger: '#manifesto',
+                    start: 'top top',
+                    end: isDesktop ? '+=130%' : '+=95%',
+                    pin: true,
+                    scrub: 0.5,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        const total = manifestoWordsEls.length;
+                        // Cursor travels from -0.5 to total + 0.5 across scroll progress
+                        const cursor = self.progress * (total + 1.5) - 0.5;
+
+                        manifestoWordsEls.forEach((wordEl, idx) => {
+                            if (idx <= cursor - 1.1) {
+                                // Already scrolled: 100% pure crisp white, 0px blur
+                                wordEl.style.color = '#FFFFFF';
+                                wordEl.style.filter = 'blur(0px)';
+                            } else if (idx <= cursor + 0.9) {
+                                // Currently active / transitional wave: 55% white, subtle clearing blur
+                                wordEl.style.color = 'rgba(255, 255, 255, 0.55)';
+                                wordEl.style.filter = 'blur(0.35px)';
+                            } else {
+                                // Upcoming un-scrolled: 18% faint translucent white + blur(1px)
+                                wordEl.style.color = 'rgba(255, 255, 255, 0.18)';
+                                wordEl.style.filter = 'blur(1px)';
+                            }
+                        });
+                    },
+                });
+            }
+
+            // ---------------------------------------------------------------
             // SECTION 4: SCROLL-SHRINKING PORTRAIT TO 45° DIAMOND + SPLIT BIO
-            // -----------------------------------------------------------------
+            // ---------------------------------------------------------------
             const diamondTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: '#about-stage',
@@ -169,7 +221,7 @@ function initScrollChoreography() {
                 .fromTo(
                     '.diamond-portrait-frame',
                     {
-                        scale: isDesktop ? 2.15 : 1.55,
+                        scale: isDesktop ? 2.1 : 1.5,
                         rotation: 0,
                         borderRadius: '0px',
                     },
@@ -207,84 +259,100 @@ function initScrollChoreography() {
                     0.56
                 );
 
-            // -----------------------------------------------------------------
-            // SECTION 5: DUAL-DIRECTION SPLIT-SCREEN BILLBOARD PARALLAX
-            // -----------------------------------------------------------------
-            gsap.fromTo(
-                '.split-col-left',
-                { yPercent: -24 },
-                {
-                    yPercent: 4,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '#split-billboard',
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: true,
-                        invalidateOnRefresh: true,
+            // ---------------------------------------------------------------
+            // SECTION 5: STEPPED FULL-BLEED DUAL-COLUMN IMAGE SWITCHER (PINNED)
+            // Left stack slides DOWNWARD (-66.666% -> -33.333% -> 0%)
+            // Right stack slides UPWARD  (0% -> -33.333% -> -66.666%)
+            // ---------------------------------------------------------------
+            const splitTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#split-billboard',
+                    start: 'top top',
+                    end: isDesktop ? '+=230%' : '+=160%',
+                    pin: true,
+                    scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        const step = self.progress < 0.34 ? 1 : self.progress < 0.68 ? 2 : 3;
+                        alpineComponent.billboardStep = step;
                     },
-                }
+                },
+            });
+
+            // Initialize starting positions
+            gsap.set('.split-track-left', { yPercent: -66.6667 });
+            gsap.set('.split-track-right', { yPercent: 0 });
+
+            // Step 1 -> Step 2 (with deliberate visual dwell)
+            splitTl
+                .to('.split-track-left', { yPercent: -33.3333, duration: 0.34, ease: 'power2.inOut' }, 0.14)
+                .to('.split-track-right', { yPercent: -33.3333, duration: 0.34, ease: 'power2.inOut' }, 0.14)
+                // Step 2 -> Step 3
+                .to('.split-track-left', { yPercent: 0, duration: 0.34, ease: 'power2.inOut' }, 0.56)
+                .to('.split-track-right', { yPercent: -66.6667, duration: 0.34, ease: 'power2.inOut' }, 0.56);
+
+            // ---------------------------------------------------------------
+            // SECTION 7: PINNED EDITORIAL STATEMENT + VIBE -> CODE MORPH
+            // 0% -> 50%: Studio statement illuminates muted gray -> Obsidian/Cobalt
+            // 40% -> 100%: Stripes slide downward + 4 blocks flip VIBE -> CODE
+            // ---------------------------------------------------------------
+            const studioWordsEls = gsap.utils.toArray('.studio-word');
+            const morphInners = gsap.utils.toArray('.vibe-morph-inner');
+            const stripeLayers = gsap.utils.toArray('.vibe-stripe-layer');
+
+            const vibeMorphTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '#vibe-grid',
+                    start: 'top top',
+                    end: '+=220%',
+                    pin: true,
+                    scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        // Part 1 (0% -> 50%): Progressive studio statement illumination completes first
+                        const textProgress = Math.min(1, Math.max(0, self.progress / 0.5));
+                        const totalWords = studioWordsEls.length;
+                        const activeCount = textProgress * (totalWords + 0.5);
+
+                        studioWordsEls.forEach((wordEl, idx) => {
+                            const isAccent = wordEl.dataset.accent === 'true';
+                            if (idx < activeCount - 0.6) {
+                                wordEl.style.color = isAccent ? '#2563EB' : '#0B0F19';
+                            } else if (idx < activeCount + 0.5) {
+                                wordEl.style.color = isAccent ? 'rgba(37, 99, 235, 0.55)' : '#475569';
+                            } else {
+                                wordEl.style.color = '#94A3B8';
+                            }
+                        });
+
+                        alpineComponent.vibePhase = self.progress >= 0.66 ? 'CODE' : 'VIBE';
+                    },
+                },
+            });
+
+            // Part 2 (40% -> 100%): Horizontal stripes slide downward + staggered 3D flip V-I-B-E -> C-O-D-E
+            vibeMorphTl.fromTo(
+                stripeLayers,
+                { backgroundPositionY: '0px' },
+                { backgroundPositionY: '120px', duration: 0.6, ease: 'none' },
+                0.4
             );
 
-            gsap.fromTo(
-                '.split-col-right',
-                { yPercent: 4 },
+            vibeMorphTl.fromTo(
+                morphInners,
+                { rotateX: 0 },
                 {
-                    yPercent: -24,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '#split-billboard',
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: true,
-                        invalidateOnRefresh: true,
-                    },
-                }
+                    rotateX: 180,
+                    duration: 0.38,
+                    stagger: 0.065,
+                    ease: 'power2.inOut',
+                },
+                0.44
             );
         }
     );
-
-    // -----------------------------------------------------------------------
-    // SECTION 3: ELECTRIC COBALT MANIFESTO WORD-BY-WORD SCRUBBED REVEAL
-    // -----------------------------------------------------------------------
-    const manifestoEl = document.querySelector('#manifesto');
-    const words = gsap.utils.toArray('.manifesto-word');
-    if (manifestoEl && words.length) {
-        gsap.to(words, {
-            opacity: 1,
-            stagger: 0.08,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: manifestoEl,
-                start: 'top 76%',
-                end: 'bottom 58%',
-                scrub: 0.6,
-                invalidateOnRefresh: true,
-            },
-        });
-    }
-
-    // -----------------------------------------------------------------------
-    // SECTION 7: SCROLL-SCRUBBED HORIZONTAL STRIPE SHIFT ON V-I-B-E BLOCKS
-    // -----------------------------------------------------------------------
-    document.querySelectorAll('.vibe-stripe-layer').forEach((layer) => {
-        const dir = Number(layer.getAttribute('data-dir') || 1);
-        gsap.fromTo(
-            layer,
-            { backgroundPositionY: '0px' },
-            {
-                backgroundPositionY: dir > 0 ? '96px' : '-96px',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#vibe-grid',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true,
-                    invalidateOnRefresh: true,
-                },
-            }
-        );
-    });
 
     // Subtle rotation on Contact flower
     const contactFlower = document.querySelector('.contact-flower-spin');
@@ -301,7 +369,6 @@ function initScrollChoreography() {
         });
     }
 
-    // Recalculate triggers after web fonts settle and on resize
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
@@ -316,11 +383,14 @@ function initScrollChoreography() {
 Alpine.data('vibePortfolio', () => ({
     profile,
     githubUrl,
+    navLinks,
     manifestoWords,
+    studioStatementWords,
     metrics,
+    splitBillboardImages,
     capabilityPillars,
     capabilities,
-    vibeLetters,
+    vibeMorphCards,
     marqueeItems,
     projects,
     playgroundItems,
@@ -328,6 +398,11 @@ Alpine.data('vibePortfolio', () => ({
     budgetOptions,
     timelineOptions,
     year: new Date().getFullYear(),
+
+    // Active section & scrubbed step readouts
+    activeNav: 'about-stage',
+    billboardStep: 1,
+    vibePhase: 'VIBE',
 
     // Section 6: Capabilities accordion
     activeCapabilityIdx: 0,
@@ -369,7 +444,7 @@ Alpine.data('vibePortfolio', () => ({
         });
 
         this.$nextTick(() => {
-            initScrollChoreography();
+            initScrollChoreography(this);
         });
     },
 

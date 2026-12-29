@@ -15,55 +15,55 @@
       @keydown.escape.window="closeAll()">
 
     <!-- ====================================================================== -->
-    <!-- 1. FLOATING EDITORIAL NAVBAR                                           -->
+    <!-- 1. COMPACT 3-PART CENTERED PILL-ISLAND NAVBAR                          -->
     <!-- ====================================================================== -->
-    <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
-        <div class="pointer-events-auto max-w-7xl mx-auto rounded-full border-2 border-[#0B0F19] bg-[#F6F7F9]/92 backdrop-blur-md px-3 sm:px-5 h-14 flex items-center justify-between gap-2 brutal-shadow-sm">
-            <!-- Brand + Email Copy Pill -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <a href="#hero" class="inline-flex items-center gap-2 shrink-0 group">
-                    <span class="w-8 h-8 rounded-full bg-[#0B0F19] text-[#F6F7F9] font-display text-sm tracking-wider flex items-center justify-center group-hover:bg-[#2563EB] transition"
+    <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pointer-events-none">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 items-center gap-3">
+            <!-- LEFT: Minimal Brand Wordmark + Small Badge -->
+            <div class="flex items-center justify-start">
+                <a href="#hero"
+                   class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#0B0F19] transition group">
+                    <span class="w-6 h-6 rounded-full bg-[#0B0F19] group-hover:bg-[#2563EB] text-[#F6F7F9] font-display text-xs tracking-wider flex items-center justify-center transition"
                           x-text="profile.initials"></span>
-                    <span class="font-display text-xl tracking-wide text-[#0B0F19]" x-text="profile.brand"></span>
+                    <span class="font-display text-base tracking-wide text-[#0B0F19]" x-text="profile.name"></span>
                 </a>
-
-                <button type="button"
-                        @click="copyEmail()"
-                        title="Click to copy email"
-                        class="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DBEAFE] border border-[#2563EB]/35 hover:border-[#2563EB] text-[11px] font-mono font-medium text-[#0B0F19] transition cursor-pointer">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2563EB]"></span>
-                    </span>
-                    <span x-text="profile.availability"></span>
-                </button>
             </div>
 
-            <!-- Anchor Links -->
-            <nav class="hidden md:flex items-center gap-0.5 font-mono text-[11px] uppercase tracking-wider text-[#0B0F19]/80">
-                <a href="#about-stage" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">About</a>
-                <a href="#workflow" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Workflow</a>
-                <a href="#projects" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Projects</a>
-                <a href="#playground" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Playground</a>
-                <a href="#contact" class="px-2.5 py-1.5 rounded-full hover:bg-[#DBEAFE] hover:text-[#0B0F19] transition">Contact</a>
+            <!-- CENTER: Compact Sleek Pill-Shaped Island -->
+            <nav aria-label="Primary" class="hidden md:flex items-center justify-center">
+                <div class="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#0B0F19]/95 backdrop-blur-md border border-[#0B0F19] brutal-shadow-sm">
+                    <span class="pl-2 pr-1 font-mono text-[11px] text-slate-400 select-none" x-text="profile.domainPrefix"></span>
+                    <template x-for="link in navLinks" :key="link.id">
+                        <a :href="'#' + link.id"
+                           :class="activeNav === link.id
+                                ? 'bg-[#2563EB] text-white'
+                                : 'text-slate-300 hover:text-white hover:bg-white/10'"
+                           class="px-2.5 py-1 rounded-full font-mono text-[11px] font-medium transition"
+                           x-text="link.label"></a>
+                    </template>
+                </div>
             </nav>
 
-            <!-- CTA + Mobile Trigger -->
-            <div class="flex items-center gap-2 shrink-0">
+            <!-- RIGHT: Direct Email Link + Subtle CV Trigger -->
+            <div class="flex items-center justify-end gap-2">
+                <button type="button"
+                        @click="copyEmail()"
+                        title="Click to copy direct email"
+                        class="pointer-events-auto hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                    <span x-text="profile.email"></span>
+                </button>
+
                 <button type="button"
                         @click="openCv()"
-                        class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#0B0F19]/25 hover:border-[#0B0F19] bg-white text-[11px] font-mono font-semibold text-[#0B0F19] transition cursor-pointer">
+                        class="pointer-events-auto px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0B0F19]/20 hover:border-[#0B0F19] hover:bg-[#DBEAFE] font-mono text-[11px] font-semibold text-[#0B0F19] transition cursor-pointer">
                     CV
                 </button>
-                <a href="#contact"
-                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white text-[11px] font-mono font-semibold uppercase tracking-wider transition">
-                    Let&rsquo;s Build
-                    <span aria-hidden="true">&nearr;</span>
-                </a>
+
                 <button type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
-                        aria-label="Toggle menu"
-                        class="md:hidden w-9 h-9 rounded-full border border-[#0B0F19]/25 bg-white flex items-center justify-center text-[#0B0F19]">
+                        aria-label="Toggle navigation menu"
+                        class="pointer-events-auto md:hidden w-8 h-8 rounded-full bg-[#0B0F19] text-white flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
                         <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -72,34 +72,35 @@
             </div>
         </div>
 
-        <!-- Mobile Menu -->
+        <!-- Compact Mobile Island Dropdown -->
         <div x-show="mobileMenuOpen"
              x-cloak
              x-transition
-             class="pointer-events-auto md:hidden mt-2 max-w-7xl mx-auto rounded-2xl border-2 border-[#0B0F19] bg-[#F6F7F9] p-4 brutal-shadow-sm space-y-1.5 font-mono text-xs uppercase tracking-wider">
-            <a href="#about-stage" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">About</a>
-            <a href="#workflow" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Workflow</a>
-            <a href="#projects" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Projects</a>
-            <a href="#playground" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Playground</a>
-            <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg hover:bg-[#DBEAFE]">Contact</a>
-            <div class="pt-2 border-t border-[#0B0F19]/15 flex gap-2">
-                <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex-1 py-2 rounded-lg bg-[#DBEAFE] text-[#0B0F19] font-semibold">Copy Email</button>
-                <button type="button" @click="openCv()" class="px-4 py-2 rounded-lg bg-[#0B0F19] text-white font-semibold">CV</button>
+             class="pointer-events-auto md:hidden mt-2.5 max-w-sm mx-auto rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-white p-4 brutal-shadow-sm space-y-1.5 font-mono text-xs">
+            <p class="px-2 pb-1 text-[10px] text-slate-400" x-text="profile.domainPrefix"></p>
+            <template x-for="link in navLinks" :key="'mob-' + link.id">
+                <a :href="'#' + link.id"
+                   @click="mobileMenuOpen = false"
+                   class="block px-3 py-2 rounded-lg hover:bg-[#2563EB] transition"
+                   x-text="link.label"></a>
+            </template>
+            <div class="pt-2 border-t border-white/15 flex gap-2">
+                <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex-1 py-2 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Copy Email</button>
+                <button type="button" @click="openCv()" class="px-4 py-2 rounded-lg bg-white text-[#0B0F19] text-[11px] font-semibold">CV</button>
             </div>
         </div>
     </header>
 
     <main>
         <!-- ================================================================== -->
-        <!-- 2. HERO SECTION & SCROLL-SCRUBBED FLOWER ZOOM TRANSITION           -->
+        <!-- 2. HERO SECTION & SCROLL-SCRUBBED FLOWER ZOOM TRANSITION (100VH)   -->
         <!-- ================================================================== -->
         <section id="hero" class="relative h-screen w-full bg-[#0B0F19] text-[#F6F7F9] overflow-hidden select-none">
-            <!-- Dark-Tinted Developer Workspace Architectural Backdrop -->
             <div class="absolute inset-0 swiss-grid-dark pointer-events-none"></div>
             <div class="absolute inset-0 pointer-events-none"
                  style="background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.22), rgba(11, 15, 25, 0.92) 68%);"></div>
 
-            <!-- Subtle Atmospheric Workspace Code Wireframe Silhouette -->
+            <!-- Subtle Workspace Code Wireframe Silhouette -->
             <svg class="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
                 <rect x="70" y="130" width="440" height="290" rx="14" stroke="#DBEAFE" stroke-width="1.2" />
                 <line x1="70" y1="168" x2="510" y2="168" stroke="#DBEAFE" stroke-width="1" />
@@ -107,8 +108,6 @@
                 <rect x="96" y="216" width="310" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.5" />
                 <rect x="96" y="236" width="260" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.35" />
                 <rect x="96" y="256" width="340" height="8" rx="4" fill="#2563EB" fill-opacity="0.7" />
-                <rect x="96" y="286" width="210" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.4" />
-                <rect x="96" y="306" width="290" height="8" rx="4" fill="#DBEAFE" fill-opacity="0.3" />
                 <rect x="930" y="170" width="440" height="260" rx="14" stroke="#DBEAFE" stroke-width="1.2" />
                 <line x1="930" y1="208" x2="1370" y2="208" stroke="#DBEAFE" stroke-width="1" />
                 <rect x="956" y="232" width="160" height="72" rx="8" stroke="#2563EB" stroke-width="1.5" />
@@ -116,16 +115,15 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <!-- Hero Layout Container -->
-            <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pb-10 flex flex-col justify-between">
+            <div class="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-8 sm:pb-10 flex flex-col justify-between">
                 <!-- Giant Top Condensed Display Title -->
-                <div class="hero-brand-top text-center pt-2 sm:pt-4">
+                <div class="hero-brand-top text-center pt-4">
                     <h1 class="font-display uppercase text-[#2563EB] text-[clamp(4.4rem,16.5vw,14.5rem)] leading-[0.84] tracking-tight">
                         RHAAZERM
                     </h1>
                 </div>
 
-                <!-- Bottom Row: Split-Tone VIBE CODER (Left) + Intro Copy & CTA (Right) -->
+                <!-- Bottom Row -->
                 <div class="hero-bottom-meta grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-2">
                     <div class="md:col-span-6">
                         <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/70 mb-2">
@@ -152,10 +150,9 @@
                 </div>
             </div>
 
-            <!-- Central Bottom 10-Petal Geometric SVG Flower (Scales to 22x on Scroll) -->
+            <!-- Central Bottom 10-Petal Geometric SVG Flower -->
             <div class="hero-flower-wrap absolute left-1/2 bottom-6 sm:bottom-8 -translate-x-1/2 z-20 w-40 h-40 sm:w-52 sm:h-52 pointer-events-none flex items-center justify-center">
                 <svg class="w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                    <!-- 10 crisp geometric petals (#DBEAFE fill, #0B0F19 brutalist stroke) spaced every 36deg -->
                     <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
@@ -168,48 +165,42 @@
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
                     </g>
-                    <!-- Electric Cobalt Core -->
                     <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
                     <circle cx="120" cy="120" r="14" fill="#0B0F19" />
                     <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
                 </svg>
             </div>
 
-            <!-- 3 Tilted Brutalist Badges (Pop In at ~25% Hero Scroll) -->
+            <!-- 3 Tilted Brutalist Badges -->
             <div class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
                 <div class="relative w-full max-w-2xl h-[340px] sm:h-[400px]">
-                    <!-- 1. PROMPT (top-left, -10deg) -->
                     <div class="hero-badge hero-badge-prompt opacity-0 absolute left-6 sm:left-16 top-8 sm:top-10 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
                         PROMPT
                     </div>
-
-                    <!-- 2. BUILD (middle-right, +8deg) -->
                     <div class="hero-badge hero-badge-build opacity-0 absolute right-6 sm:right-14 top-1/2 -translate-y-1/2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#2563EB] text-white border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
                         BUILD
                     </div>
-
-                    <!-- 3. SHIP ✓ (bottom-right, -6deg) -->
                     <div class="hero-badge hero-badge-ship opacity-0 absolute right-10 sm:right-24 bottom-4 sm:bottom-6 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl bg-[#DBEAFE] text-[#0B0F19] border-2 border-[#0B0F19] brutal-shadow-sm font-display text-3xl sm:text-5xl tracking-wider uppercase">
                         SHIP &#10003;
                     </div>
                 </div>
             </div>
 
-            <!-- Seamless Full-Viewport Electric Cobalt Wipe Bridge into Section 3 -->
+            <!-- Seamless Electric Cobalt Wipe -->
             <div class="hero-cobalt-wipe pointer-events-none absolute inset-0 z-30 bg-[#2563EB] opacity-0"></div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 3. FULL-BLEED ELECTRIC COBALT MANIFESTO BANNER                     -->
+        <!-- 3. FULL-BLEED ELECTRIC COBALT MANIFESTO — 3-STAGE CONTRAST REVEAL  -->
         <!-- ================================================================== -->
-        <section id="manifesto" class="relative min-h-screen bg-[#2563EB] text-white border-b-2 border-[#0B0F19] px-5 sm:px-10 py-24 sm:py-32 flex flex-col justify-between">
-            <div class="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] border-b border-white/25 pb-4">
+        <section id="manifesto" class="relative h-screen w-full bg-[#2563EB] text-white border-b-2 border-[#0B0F19] px-5 sm:px-10 py-20 sm:py-24 flex flex-col justify-between overflow-hidden">
+            <div class="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] border-b border-white/25 pb-4 pt-2">
                 <span>01 // MANIFESTO</span>
-                <span>SCROLL-SCRUBBED ILLUMINATION</span>
+                <span>18% &rarr; 55% &rarr; 100% SCRUB REVEAL</span>
             </div>
 
-            <div class="max-w-7xl w-full mx-auto my-auto py-14 sm:py-20">
-                <h2 class="font-display uppercase text-[clamp(2.9rem,8.4vw,7.4rem)] leading-[0.92] tracking-wide text-white flex flex-wrap gap-x-[0.22em] gap-y-2">
+            <div class="max-w-7xl w-full mx-auto my-auto py-8">
+                <h2 class="font-display uppercase text-[clamp(2.8rem,8vw,7.2rem)] leading-[0.92] tracking-wide flex flex-wrap gap-x-[0.22em] gap-y-2">
                     <template x-for="(word, idx) in manifestoWords" :key="idx">
                         <span class="manifesto-word" x-text="word"></span>
                     </template>
@@ -223,30 +214,27 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 4. SCROLL-SHRINKING PORTRAIT TO DIAMOND FRAME + SPLIT BIO + METRICS-->
+        <!-- 4A. SCROLL-SHRINKING PORTRAIT TO 45° DIAMOND + SPLIT BIO (100VH)   -->
         <!-- ================================================================== -->
-        <section id="about-stage" class="relative min-h-screen bg-[#F6F7F9] swiss-grid-light border-b-2 border-[#0B0F19] overflow-hidden flex items-center">
+        <section id="about-stage" class="relative h-screen w-full bg-[#F6F7F9] swiss-grid-light border-b-2 border-[#0B0F19] overflow-hidden flex items-center">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 py-20">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-                    <!-- Left Editorial Bio Column: PROMPT FIRST -->
+                    <!-- Left Bio: PROMPT FIRST -->
                     <div class="bio-flank-left lg:col-span-4 space-y-3 order-2 lg:order-1">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
                         <h3 class="font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioLeft.title"></h3>
                         <p class="text-sm sm:text-base text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioLeft.body"></p>
                     </div>
 
-                    <!-- Center Scroll-Shrinking Portrait -> 45° Diamond Frame -->
+                    <!-- Center Diamond Portrait -->
                     <div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2 py-8">
                         <div class="relative flex items-center justify-center">
                             <div class="diamond-portrait-frame w-52 h-52 sm:w-64 sm:h-64 border-[3px] border-[#2563EB] bg-[#0B0F19] overflow-hidden flex items-center justify-center brutal-shadow">
-                                <!-- Counter-rotated Upright Editorial Developer Portrait Artwork -->
                                 <div class="diamond-portrait-inner w-full h-full flex items-center justify-center bg-[#0B0F19] relative">
                                     <svg class="w-48 h-48 sm:w-56 sm:h-56" viewBox="0 0 220 220" fill="none" role="img" aria-label="Rhaazerm developer portrait">
                                         <rect width="220" height="220" fill="#0B0F19" />
-                                        <!-- Architectural backdrop lines -->
                                         <circle cx="110" cy="110" r="88" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="5 5" />
                                         <circle cx="110" cy="110" r="68" stroke="#DBEAFE" stroke-opacity="0.2" stroke-width="1" />
-                                        <!-- Minimalist geometric silhouette portrait -->
                                         <circle cx="110" cy="82" r="28" fill="#DBEAFE" />
                                         <path d="M56 172c6-34 26-50 54-50s48 16 54 50" fill="#2563EB" />
                                         <text x="110" y="90" text-anchor="middle" fill="#0B0F19" font-family="Anton, sans-serif" font-size="24">RZ</text>
@@ -261,7 +249,7 @@
                         </p>
                     </div>
 
-                    <!-- Right Editorial Bio Column: SHIP DAILY -->
+                    <!-- Right Bio: SHIP DAILY -->
                     <div class="bio-flank-right lg:col-span-4 space-y-3 lg:text-right order-3">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioRight.eyebrow"></p>
                         <h3 class="font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioRight.title"></h3>
@@ -271,53 +259,73 @@
             </div>
         </section>
 
-        <!-- 4-Column Bold Electric Cobalt Metrics Strip -->
-        <section class="bg-[#F6F7F9] border-b-2 border-[#0B0F19]">
-            <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y-2 lg:divide-y-0 divide-x-0 sm:divide-x-2 divide-[#0B0F19]">
-                <template x-for="metric in metrics" :key="metric.label">
-                    <div class="p-6 sm:p-8 flex flex-col justify-between gap-2 bg-[#F6F7F9] hover:bg-[#DBEAFE]/50 transition">
-                        <p class="font-display uppercase text-4xl sm:text-6xl text-[#2563EB] tabular-nums leading-none"
-                           x-text="metric.value"></p>
-                        <div class="pt-2">
-                            <p class="text-sm sm:text-base font-bold text-[#0B0F19] uppercase tracking-wide" x-text="metric.label"></p>
-                            <p class="font-mono text-[11px] text-[#0B0F19]/60 mt-0.5" x-text="metric.note"></p>
-                        </div>
+        <!-- ================================================================== -->
+        <!-- 4B. DEDICATED 100VH METRICS & BREATHING-ROOM BUFFER SECTION        -->
+        <!-- ================================================================== -->
+        <section id="about-metrics" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] px-5 sm:px-8 py-24 sm:py-32 flex flex-col justify-center">
+            <div class="max-w-7xl w-full mx-auto space-y-14">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#0B0F19]/15 pb-6">
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">02 // BY THE NUMBERS</p>
+                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-7xl text-[#0B0F19]">
+                            PROOF IN PRODUCTION<span class="text-[#2563EB]">.</span>
+                        </h2>
                     </div>
-                </template>
+                    <p class="font-mono text-xs text-[#0B0F19]/60 uppercase max-w-xs sm:text-right">
+                        Every metric corresponds to live, tested standalone repositories.
+                    </p>
+                </div>
+
+                <!-- 4-Column Bold Electric Cobalt Metrics Row -->
+                <div class="rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y-2 lg:divide-y-0 sm:divide-x-2 divide-[#0B0F19]">
+                    <template x-for="metric in metrics" :key="metric.label">
+                        <div class="p-8 sm:p-10 flex flex-col justify-between gap-4 bg-white hover:bg-[#DBEAFE]/55 transition min-h-[210px]">
+                            <p class="font-display uppercase text-5xl sm:text-6xl text-[#2563EB] tabular-nums leading-none"
+                               x-text="metric.value"></p>
+                            <div class="pt-4 border-t border-[#0B0F19]/10">
+                                <p class="text-base font-bold text-[#0B0F19] uppercase tracking-wide" x-text="metric.label"></p>
+                                <p class="font-mono text-[11px] text-[#0B0F19]/60 mt-1" x-text="metric.note"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#0B0F19]/45 pt-4">
+                    <span>KEEP SCROLLING FOR SPLIT STUDIO SHOWCASE</span>
+                    <span>&darr;</span>
+                </div>
             </div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 5. DUAL-DIRECTION SPLIT-SCREEN BILLBOARD                           -->
+        <!-- 5. STEPPED FULL-BLEED DUAL-COLUMN IMAGE SWITCHER (PINNED 100VH)    -->
         <!-- ================================================================== -->
-        <section id="split-billboard" class="relative min-h-[92vh] grid grid-cols-1 md:grid-cols-2 border-b-2 border-[#0B0F19] overflow-hidden bg-[#0B0F19]">
-            <!-- LEFT HALF: Visual Column Slides DOWNWARD on Scroll -->
-            <div class="relative min-h-[52vh] md:min-h-[92vh] overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-[#0B0F19]">
-                <div class="split-col-left absolute inset-x-0 -top-[12%] h-[138%] flex flex-col">
-                    <!-- Visual Panel A: Obsidian Engineering Console -->
-                    <div class="flex-1 bg-[#0B0F19] swiss-grid-dark p-8 flex flex-col justify-between border-b border-white/10">
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/50">BUILD // LARAVEL 12 ARCHITECTURE</span>
-                        <div class="rounded-xl border border-white/15 bg-white/[0.03] p-5 font-mono text-[11px] text-[#DBEAFE]/60 space-y-1.5 max-w-sm">
-                            <p><span class="text-[#2563EB]">DB::transaction</span>(function () {</p>
-                            <p class="pl-4">$expense = Expense::create($data);</p>
-                            <p class="pl-4">$expense->items()->createMany($items);</p>
-                            <p>});</p>
+        <section id="split-billboard" class="relative h-screen w-full grid grid-cols-1 md:grid-cols-2 border-b-2 border-[#0B0F19] overflow-hidden bg-[#0B0F19]">
+            <!-- LEFT HALF: 3 Full-Bleed Photos Sliding DOWNWARD (Step 1 -> 2 -> 3) -->
+            <div class="relative h-[50vh] md:h-screen overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-[#0B0F19]">
+                <!-- Reversed DOM order [2, 1, 0] starting at yPercent: -66.6667 -> slides downward to -33.3333 -> 0 -->
+                <div class="split-track-left absolute inset-x-0 top-0 h-[300%] w-full flex flex-col">
+                    <template x-for="(img, idx) in [...splitBillboardImages.left].reverse()" :key="'left-' + idx">
+                        <div class="relative h-1/3 w-full bg-[#0B0F19] overflow-hidden">
+                            <img :src="img.src"
+                                 :alt="img.alt"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover object-center" />
+                            <div class="absolute inset-0 bg-[#0B0F19]/50"></div>
                         </div>
-                    </div>
-                    <!-- Visual Panel B: Cobalt Wireframe Studio -->
-                    <div class="flex-1 bg-[#12203F] p-8 flex flex-col justify-end">
-                        <div class="w-full h-36 rounded-xl border border-[#DBEAFE]/20 bg-[#2563EB]/20 p-4 flex items-end justify-between font-mono text-[10px] text-[#DBEAFE]/70">
-                            <span>API V1 // SANCTUM</span>
-                            <span>99.9% UPTIME TARGET</span>
-                        </div>
-                    </div>
+                    </template>
                 </div>
 
-                <!-- Dark Contrast Overlay + Oversized Condensed White Typography -->
-                <div class="relative z-10 h-full bg-[#0B0F19]/45 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
-                    <span class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]">02 // CRAFT PHILOSOPHY</span>
-                    <div class="space-y-6 my-auto py-8">
-                        <h2 class="font-display uppercase text-white text-[clamp(3.2rem,6.8vw,6.2rem)] leading-[0.88]">
+                <!-- Anchored Overlay Typography + CTA -->
+                <div class="relative z-10 h-full p-6 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] pt-10 md:pt-12">
+                        <span>03 // CRAFT</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#0B0F19]/75 border border-white/25 tabular-nums"
+                              x-text="'0' + billboardStep + ' / 03'"></span>
+                    </div>
+
+                    <div class="space-y-5 my-auto">
+                        <h2 class="font-display uppercase text-white text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.88] drop-shadow-sm">
                             I BUILD<br />SOFTWARE<br />THAT FEELS
                         </h2>
                         <a href="#projects"
@@ -325,36 +333,35 @@
                             See works &nearr;
                         </a>
                     </div>
-                    <span class="font-mono text-[11px] text-white/60">PARALLAX TRACK &darr;</span>
+
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/80"
+                          x-text="splitBillboardImages.left[billboardStep - 1]?.caption"></span>
                 </div>
             </div>
 
-            <!-- RIGHT HALF: Visual Column Slides UPWARD on Scroll -->
-            <div class="relative min-h-[52vh] md:min-h-[92vh] overflow-hidden">
-                <div class="split-col-right absolute inset-x-0 -top-[12%] h-[138%] flex flex-col">
-                    <!-- Visual Panel C: Electric Cobalt Pipeline Blueprint -->
-                    <div class="flex-1 bg-[#1D4ED8] p-8 flex flex-col justify-between border-b border-white/15">
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/80">PIPELINE // GEMINI MULTIMODAL &amp; RAG</span>
-                        <div class="grid grid-cols-3 gap-3 max-w-sm">
-                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">VISION OCR</div>
-                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">CHUNK RAG</div>
-                            <div class="h-20 rounded-lg border border-white/25 bg-white/10 p-2.5 font-mono text-[10px] text-white">QUEUES</div>
+            <!-- RIGHT HALF: 3 Full-Bleed Photos Sliding UPWARD (Step 1 -> 2 -> 3) -->
+            <div class="relative h-[50vh] md:h-screen overflow-hidden">
+                <!-- Standard DOM order [0, 1, 2] starting at yPercent: 0 -> slides upward to -33.3333 -> -66.6667 -->
+                <div class="split-track-right absolute inset-x-0 top-0 h-[300%] w-full flex flex-col">
+                    <template x-for="(img, idx) in splitBillboardImages.right" :key="'right-' + idx">
+                        <div class="relative h-1/3 w-full bg-[#12203F] overflow-hidden">
+                            <img :src="img.src"
+                                 :alt="img.alt"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover object-center" />
+                            <div class="absolute inset-0 bg-[#0B0F19]/45"></div>
                         </div>
-                    </div>
-                    <!-- Visual Panel D: Obsidian UI Spec Sheet -->
-                    <div class="flex-1 bg-[#0B0F19] swiss-grid-dark p-8 flex flex-col justify-center">
-                        <div class="rounded-xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5 font-mono text-[11px] text-[#DBEAFE]/70 max-w-sm">
-                            <p class="text-white font-semibold">PHPUnit Feature Suite</p>
-                            <p class="mt-1">PASS 31/31 tests · Http::fake() verified</p>
-                        </div>
-                    </div>
+                    </template>
                 </div>
 
-                <!-- Contrast Overlay + Oversized Condensed White Typography -->
-                <div class="relative z-10 h-full bg-[#0B0F19]/40 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
-                    <span class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] md:text-right">SPEED + PRECISION</span>
-                    <div class="space-y-6 my-auto py-8 md:text-right md:flex md:flex-col md:items-end">
-                        <h2 class="font-display uppercase text-white text-[clamp(3.2rem,6.8vw,6.2rem)] leading-[0.88]">
+                <!-- Anchored Overlay Typography + CTA -->
+                <div class="relative z-10 h-full p-6 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <div class="hidden md:flex items-center justify-end font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] pt-12">
+                        <span>OPPOSITE-AXIS STEPPED SCROLL</span>
+                    </div>
+
+                    <div class="space-y-5 my-auto md:text-right md:flex md:flex-col md:items-end">
+                        <h2 class="font-display uppercase text-white text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.88] drop-shadow-sm">
                             LIKE MAGIC,<br /><span class="text-[#DBEAFE]">NOT</span><br />HOMEWORK.
                         </h2>
                         <a href="#workflow"
@@ -362,26 +369,26 @@
                             Services &nearr;
                         </a>
                     </div>
-                    <span class="font-mono text-[11px] text-white/60 md:text-right">PARALLAX TRACK &uarr;</span>
+
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#DBEAFE]/80 md:text-right"
+                          x-text="splitBillboardImages.right[billboardStep - 1]?.caption"></span>
                 </div>
             </div>
         </section>
 
         <!-- ================================================================== -->
-        <!-- 6. INTERACTIVE CAPABILITIES ACCORDION (BEYOND THE CODE.)           -->
+        <!-- 6. INTERACTIVE CAPABILITIES ACCORDION (BEYOND THE CODE. — 100VH)   -->
         <!-- ================================================================== -->
-        <section id="workflow" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-                <!-- Giant Condensed Header -->
+        <section id="workflow" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-14">
                 <div class="space-y-8">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">03 // CAPABILITIES</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,9.5vw,8rem)] text-[#0B0F19]">
                             BEYOND THE CODE<span class="text-[#2563EB]">.</span>
                         </h2>
                     </div>
 
-                    <!-- 3 Crisp Capability Pillars -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <template x-for="pillar in capabilityPillars" :key="pillar.num">
                             <div class="rounded-2xl border-2 border-[#0B0F19] bg-white p-6 space-y-2.5">
@@ -393,9 +400,7 @@
                     </div>
                 </div>
 
-                <!-- Interactive Selectable List + Dynamic Right Preview Card -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
-                    <!-- Left 6 Cols: Interactive Clickable/Hoverable List -->
                     <div class="lg:col-span-6 divide-y-2 divide-[#0B0F19] border-t-2 border-b-2 border-[#0B0F19]">
                         <template x-for="(cap, idx) in capabilities" :key="cap.id">
                             <button type="button"
@@ -418,7 +423,6 @@
                         </template>
                     </div>
 
-                    <!-- Right 6 Cols: Dynamic Swapping Preview Card -->
                     <div class="lg:col-span-6 rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] p-7 sm:p-9 brutal-shadow-cobalt space-y-6">
                         <div class="flex items-center justify-between gap-3">
                             <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white font-mono text-[11px] font-semibold uppercase tracking-wider"
@@ -433,11 +437,9 @@
                                x-text="activeCapability.description"></p>
                         </div>
 
-                        <!-- Architecture Pipeline Chip -->
                         <div class="rounded-xl border border-[#2563EB]/40 bg-[#2563EB]/15 px-4 py-3 font-mono text-xs text-[#DBEAFE]"
                              x-text="activeCapability.codeSnippet"></div>
 
-                        <!-- Deliverables -->
                         <ul class="space-y-2 pt-1">
                             <template x-for="deliv in activeCapability.deliverables" :key="deliv">
                                 <li class="flex items-center gap-2.5 text-sm text-white">
@@ -460,101 +462,124 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 7. STUDIO STATEMENT + KINETIC STRIPED V-I-B-E GRID + MARQUEE       -->
+        <!-- 7. PINNED EDITORIAL STATEMENT + VIBE -> CODE STRIPED MORPH (100VH) -->
         <!-- ================================================================== -->
-        <section id="vibe-grid" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] pt-20 sm:pt-24">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20 space-y-14">
-                <!-- Top Editorial Intro + Brutalist Studio Card -->
+        <section id="vibe-grid" class="relative min-h-screen w-full bg-[#F6F7F9] py-20 sm:py-24 flex flex-col justify-center overflow-hidden">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-10 sm:space-y-12">
+                <!-- Part 1 (0% -> 50% scroll): Illuminating Editorial Statement + Studio Badge -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-8">
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-3">04 // STUDIO STATEMENT</p>
-                        <p class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B0F19] leading-snug"
-                           x-text="profile.studioStatement"></p>
+                        <div class="flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB] mb-3">
+                            <span>05 // STUDIO STATEMENT</span>
+                            <span class="px-2 py-0.5 rounded bg-[#DBEAFE] text-[#0B0F19] text-[10px]" x-text="'STATE: ' + vibePhase"></span>
+                        </div>
+                        <p class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug flex flex-wrap gap-x-[0.26em] gap-y-1">
+                            <template x-for="(w, idx) in studioStatementWords" :key="idx">
+                                <span class="studio-word" :data-accent="w.accent ? 'true' : 'false'" x-text="w.text"></span>
+                            </template>
+                        </p>
                     </div>
+
                     <div class="lg:col-span-4">
-                        <div class="rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-6 brutal-shadow-sm space-y-3">
+                        <div class="rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-5 sm:p-6 brutal-shadow-sm space-y-2">
                             <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#2563EB]">
                                 <span>rhaazerm.dev</span>
                                 <span>● ONLINE</span>
                             </div>
-                            <p class="font-display text-3xl uppercase text-[#0B0F19]">INDEPENDENT AI &amp; LARAVEL STUDIO</p>
-                            <p class="font-mono text-xs text-[#0B0F19]/75">Clean codebases · Seeded demos · Zero agency bloat</p>
+                            <p class="font-display text-2xl sm:text-3xl uppercase text-[#0B0F19]">INDEPENDENT AI &amp; LARAVEL STUDIO</p>
+                            <p class="font-mono text-[11px] text-[#0B0F19]/75">Scroll to morph V-I-B-E &rarr; C-O-D-E</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Scroll-Scrubbed Striped V-I-B-E 4-Block Modular Grid -->
+                <!-- Part 2 (40% -> 100% scroll): 4 Striped Modular Blocks Morphing V-I-B-E -> C-O-D-E -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                    <template x-for="block in vibeLetters" :key="block.letter">
-                        <div class="relative h-64 sm:h-80 rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-5 sm:p-6"
-                             :style="`background-color: ${block.bg}; color: ${block.text};`">
-                            <!-- Scroll-Scrubbed Horizontal Stripe Layer -->
-                            <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
-                                 :data-dir="block.direction"
-                                 :style="`background-image: repeating-linear-gradient(to bottom, ${block.stripeColor} 0px, ${block.stripeColor} 8px, transparent 8px, transparent 24px);`"></div>
+                    <template x-for="card in vibeMorphCards" :key="card.index">
+                        <div class="vibe-morph-scene h-56 sm:h-72">
+                            <div class="vibe-morph-inner">
+                                <!-- FRONT FACE: V - I - B - E -->
+                                <div class="vibe-morph-face rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-5"
+                                     :style="`background-color: ${card.frontBg}; color: ${card.frontText};`">
+                                    <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
+                                         :style="`background-image: repeating-linear-gradient(to bottom, ${card.stripeColor} 0px, ${card.stripeColor} 8px, transparent 8px, transparent 24px);`"></div>
 
-                            <div class="relative z-10 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest opacity-80">
-                                <span x-text="block.index"></span>
-                                <span x-text="block.label"></span>
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest opacity-80">
+                                        <span x-text="card.index"></span>
+                                        <span x-text="card.frontLabel"></span>
+                                    </div>
+                                    <div class="relative z-10 my-auto text-center">
+                                        <span class="font-display text-[7.5rem] sm:text-[9.5rem] leading-none block select-none"
+                                              x-text="card.frontLetter"></span>
+                                    </div>
+                                    <p class="relative z-10 font-mono text-[11px] uppercase tracking-wider font-semibold opacity-90"
+                                       x-text="card.frontDetail"></p>
+                                </div>
+
+                                <!-- BACK FACE: C - O - D - E -->
+                                <div class="vibe-morph-face vibe-morph-back rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-5"
+                                     :style="`background-color: ${card.backBg}; color: ${card.backText};`">
+                                    <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
+                                         :style="`background-image: repeating-linear-gradient(to bottom, ${card.backStripeColor} 0px, ${card.backStripeColor} 8px, transparent 8px, transparent 24px);`"></div>
+
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest opacity-80">
+                                        <span x-text="card.index"></span>
+                                        <span x-text="card.backLabel"></span>
+                                    </div>
+                                    <div class="relative z-10 my-auto text-center">
+                                        <span class="font-display text-[7.5rem] sm:text-[9.5rem] leading-none block select-none"
+                                              x-text="card.backLetter"></span>
+                                    </div>
+                                    <p class="relative z-10 font-mono text-[11px] uppercase tracking-wider font-semibold opacity-90"
+                                       x-text="card.backDetail"></p>
+                                </div>
                             </div>
-
-                            <div class="relative z-10 my-auto text-center">
-                                <span class="font-display text-[8.5rem] sm:text-[10.5rem] leading-none block select-none"
-                                      x-text="block.letter"></span>
-                            </div>
-
-                            <p class="relative z-10 font-mono text-[11px] uppercase tracking-wider font-semibold opacity-90"
-                               x-text="block.detail"></p>
                         </div>
                     </template>
                 </div>
             </div>
-
-            <!-- Seamless Infinite Horizontal Marquee Ticker -->
-            <div class="marquee-wrapper border-t-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] py-5 overflow-hidden select-none">
-                <div class="marquee-track">
-                    <div class="flex items-center shrink-0">
-                        <template x-for="item in marqueeItems" :key="'m1-' + item">
-                            <div class="flex items-center">
-                                <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
-                                <span class="text-[#2563EB] text-2xl font-bold" aria-hidden="true">&#10033;</span>
-                            </div>
-                        </template>
-                    </div>
-                    <div class="flex items-center shrink-0" aria-hidden="true">
-                        <template x-for="item in marqueeItems" :key="'m2-' + item">
-                            <div class="flex items-center">
-                                <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
-                                <span class="text-[#2563EB] text-2xl font-bold">&#10033;</span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
         </section>
 
+        <!-- Seamless Infinite Horizontal Marquee Bridge (Directly Under Pinned VIBE->CODE) -->
+        <div class="marquee-wrapper border-t-2 border-b-2 border-[#0B0F19] bg-[#0B0F19] text-[#F6F7F9] py-5 overflow-hidden select-none">
+            <div class="marquee-track">
+                <div class="flex items-center shrink-0">
+                    <template x-for="item in marqueeItems" :key="'m1-' + item">
+                        <div class="flex items-center">
+                            <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
+                            <span class="text-[#2563EB] text-2xl font-bold" aria-hidden="true">&#10033;</span>
+                        </div>
+                    </template>
+                </div>
+                <div class="flex items-center shrink-0" aria-hidden="true">
+                    <template x-for="item in marqueeItems" :key="'m2-' + item">
+                        <div class="flex items-center">
+                            <span class="font-display uppercase text-3xl sm:text-4xl tracking-wider px-6 text-white" x-text="item"></span>
+                            <span class="text-[#2563EB] text-2xl font-bold">&#10033;</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
         <!-- ================================================================== -->
-        <!-- 8. INTERACTIVE PROJECT SHOWCASE STAGE (45° DIAMOND TRANSITION)     -->
+        <!-- 8. INTERACTIVE PROJECT SHOWCASE STAGE (45° DIAMOND WIPE — 100VH)   -->
         <!-- ================================================================== -->
-        <section id="projects" class="relative min-h-screen bg-[#0B0F19] text-[#F6F7F9] border-b-2 border-[#0B0F19] overflow-hidden flex items-center py-20 sm:py-28">
-            <!-- Full-Bleed Background Stage Visual Animated with 45° Diamond Clip-Path -->
+        <section id="projects" class="relative min-h-screen w-full bg-[#0B0F19] text-[#F6F7F9] border-b-2 border-[#0B0F19] overflow-hidden flex items-center py-24 sm:py-32">
+            <!-- 45° Diamond Clip-Path Animated Stage Backdrop -->
             <div x-ref="diamondStage"
                  class="diamond-stage-layer absolute inset-0 pointer-events-none"
                  :style="`background-color: ${activeProject.stageBg};`">
                 <div class="absolute inset-0 swiss-grid-dark opacity-90"></div>
                 <div class="absolute inset-0"
                      style="background: radial-gradient(circle at 28% 48%, rgba(37, 99, 235, 0.28), rgba(11, 15, 25, 0.94) 64%);"></div>
-                <!-- Giant Architectural Index Watermark Behind Stage -->
                 <div class="absolute -left-6 bottom-0 font-display text-[22rem] leading-none text-white/[0.035] select-none tabular-nums"
                      x-text="activeProject.index"></div>
             </div>
 
-            <!-- Interactive Stage Foreground -->
             <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
-                <!-- Header Row -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-6">
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">05 // PRODUCTION CASE STUDIES</p>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">06 // PRODUCTION CASE STUDIES</p>
                         <h2 class="mt-2 font-display uppercase text-5xl sm:text-7xl text-white">FEATURED WORKS</h2>
                     </div>
                     <div class="flex items-center gap-3 font-mono text-xs">
@@ -564,9 +589,7 @@
                     </div>
                 </div>
 
-                <!-- Split Stage: Left Active Summary Card | Right Oversized Switcher List -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left 5 Cols: Active Project Summary & Live Specs -->
                     <div class="lg:col-span-5 space-y-6">
                         <div class="rounded-2xl border-2 border-[#2563EB] bg-[#F6F7F9] text-[#0B0F19] p-6 sm:p-7 brutal-shadow-cobalt space-y-5">
                             <div class="flex items-center justify-between font-mono text-[11px] uppercase">
@@ -579,7 +602,6 @@
                                 <p class="mt-2 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="activeProject.tagline"></p>
                             </div>
 
-                            <!-- Mini System Flow Strip -->
                             <div class="rounded-xl bg-[#DBEAFE]/65 border border-[#2563EB]/25 p-3.5">
                                 <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2563EB] mb-2">SYSTEM ARCHITECTURE</p>
                                 <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
@@ -594,14 +616,12 @@
                                 </div>
                             </div>
 
-                            <!-- Stack Chips -->
                             <div class="flex flex-wrap gap-1.5">
                                 <template x-for="tech in activeProject.stack" :key="tech">
                                     <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#0B0F19] text-[#F6F7F9]" x-text="tech"></span>
                                 </template>
                             </div>
 
-                            <!-- Actions -->
                             <div class="pt-3 border-t border-[#0B0F19]/15 flex flex-wrap items-center gap-2.5">
                                 <button type="button"
                                         @click="openDrawer(activeProject)"
@@ -618,7 +638,6 @@
                         </div>
                     </div>
 
-                    <!-- Right 7 Cols: Oversized Vertical Project List -->
                     <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
                         <template x-for="(project, idx) in projects" :key="project.slug">
                             <div @mouseenter="switchProject(idx)"
@@ -651,13 +670,13 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 9. PLAYGROUND BENTO GRID (5+ builds this year)                     -->
+        <!-- 9. PLAYGROUND BENTO GRID (STRICT 100VH ISOLATION)                  -->
         <!-- ================================================================== -->
-        <section id="playground" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <section id="playground" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">06 // LABS &amp; EXPERIMENTS</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">07 // LABS &amp; EXPERIMENTS</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(3.8rem,10vw,8.5rem)] text-[#0B0F19]">PLAYGROUND</h2>
                     </div>
                     <span class="inline-flex items-center px-4 py-1.5 rounded-full border-2 border-[#0B0F19] bg-[#DBEAFE] font-mono text-xs font-bold uppercase text-[#0B0F19] self-start sm:self-auto">
@@ -665,7 +684,6 @@
                     </span>
                 </div>
 
-                <!-- 2-Row Asymmetric Swiss Bento Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
                     <template x-for="item in playgroundItems" :key="item.id">
                         <div :class="[
@@ -675,7 +693,7 @@
                                 item.theme === 'ice' ? 'bg-[#DBEAFE] text-[#0B0F19] brutal-shadow-sm' : '',
                                 item.theme === 'white' ? 'bg-white text-[#0B0F19] brutal-shadow-sm' : ''
                              ]"
-                             class="rounded-2xl border-2 border-[#0B0F19] p-6 sm:p-7 flex flex-col justify-between gap-6 min-h-[230px]">
+                             class="rounded-2xl border-2 border-[#0B0F19] p-6 sm:p-7 flex flex-col justify-between gap-6 min-h-[235px]">
                             <div class="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-widest"
                                  :class="item.theme === 'cobalt' || item.theme === 'obsidian' ? 'text-[#DBEAFE]' : 'text-[#2563EB]'">
                                 <span x-text="item.tag"></span>
@@ -701,14 +719,13 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 10. CLIENT NOTES CAROUSEL & GIANT SPLIT WATERMARK                  -->
+        <!-- 10. CLIENT NOTES CAROUSEL & GIANT SPLIT WATERMARK (100VH)          -->
         <!-- ================================================================== -->
-        <section class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-                <!-- Header + Carousel Controls -->
+        <section class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-14">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">07 // WHAT CLIENTS SAY</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // WHAT CLIENTS SAY</p>
                         <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">CLIENT NOTES</h2>
                     </div>
 
@@ -729,7 +746,6 @@
                     </div>
                 </div>
 
-                <!-- Minimalist Testimonial Card -->
                 <div class="rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-12 brutal-shadow max-w-4xl">
                     <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] mb-5"
                           x-text="activeNote.tag"></span>
@@ -741,7 +757,6 @@
                     </div>
                 </div>
 
-                <!-- Giant Split Watermark: CLIENT [Developer Badge] NOTES -->
                 <div class="pt-6 flex items-center justify-center gap-4 sm:gap-8 select-none overflow-hidden">
                     <span class="font-display uppercase text-[clamp(3.2rem,11vw,9.5rem)] text-[#0B0F19]/[0.09] leading-none">CLIENT</span>
                     <div class="shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-2xl rotate-45 border-2 border-[#2563EB] bg-[#0B0F19] flex items-center justify-center">
@@ -753,20 +768,18 @@
         </section>
 
         <!-- ================================================================== -->
-        <!-- 11. INTERACTIVE CONTACT BRIEF BUILDER (LET'S VIBE SOMETHING REAL!) -->
+        <!-- 11. INTERACTIVE CONTACT BRIEF BUILDER (100VH ISOLATION)            -->
         <!-- ================================================================== -->
-        <section id="contact" class="bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 sm:py-28">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Left 5 Cols: Oversized Headline + Signature Flower + Direct Info -->
+        <section id="contact" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-5 space-y-8">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // START A BUILD</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">09 // START A BUILD</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,7.2vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
                             LET&rsquo;S VIBE<br />SOMETHING<br /><span class="text-[#2563EB]">REAL!</span>
                         </h2>
                     </div>
 
-                    <!-- Signature Geometric 10-Petal Flower SVG -->
                     <div class="flex items-center gap-5">
                         <svg class="contact-flower-spin w-20 h-20 shrink-0" viewBox="0 0 240 240" fill="none" aria-hidden="true">
                             <g stroke="#0B0F19" stroke-width="3" fill="#DBEAFE">
@@ -808,14 +821,12 @@
                     </div>
                 </div>
 
-                <!-- Right 7 Cols: Brutalist Brief Builder Card (TELL ME ABOUT IT) -->
                 <div class="lg:col-span-7 rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-9 brutal-shadow">
                     <div class="flex items-center justify-between gap-3 pb-5 border-b-2 border-[#0B0F19]/10 mb-6">
                         <h3 class="font-display uppercase text-3xl sm:text-4xl text-[#0B0F19]">TELL ME ABOUT IT</h3>
                         <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] font-bold">BRIEF BUILDER</span>
                     </div>
 
-                    <!-- Form State -->
                     <form x-show="!briefSubmitted" @submit.prevent="submitBrief()" class="space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -848,7 +859,6 @@
                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-3 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition"></textarea>
                         </div>
 
-                        <!-- Budget Pills -->
                         <div>
                             <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Estimated Budget</p>
                             <div class="flex flex-wrap gap-2">
@@ -864,7 +874,6 @@
                             </div>
                         </div>
 
-                        <!-- Timeline Pills -->
                         <div>
                             <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Target Timeline</p>
                             <div class="flex flex-wrap gap-2">
@@ -888,7 +897,6 @@
                         </button>
                     </form>
 
-                    <!-- Instant Confirmation State -->
                     <div x-show="briefSubmitted" x-cloak class="py-6 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DBEAFE] border border-[#2563EB] font-mono text-xs font-bold text-[#2563EB]">
                             &#10003; BRIEF LOCKED IN
@@ -922,12 +930,10 @@
     </main>
 
     <!-- ====================================================================== -->
-    <!-- 12. GIANT EDITORIAL FOOTER WITH LIVE WITA CLOCK                        -->
+    <!-- 12. GIANT EDITORIAL FOOTER WITH LIVE WITA CLOCK & CLEAN BOTTOM PADDING -->
     <!-- ====================================================================== -->
-    <footer class="bg-[#F6F7F9] text-[#0B0F19] pt-16 overflow-hidden">
-        <!-- Top Metadata Row -->
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
-            <!-- Say Hi -->
+    <footer class="bg-[#F6F7F9] text-[#0B0F19] pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-3 space-y-2.5">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Say hi</p>
                 <button type="button"
@@ -941,19 +947,17 @@
                 </button>
             </div>
 
-            <!-- Menu Links -->
             <div class="lg:col-span-3 space-y-2">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Menu</p>
                 <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#0B0F19]/80">
                     <a href="#about-stage" class="hover:text-[#2563EB]">About</a>
-                    <a href="#workflow" class="hover:text-[#2563EB]">Workflow</a>
+                    <a href="#workflow" class="hover:text-[#2563EB]">Work</a>
                     <a href="#projects" class="hover:text-[#2563EB]">Projects</a>
                     <a href="#playground" class="hover:text-[#2563EB]">Playground</a>
                     <a href="#contact" class="hover:text-[#2563EB]">Contact</a>
                 </div>
             </div>
 
-            <!-- Live Real-Time WITA Clock -->
             <div class="lg:col-span-4 space-y-1.5">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">
                     LOCAL TIME · WITA (ASIA/MAKASSAR)
@@ -965,7 +969,6 @@
                 </p>
             </div>
 
-            <!-- Circular Electric Cobalt Back to Top Button -->
             <div class="lg:col-span-2 flex lg:justify-end">
                 <button type="button"
                         @click="scrollToTop()"
@@ -977,9 +980,9 @@
             </div>
         </div>
 
-        <!-- Edge-to-Edge Giant Condensed Brand Display -->
-        <div class="w-full px-2 sm:px-4 leading-none select-none overflow-hidden text-center">
-            <p class="font-display uppercase text-[#2563EB] text-[clamp(4.8rem,20.5vw,21rem)] leading-[0.8] tracking-tight -mb-[0.06em]">
+        <!-- Edge-to-Edge Giant Condensed Brand Display with Balanced Bottom Padding -->
+        <div class="w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16 leading-none select-none overflow-hidden text-center">
+            <p class="font-display uppercase text-[#2563EB] text-[clamp(4.8rem,20vw,20.5rem)] leading-[0.82] tracking-tight">
                 RHAAZERM
             </p>
         </div>
@@ -1035,7 +1038,6 @@
                     </div>
 
                     <div class="p-6 sm:p-7 space-y-7 flex-1">
-                        <!-- System Architecture SVG Flow -->
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#2563EB]">System Architecture Flow</p>

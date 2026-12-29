@@ -52,7 +52,7 @@
     line-height: 0.88;
 }
 
-/* Subtle Swiss architectural grid lines */
+/* Subtle Swiss Architectural Grid Lines */
 .swiss-grid-dark {
     background-image:
         linear-gradient(to right, rgba(219, 234, 254, 0.06) 1px, transparent 1px),
@@ -67,7 +67,7 @@
     background-size: 48px 48px;
 }
 
-/* Neo-Brutalist Hard Offset Shadows (Strict Obsidian / Cobalt — No Crimson) */
+/* Neo-Brutalist Hard Offset Shadows (Strict Obsidian / Cobalt) */
 .brutal-shadow {
     box-shadow: 6px 6px 0 0 #0B0F19;
 }
@@ -80,20 +80,53 @@
     box-shadow: 6px 6px 0 0 #2563EB;
 }
 
-/* Manifesto Kinetic Word Reveal */
+/* Section 3: 3-Stage Contrast Manifesto Word Reveal */
 .manifesto-word {
     display: inline-block;
-    opacity: 0.25;
-    will-change: opacity;
+    color: rgba(255, 255, 255, 0.18);
+    filter: blur(1px);
+    will-change: color, filter;
+    transition: color 0.12s linear, filter 0.12s linear;
 }
 
-/* Scroll-Scrubbed V-I-B-E Horizontal Stripe Layer */
+/* Section 7: Editorial Statement Word Reveal */
+.studio-word {
+    display: inline-block;
+    color: #94A3B8;
+    will-change: color;
+    transition: color 0.15s linear;
+}
+
+/* Section 7: 3D Flip Morph V-I-B-E -> C-O-D-E Cards */
+.vibe-morph-scene {
+    perspective: 1100px;
+}
+
+.vibe-morph-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.vibe-morph-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.vibe-morph-back {
+    transform: rotateX(180deg);
+}
+
 .vibe-stripe-layer {
     background-size: 100% 24px;
     will-change: background-position;
 }
 
-/* 45-Degree Diamond Clip-Path Stage Visual */
+/* Section 8: 45-Degree Diamond Clip-Path Stage Visual */
 .diamond-stage-layer {
     clip-path: polygon(50% -55%, 155% 50%, 50% 155%, -55% 50%);
     will-change: clip-path, transform, opacity;
@@ -119,20 +152,26 @@
     animation-play-state: paused;
 }
 
-/* Hero Flower GPU Hint */
-.hero-flower-wrap {
+/* GPU Hints */
+.hero-flower-wrap,
+.split-track-left,
+.split-track-right {
     will-change: transform;
-    transform-origin: center center;
 }
 
-/* Reduced motion fallback */
+/* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
     .marquee-track {
         animation: none;
     }
 
     .manifesto-word {
-        opacity: 1 !important;
+        color: #FFFFFF !important;
+        filter: none !important;
+    }
+
+    .studio-word {
+        color: #0B0F19 !important;
     }
 }
 

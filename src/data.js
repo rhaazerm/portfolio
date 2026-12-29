@@ -1,12 +1,13 @@
 /**
  * ---------------------------------------------------------------------------
  *  RHAAZERM — VIBE CODER PORTFOLIO DATA
- *  Edit this single file to customize personal links, email, or live demos.
+ *  Edit this single file to customize personal links, email, photos, or demos.
  * ---------------------------------------------------------------------------
  */
 
 export const profile = {
     brand: 'RHAAZERM',
+    domainPrefix: 'rhaazerm.dev/',
     name: 'Rhaazerm',
     initials: 'RZ',
     role: 'Full-Stack Laravel & AI Application Developer',
@@ -37,9 +38,38 @@ export const profile = {
 export const githubUrl = `https://github.com/${profile.githubUsername}`;
 export const repoUrl = (repo) => `${githubUrl}/${repo}`;
 
+export const navLinks = [
+    { id: 'about-stage', label: 'About' },
+    { id: 'workflow', label: 'Work' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'contact', label: 'Contact' },
+];
+
 export const manifestoWords = [
     'I', 'TURN', 'PLAIN-ENGLISH', 'PROMPTS', 'INTO', 'PRODUCTS',
     'THAT', 'LOOK', 'DESIGNED,', 'FEEL', 'FAST,', 'AND', 'ACTUALLY', 'SHIP.',
+];
+
+// Words for Section 7 pinned editorial statement (cobalt-highlighted keywords marked)
+export const studioStatementWords = [
+    { text: "I'm", accent: false },
+    { text: 'a', accent: false },
+    { text: 'full-stack', accent: true },
+    { text: 'Laravel', accent: true },
+    { text: '&', accent: true },
+    { text: 'AI', accent: true },
+    { text: 'developer', accent: false },
+    { text: 'helping', accent: false },
+    { text: 'founders', accent: false },
+    { text: 'and', accent: false },
+    { text: 'teams', accent: false },
+    { text: 'turn', accent: false },
+    { text: 'rough', accent: false },
+    { text: 'ideas', accent: false },
+    { text: 'into', accent: false },
+    { text: 'fast,', accent: true },
+    { text: 'thoughtful', accent: true },
+    { text: 'software.', accent: true },
 ];
 
 export const metrics = [
@@ -48,6 +78,49 @@ export const metrics = [
     { value: 'Laravel 12', label: '+ AI', note: 'Gemini Vision, RAG & Queues' },
     { value: '100%', label: 'Tested Code', note: 'PHPUnit + Http::fake() suites' },
 ];
+
+/**
+ * Section 5: Full-bleed dual-column Unsplash workspace photography.
+ * Swap any URL below with your own studio or project photography anytime.
+ */
+export const splitBillboardImages = {
+    // Left stack slides DOWNWARD on scroll (Step 1 -> Step 2 -> Step 3)
+    left: [
+        {
+            src: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Clean backend code architecture on dark display',
+            caption: '01 // CLEAN ARCHITECTURE',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Minimal developer laptop workstation',
+            caption: '02 // FAST ITERATION',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Precision hardware and systems engineering',
+            caption: '03 // SYSTEM PRECISION',
+        },
+    ],
+    // Right stack slides UPWARD in opposite direction (Step 1 -> Step 2 -> Step 3)
+    right: [
+        {
+            src: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Modern engineering desk and code screen',
+            caption: '01 // PRODUCTION DELIVERY',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Structured AI data streams and systems',
+            caption: '02 // MULTIMODAL AI',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Full-stack software deployment workspace',
+            caption: '03 // SHIP DAILY',
+        },
+    ],
+};
 
 export const capabilityPillars = [
     {
@@ -114,46 +187,67 @@ export const capabilities = [
     },
 ];
 
-export const vibeLetters = [
+// Section 7: 4 Striped Geometric Blocks morphing V-I-B-E -> C-O-D-E on scroll
+export const vibeMorphCards = [
     {
-        letter: 'V',
         index: '01',
-        label: 'VELOCITY',
-        detail: 'Days, not quarters.',
-        bg: '#2563EB',
-        text: '#FFFFFF',
-        stripeColor: 'rgba(219, 234, 254, 0.24)',
-        direction: 1,
+        frontLetter: 'V',
+        frontLabel: 'VELOCITY',
+        frontDetail: 'Days, not quarters.',
+        backLetter: 'C',
+        backLabel: 'CRAFT',
+        backDetail: 'Clean architecture.',
+        frontBg: '#2563EB',
+        frontText: '#FFFFFF',
+        backBg: '#0B0F19',
+        backText: '#FFFFFF',
+        stripeColor: 'rgba(219, 234, 254, 0.26)',
+        backStripeColor: 'rgba(37, 99, 235, 0.34)',
     },
     {
-        letter: 'I',
         index: '02',
-        label: 'INTELLIGENCE',
-        detail: 'Vision, RAG & JSON.',
-        bg: '#0B0F19',
-        text: '#F6F7F9',
-        stripeColor: 'rgba(37, 99, 235, 0.32)',
-        direction: -1,
+        frontLetter: 'I',
+        frontLabel: 'INTELLIGENCE',
+        frontDetail: 'Vision, RAG & JSON.',
+        backLetter: 'O',
+        backLabel: 'ORCHESTRATE',
+        backDetail: 'Queues & AI agents.',
+        frontBg: '#0B0F19',
+        frontText: '#F6F7F9',
+        backBg: '#2563EB',
+        backText: '#FFFFFF',
+        stripeColor: 'rgba(37, 99, 235, 0.34)',
+        backStripeColor: 'rgba(219, 234, 254, 0.26)',
     },
     {
-        letter: 'B',
         index: '03',
-        label: 'BACKENDS',
-        detail: 'Laravel 12 & MySQL.',
-        bg: '#DBEAFE',
-        text: '#0B0F19',
+        frontLetter: 'B',
+        frontLabel: 'BACKENDS',
+        frontDetail: 'Laravel 12 & MySQL.',
+        backLetter: 'D',
+        backLabel: 'DEPLOY',
+        backDetail: 'Verified & live.',
+        frontBg: '#DBEAFE',
+        frontText: '#0B0F19',
+        backBg: '#FFFFFF',
+        backText: '#0B0F19',
         stripeColor: 'rgba(37, 99, 235, 0.16)',
-        direction: 1,
+        backStripeColor: 'rgba(11, 15, 25, 0.08)',
     },
     {
-        letter: 'E',
         index: '04',
-        label: 'EXECUTION',
-        detail: 'Tested & shipped.',
-        bg: '#FFFFFF',
-        text: '#0B0F19',
+        frontLetter: 'E',
+        frontLabel: 'EXECUTION',
+        frontDetail: 'Tested & shipped.',
+        backLetter: 'E',
+        backLabel: 'ENGINEER',
+        backDetail: 'Zero-bloat systems.',
+        frontBg: '#FFFFFF',
+        frontText: '#0B0F19',
+        backBg: '#DBEAFE',
+        backText: '#0B0F19',
         stripeColor: 'rgba(11, 15, 25, 0.08)',
-        direction: -1,
+        backStripeColor: 'rgba(37, 99, 235, 0.18)',
     },
 ];
 
@@ -178,8 +272,6 @@ export const projects = [
         category: 'Multimodal Vision · Fintech SaaS',
         year: '2026',
         stageBg: '#0B0F19',
-        stageAccent: '#2563EB',
-        stagePattern: 'receipt',
         tagline: 'Multimodal Gemini Vision OCR with split-screen human verification, Chart.js analytics, CSV export, and Sanctum REST API v1.',
         problem:
             'Manual receipt bookkeeping drains hours every week, while blind OCR introduces ledger errors. Mobile apps also need authenticated programmatic access.',
@@ -217,8 +309,6 @@ export const projects = [
         category: 'ATS Intelligence · Career SaaS',
         year: '2026',
         stageBg: '#101828',
-        stageAccent: '#2563EB',
-        stagePattern: 'resume',
         tagline: 'PDF/TXT resume extraction, 0–100 ATS match score gauge, missing keyword gap badges, and print-ready PDF packets.',
         problem:
             'Candidates applying to international remote engineering roles get rejected by ATS filters when reusing one generic resume across different job specs.',
@@ -256,8 +346,6 @@ export const projects = [
         category: 'Async Queue Pipeline · Content SaaS',
         year: '2026',
         stageBg: '#0E172A',
-        stageAccent: '#2563EB',
-        stagePattern: 'seo',
         tagline: 'Database-queued 1,000+ word SEO article synthesis with 3-second Alpine.js status polling, SEO checklist, and .md/.html exports.',
         problem:
             'Generating structured 1,000+ word long-form articles synchronously blocks PHP web workers, causes timeouts, and gives users zero live visibility.',
@@ -295,8 +383,6 @@ export const projects = [
         category: 'Retrieval-Augmented Generation · Support SaaS',
         year: '2026',
         stageBg: '#0B1120',
-        stageAccent: '#2563EB',
-        stagePattern: 'rag',
         tagline: 'Document chunking pipeline, strictly context-grounded Q&A with source citations, public chat page, and <script> widget.',
         problem:
             'Generic LLM chatbots hallucinate pricing, refund terms, and SLA promises when answering customer questions without strict documentation grounding.',
@@ -334,8 +420,6 @@ export const projects = [
         category: 'Business Systems · Commerce Operations',
         year: '2025',
         stageBg: '#0B0F19',
-        stageAccent: '#2563EB',
-        stagePattern: 'pos',
         tagline: 'Multi-role cashier point-of-sale web store with atomic stock ledger updates and daily financial reporting.',
         problem:
             'Retail stores juggling checkout, inventory counts, and daily bookkeeping in disconnected tools suffer from stock drift and slow reconciliation.',
