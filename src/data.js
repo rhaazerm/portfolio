@@ -188,7 +188,7 @@ export const capabilities = [
     },
 ];
 
-// Section 7: 4 Modular Blocks with Abstract Varying-Thickness Swiss Optical Bands (V-I-B-E -> C-O-D-E)
+// Section 7: 4 Clean Modular Blocks with Minimal 2–3 Wide Geometric Bands (V-I-B-E -> C-O-D-E)
 export const vibeMorphCards = [
     {
         index: '01',
@@ -198,15 +198,15 @@ export const vibeMorphCards = [
         backLetter: 'C',
         backLabel: 'CRAFT',
         backDetail: 'Clean architecture.',
-        frontBg: '#2563EB',
-        frontText: '#FFFFFF',
+        frontBg: '#DBEAFE',
+        frontText: '#0B0F19',
         backBg: '#0B0F19',
         backText: '#FFFFFF',
-        // Thick cobalt/ice bars + medium slits + thin rules (240px optical tile)
+        // 340px calm geometric tile: broad top band + crisp 2px divider + wide bottom band
         frontBands:
-            'linear-gradient(to bottom, #DBEAFE 0px, #DBEAFE 30px, transparent 30px, transparent 42px, #0B0F19 42px, #0B0F19 48px, transparent 48px, transparent 74px, rgba(219,234,254,0.65) 74px, rgba(219,234,254,0.65) 92px, transparent 92px, transparent 102px, rgba(11,15,25,0.45) 102px, rgba(11,15,25,0.45) 144px, transparent 144px, transparent 156px, #DBEAFE 156px, #DBEAFE 162px, transparent 162px, transparent 194px, rgba(219,234,254,0.4) 194px, rgba(219,234,254,0.4) 220px, transparent 220px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(37,99,235,0.12) 0px, rgba(37,99,235,0.12) 66px, rgba(37,99,235,0.42) 66px, rgba(37,99,235,0.42) 68px, transparent 68px, transparent 254px, rgba(246,247,249,0.58) 254px, rgba(246,247,249,0.58) 316px, transparent 316px, transparent 340px)',
         backBands:
-            'linear-gradient(to bottom, #2563EB 0px, #2563EB 38px, transparent 38px, transparent 50px, #DBEAFE 50px, #DBEAFE 55px, transparent 55px, transparent 86px, rgba(37,99,235,0.7) 86px, rgba(37,99,235,0.7) 108px, transparent 108px, transparent 126px, rgba(219,234,254,0.35) 126px, rgba(219,234,254,0.35) 158px, transparent 158px, transparent 172px, #2563EB 172px, #2563EB 180px, transparent 180px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(37,99,235,0.22) 0px, rgba(37,99,235,0.22) 68px, #2563EB 68px, #2563EB 70px, transparent 70px, transparent 256px, rgba(219,234,254,0.08) 256px, rgba(219,234,254,0.08) 316px, transparent 316px, transparent 340px)',
     },
     {
         index: '02',
@@ -216,14 +216,14 @@ export const vibeMorphCards = [
         backLetter: 'O',
         backLabel: 'ORCHESTRATE',
         backDetail: 'Queues & AI agents.',
-        frontBg: '#0B0F19',
-        frontText: '#F6F7F9',
-        backBg: '#2563EB',
-        backText: '#FFFFFF',
+        frontBg: '#2563EB',
+        frontText: '#FFFFFF',
+        backBg: '#F6F7F9',
+        backText: '#0B0F19',
         frontBands:
-            'linear-gradient(to bottom, transparent 0px, transparent 18px, #2563EB 18px, #2563EB 62px, transparent 62px, transparent 74px, #DBEAFE 74px, #DBEAFE 80px, transparent 80px, transparent 114px, rgba(37,99,235,0.55) 114px, rgba(37,99,235,0.55) 130px, transparent 130px, transparent 146px, rgba(219,234,254,0.4) 146px, rgba(219,234,254,0.4) 186px, transparent 186px, transparent 196px, #2563EB 196px, #2563EB 204px, transparent 204px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(11,15,25,0.18) 0px, rgba(11,15,25,0.18) 64px, rgba(219,234,254,0.52) 64px, rgba(219,234,254,0.52) 66px, transparent 66px, transparent 250px, rgba(219,234,254,0.14) 250px, rgba(219,234,254,0.14) 312px, transparent 312px, transparent 340px)',
         backBands:
-            'linear-gradient(to bottom, rgba(11,15,25,0.42) 0px, rgba(11,15,25,0.42) 26px, transparent 26px, transparent 38px, #DBEAFE 38px, #DBEAFE 72px, transparent 72px, transparent 88px, #0B0F19 88px, #0B0F19 94px, transparent 94px, transparent 132px, rgba(219,234,254,0.55) 132px, rgba(219,234,254,0.55) 150px, transparent 150px, transparent 182px, rgba(11,15,25,0.5) 182px, rgba(11,15,25,0.5) 216px, transparent 216px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(219,234,254,0.72) 0px, rgba(219,234,254,0.72) 66px, rgba(11,15,25,0.16) 66px, rgba(11,15,25,0.16) 68px, transparent 68px, transparent 256px, rgba(219,234,254,0.48) 256px, rgba(219,234,254,0.48) 314px, transparent 314px, transparent 340px)',
     },
     {
         index: '03',
@@ -233,14 +233,14 @@ export const vibeMorphCards = [
         backLetter: 'D',
         backLabel: 'DEPLOY',
         backDetail: 'Verified & live.',
-        frontBg: '#DBEAFE',
+        frontBg: '#F6F7F9',
         frontText: '#0B0F19',
-        backBg: '#F6F7F9',
+        backBg: '#DBEAFE',
         backText: '#0B0F19',
         frontBands:
-            'linear-gradient(to bottom, #2563EB 0px, #2563EB 14px, transparent 14px, transparent 28px, rgba(37,99,235,0.35) 28px, rgba(37,99,235,0.35) 76px, transparent 76px, transparent 90px, #0B0F19 90px, #0B0F19 95px, transparent 95px, transparent 118px, #F6F7F9 118px, #F6F7F9 152px, transparent 152px, transparent 164px, rgba(37,99,235,0.5) 164px, rgba(37,99,235,0.5) 190px, transparent 190px, transparent 212px, #2563EB 212px, #2563EB 218px, transparent 218px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(219,234,254,0.75) 0px, rgba(219,234,254,0.75) 70px, rgba(37,99,235,0.42) 70px, rgba(37,99,235,0.42) 72px, transparent 72px, transparent 258px, rgba(11,15,25,0.055) 258px, rgba(11,15,25,0.055) 318px, transparent 318px, transparent 340px)',
         backBands:
-            'linear-gradient(to bottom, #DBEAFE 0px, #DBEAFE 44px, transparent 44px, transparent 56px, #2563EB 56px, #2563EB 64px, transparent 64px, transparent 98px, rgba(11,15,25,0.14) 98px, rgba(11,15,25,0.14) 136px, transparent 136px, transparent 152px, #DBEAFE 152px, #DBEAFE 176px, transparent 176px, transparent 196px, #0B0F19 196px, #0B0F19 201px, transparent 201px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(246,247,249,0.65) 0px, rgba(246,247,249,0.65) 66px, rgba(37,99,235,0.4) 66px, rgba(37,99,235,0.4) 68px, transparent 68px, transparent 252px, rgba(37,99,235,0.12) 252px, rgba(37,99,235,0.12) 314px, transparent 314px, transparent 340px)',
     },
     {
         index: '04',
@@ -250,14 +250,14 @@ export const vibeMorphCards = [
         backLetter: 'E',
         backLabel: 'ENGINEER',
         backDetail: 'Zero-bloat systems.',
-        frontBg: '#F6F7F9',
-        frontText: '#0B0F19',
-        backBg: '#DBEAFE',
-        backText: '#0B0F19',
+        frontBg: '#0B0F19',
+        frontText: '#FFFFFF',
+        backBg: '#2563EB',
+        backText: '#FFFFFF',
         frontBands:
-            'linear-gradient(to bottom, rgba(37,99,235,0.22) 0px, rgba(37,99,235,0.22) 36px, transparent 36px, transparent 52px, #0B0F19 52px, #0B0F19 58px, transparent 58px, transparent 84px, #DBEAFE 84px, #DBEAFE 132px, transparent 132px, transparent 144px, #2563EB 144px, #2563EB 154px, transparent 154px, transparent 188px, rgba(11,15,25,0.12) 188px, rgba(11,15,25,0.12) 222px, transparent 222px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(37,99,235,0.22) 0px, rgba(37,99,235,0.22) 68px, rgba(219,234,254,0.38) 68px, rgba(219,234,254,0.38) 70px, transparent 70px, transparent 256px, rgba(219,234,254,0.08) 256px, rgba(219,234,254,0.08) 316px, transparent 316px, transparent 340px)',
         backBands:
-            'linear-gradient(to bottom, #F6F7F9 0px, #F6F7F9 24px, transparent 24px, transparent 36px, rgba(37,99,235,0.45) 36px, rgba(37,99,235,0.45) 80px, transparent 80px, transparent 96px, #0B0F19 96px, #0B0F19 102px, transparent 102px, transparent 136px, rgba(37,99,235,0.25) 136px, rgba(37,99,235,0.25) 174px, transparent 174px, transparent 192px, #2563EB 192px, #2563EB 206px, transparent 206px, transparent 240px)',
+            'linear-gradient(to bottom, rgba(219,234,254,0.16) 0px, rgba(219,234,254,0.16) 66px, rgba(219,234,254,0.5) 66px, rgba(219,234,254,0.5) 68px, transparent 68px, transparent 250px, rgba(11,15,25,0.2) 250px, rgba(11,15,25,0.2) 312px, transparent 312px, transparent 340px)',
     },
 ];
 

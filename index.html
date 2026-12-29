@@ -483,7 +483,7 @@
                     </div>
                 </div>
 
-                <!-- Part 2 (40% -> 100% scroll): 4 Oversized Striped Modular Blocks Morphing V-I-B-E -> C-O-D-E -->
+                <!-- Part 2 (40% -> 100% scroll): 4 Oversized Minimal Band Blocks Morphing V-I-B-E -> C-O-D-E -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     <template x-for="card in vibeMorphCards" :key="card.index">
                         <div class="vibe-morph-scene h-60 sm:h-72 lg:h-80">
@@ -491,41 +491,39 @@
                                 <!-- FRONT FACE: V - I - B - E -->
                                 <div class="vibe-morph-face rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.frontBg}; color: ${card.frontText};`">
-                                    <!-- Abstract Varying-Thickness Horizontal Bands -->
+                                    <!-- Minimal 2-3 Wide Geometric Color-Block Bands -->
                                     <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
                                          :style="`background-image: ${card.frontBands};`"></div>
 
-                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-90">
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.index"></span>
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.frontLabel"></span>
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
+                                        <span x-text="card.index"></span>
+                                        <span x-text="card.frontLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
                                         <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.frontLetter"></span>
                                     </div>
-                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-95">
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.frontDetail"></span>
-                                    </p>
+                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-80"
+                                       x-text="card.frontDetail"></p>
                                 </div>
 
                                 <!-- BACK FACE: C - O - D - E -->
                                 <div class="vibe-morph-face vibe-morph-back rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.backBg}; color: ${card.backText};`">
-                                    <!-- Abstract Varying-Thickness Horizontal Bands -->
+                                    <!-- Minimal 2-3 Wide Geometric Color-Block Bands -->
                                     <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
                                          :style="`background-image: ${card.backBands};`"></div>
 
-                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-90">
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.index"></span>
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.backLabel"></span>
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
+                                        <span x-text="card.index"></span>
+                                        <span x-text="card.backLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
                                         <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.backLetter"></span>
                                     </div>
-                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-95">
-                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.backDetail"></span>
-                                    </p>
+                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-80"
+                                       x-text="card.backDetail"></p>
                                 </div>
                             </div>
                         </div>
