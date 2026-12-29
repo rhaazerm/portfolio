@@ -83,7 +83,8 @@ function smoothScrollToAnchor(targetId, alpineComponent) {
     if (lenisInstance) {
         lenisInstance.start();
         lenisInstance.scrollTo(targetY, {
-            duration: 1.2,
+            offset: 0,
+            duration: 1.1,
             easing: smoothScrollEase,
             force: true,
             onComplete: () => {
@@ -271,6 +272,18 @@ function initScrollChoreography(alpineComponent) {
         lastScrollY = currentY;
     };
 
+    // Edge-case Scroll-Spy guarantees at very top (<100px -> About) & bottom (-> Contact)
+    const syncNavBoundaryFallbacks = (currentY) => {
+        if (currentY < 100) {
+            alpineComponent.activeNav = 'hero';
+            return;
+        }
+        const docHeight = Math.max(document.body.offsetHeight, document.documentElement.scrollHeight);
+        if (window.innerHeight + currentY >= docHeight - 80) {
+            alpineComponent.activeNav = 'contact';
+        }
+    };
+
     if (!prefersReducedMotion) {
         lenisInstance = new Lenis({
             lerp: 0.085,
@@ -279,10 +292,11 @@ function initScrollChoreography(alpineComponent) {
             wheelMultiplier: 1,
         });
 
-        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization
+        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization + boundary scroll-spy
         lenisInstance.on('scroll', ScrollTrigger.update);
         lenisInstance.on('scroll', (e) => {
             handleScrollDirection(e.scroll);
+            syncNavBoundaryFallbacks(e.scroll);
         });
 
         gsap.ticker.add((time) => {
@@ -292,7 +306,11 @@ function initScrollChoreography(alpineComponent) {
     } else {
         window.addEventListener(
             'scroll',
-            () => handleScrollDirection(window.scrollY || 0),
+            () => {
+                const y = window.scrollY || 0;
+                handleScrollDirection(y);
+                syncNavBoundaryFallbacks(y);
+            },
             { passive: true }
         );
     }
@@ -310,26 +328,54 @@ function initScrollChoreography(alpineComponent) {
         smoothScrollToAnchor(targetId, alpineComponent);
     });
 
-    // Active section tracker for centered pill-island navbar
-    const trackedSections = ['about-stage', 'workflow', 'projects', 'contact'];
-    trackedSections.forEach((secId) => {
-        const el = document.getElementById(secId);
-        if (!el) return;
-        ScrollTrigger.create({
-            trigger: el,
-            start: 'top 55%',
-            end: 'bottom 45%',
-            onEnter: () => {
-                alpineComponent.activeNav = secId;
-            },
-            onEnterBack: () => {
-                alpineComponent.activeNav = secId;
-            },
+    // Helper: Continuous ScrollTrigger Scroll-Spy covering 100% of page height (including pin-spacers)
+    const initNavbarScrollSpy = () => {
+        const navSpyZones = [
+            { id: 'hero', trigger: '#hero', endTrigger: '#work' },
+            { id: 'work', trigger: '#work', endTrigger: '#projects' },
+            { id: 'projects', trigger: '#projects', endTrigger: '#contact' },
+            { id: 'contact', trigger: '#contact', endTrigger: 'footer' },
+        ];
+
+        navSpyZones.forEach((zone) => {
+            const triggerEl = document.querySelector(zone.trigger);
+            const endTriggerEl = document.querySelector(zone.endTrigger);
+            if (!triggerEl) return;
+
+            const setActive = (self) => {
+                const currentY = lenisInstance ? lenisInstance.scroll : window.scrollY;
+                if (currentY < 100) {
+                    alpineComponent.activeNav = 'hero';
+                    return;
+                }
+                const docHeight = Math.max(document.body.offsetHeight, document.documentElement.scrollHeight);
+                if (window.innerHeight + currentY >= docHeight - 80) {
+                    alpineComponent.activeNav = 'contact';
+                    return;
+                }
+                if (self.isActive) {
+                    alpineComponent.activeNav = zone.id;
+                }
+            };
+
+            ScrollTrigger.create({
+                trigger: triggerEl,
+                endTrigger: endTriggerEl || triggerEl,
+                start: zone.id === 'hero' ? 'top top' : 'top 35%',
+                end: zone.id === 'contact' ? 'bottom bottom' : 'top 35%',
+                invalidateOnRefresh: true,
+                onEnter: setActive,
+                onEnterBack: setActive,
+                onUpdate: setActive,
+            });
         });
-    });
+
+        syncNavBoundaryFallbacks(window.scrollY || 0);
+    };
 
     if (prefersReducedMotion) {
         runPreloaderIntro(alpineComponent, true);
+        initNavbarScrollSpy();
         document.querySelectorAll('.manifesto-word').forEach((el) => {
             el.style.color = '#FFFFFF';
             el.style.filter = 'none';
@@ -728,6 +774,9 @@ function initScrollChoreography(alpineComponent) {
         });
     }
 
+    // Register unified Scroll-Spy AFTER all pinned timelines so pin-spacer heights are included
+    initNavbarScrollSpy();
+
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => refreshScrollLayout());
     }
@@ -767,7 +816,7 @@ Alpine.data('vibePortfolio', () => ({
 
     // Smart auto-hide navbar + scrubbed indicators
     navHidden: false,
-    activeNav: 'about-stage',
+    activeNav: 'hero',
     billboardStep: 1,
     vibePhase: 'VIBE',
 

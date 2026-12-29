@@ -78,8 +78,8 @@ export const githubUrl = `https://github.com/${profile.githubUsername}`;
 export const repoUrl = (repo) => (repo && repo.startsWith('http') ? repo : `${githubUrl}/${repo}`);
 
 export const navLinks = [
-    { id: 'about-stage', label: 'About' },
-    { id: 'workflow', label: 'Work' },
+    { id: 'hero', label: 'About' },
+    { id: 'work', label: 'Work' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' },
 ];
