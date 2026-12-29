@@ -208,34 +208,88 @@
     }
 }
 
-/* Clean Printable Resume / CV Modal */
+/* Smooth Momentum Touch Scrolling Inside Modals & Drawers */
+.touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+/* Clean Printable Resume / CV Modal (Fits 1–2 A4 Pages, Zero Background/Pin-Spacer Bleed) */
 @media print {
     @page {
-        margin: 0.5in 0.6in;
+        size: A4 portrait;
+        margin: 12mm 14mm;
     }
 
-    html.print-cv body * {
-        visibility: hidden !important;
-    }
-
-    html.print-cv #cv-sheet,
-    html.print-cv #cv-sheet * {
-        visibility: visible !important;
-        color: #0B0F19 !important;
+    html,
+    body {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
         background: #FFFFFF !important;
-        border-color: #CBD5E1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #preloader,
+    header,
+    main,
+    footer,
+    #drawer-modal,
+    .pin-spacer,
+    .no-print {
+        display: none !important;
+    }
+
+    #cv-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        overflow: visible !important;
+    }
+
+    #cv-card {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        height: auto !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #cv-sheet {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+    }
+
+    #cv-sheet * {
         box-shadow: none !important;
     }
 
-    html.print-cv #cv-sheet {
-        position: absolute;
-        inset: 0 auto auto 0;
-        width: 100%;
-        padding: 0 !important;
-        border: 0 !important;
-    }
-
-    html.print-cv .no-print {
-        display: none !important;
+    #cv-sheet > div,
+    #cv-sheet h3,
+    #cv-sheet h4 {
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 }

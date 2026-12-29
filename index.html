@@ -795,14 +795,20 @@
                         <button type="button"
                                 @click="prevNote()"
                                 aria-label="Previous note"
-                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-base transition cursor-pointer">
-                            &larr;
+                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white inline-flex items-center justify-center leading-none p-0 transition cursor-pointer">
+                            <svg class="w-4 h-4 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 12H5" />
+                                <path d="m12 19-7-7 7-7" />
+                            </svg>
                         </button>
                         <button type="button"
                                 @click="nextNote()"
                                 aria-label="Next note"
-                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-base transition cursor-pointer">
-                            &rarr;
+                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white inline-flex items-center justify-center leading-none p-0 transition cursor-pointer">
+                            <svg class="w-4 h-4 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -1104,10 +1110,12 @@
     <!-- ====================================================================== -->
     <!-- ARCHITECTURE CASE STUDY SLIDE-OVER DRAWER                              -->
     <!-- ====================================================================== -->
-    <div x-show="drawerProject"
+    <div id="drawer-modal"
+         x-show="drawerProject"
          x-cloak
          x-transition.opacity.duration.150ms
-         class="fixed inset-0 z-50 flex justify-end bg-[#0B0F19]/70 backdrop-blur-xs"
+         data-lenis-prevent
+         class="no-print fixed inset-0 z-50 flex justify-end bg-[#0B0F19]/70 backdrop-blur-xs"
          @click.self="closeDrawer()"
          role="dialog"
          aria-modal="true">
@@ -1118,7 +1126,8 @@
              x-transition:leave="transition ease-in duration-150"
              x-transition:leave-start="translate-x-0"
              x-transition:leave-end="translate-x-full"
-             class="w-full max-w-2xl bg-[#F6F7F9] text-[#0B0F19] border-l-2 border-[#0B0F19] h-full overflow-y-auto flex flex-col">
+             data-lenis-prevent
+             class="w-full max-w-2xl bg-[#F6F7F9] text-[#0B0F19] border-l-2 border-[#0B0F19] h-full overflow-y-auto overscroll-contain touch-scroll flex flex-col">
             <template x-if="drawerProject">
                 <div class="flex flex-col min-h-full">
                     <div class="sticky top-0 z-10 px-6 py-4 border-b-2 border-[#0B0F19] bg-[#0B0F19] text-white flex items-center justify-between gap-4">
@@ -1244,15 +1253,17 @@
     <!-- ====================================================================== -->
     <!-- PRINTABLE RESUME / CV MODAL                                            -->
     <!-- ====================================================================== -->
-    <div x-show="cvOpen"
+    <div id="cv-modal"
+         x-show="cvOpen"
          x-cloak
          x-transition.opacity.duration.150ms
+         data-lenis-prevent
          class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B0F19]/75 backdrop-blur-xs"
          @click.self="closeCv()"
          role="dialog"
          aria-modal="true">
-        <div class="w-full max-w-3xl max-h-[90vh] bg-white text-[#0B0F19] rounded-2xl border-2 border-[#0B0F19] brutal-shadow overflow-hidden flex flex-col">
-            <div class="no-print px-6 py-3.5 border-b-2 border-[#0B0F19] bg-[#0B0F19] text-white flex items-center justify-between gap-3">
+        <div id="cv-card" class="w-full max-w-3xl max-h-[90vh] bg-white text-[#0B0F19] rounded-2xl border-2 border-[#0B0F19] brutal-shadow overflow-hidden flex flex-col">
+            <div class="no-print px-6 py-3.5 border-b-2 border-[#0B0F19] bg-[#0B0F19] text-white flex items-center justify-between gap-3 shrink-0">
                 <span class="font-mono text-xs uppercase tracking-widest text-[#DBEAFE]">Curriculum Vitae // Print-Ready</span>
                 <div class="flex items-center gap-2">
                     <button type="button"
@@ -1268,7 +1279,9 @@
                 </div>
             </div>
 
-            <div id="cv-sheet" class="p-7 sm:p-10 overflow-y-auto space-y-6">
+            <div id="cv-sheet"
+                 data-lenis-prevent
+                 class="flex-1 min-h-0 p-7 sm:p-10 overflow-y-auto overscroll-contain touch-scroll space-y-6">
                 <div class="pb-5 border-b-2 border-[#0B0F19] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                     <div>
                         <h2 class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-[#0B0F19] leading-tight" x-text="profile.fullName"></h2>

@@ -1141,6 +1141,7 @@ Alpine.data('vibePortfolio', () => ({
 
     setScrollLock(locked) {
         document.documentElement.classList.toggle('overflow-hidden', locked);
+        document.body.classList.toggle('overflow-hidden', locked);
         if (lenisInstance) {
             locked ? lenisInstance.stop() : lenisInstance.start();
         }
