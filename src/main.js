@@ -26,8 +26,74 @@ import {
 } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenisInstance = null;
+const smoothScrollEase = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
+function refreshScrollLayout() {
+    ScrollTrigger.refresh();
+    if (lenisInstance) {
+        lenisInstance.resize();
+    }
+}
+
+function resolveAnchorTargetY(targetId) {
+    if (!targetId || targetId === '#' || targetId === '#hero' || targetId === '#top') {
+        return 0;
+    }
+
+    const targetEl = document.querySelector(targetId);
+    if (!targetEl) return null;
+
+    // If a pinned ScrollTrigger owns this section, use its exact calculated start coordinate
+    const pinnedTrigger = ScrollTrigger.getAll().find(
+        (st) => st.pin && (st.pin === targetEl || st.trigger === targetEl)
+    );
+    if (pinnedTrigger && Number.isFinite(pinnedTrigger.start)) {
+        return Math.max(0, Math.round(pinnedTrigger.start));
+    }
+
+    // Otherwise measure the static wrapper (.pin-spacer if wrapped, else element itself)
+    const measureEl = targetEl.parentElement?.classList.contains('pin-spacer')
+        ? targetEl.parentElement
+        : targetEl;
+    const currentScroll = lenisInstance ? lenisInstance.scroll : window.scrollY;
+    return Math.max(0, Math.round(measureEl.getBoundingClientRect().top + currentScroll));
+}
+
+function smoothScrollToAnchor(targetId, alpineComponent) {
+    if (alpineComponent) {
+        alpineComponent.mobileMenuOpen = false;
+        if (alpineComponent.drawerProject || alpineComponent.cvOpen) {
+            alpineComponent.closeAll();
+        }
+    }
+
+    // Ensure ScrollTrigger & Lenis measurements are fresh before calculating pin-safe offset
+    refreshScrollLayout();
+
+    const targetY = resolveAnchorTargetY(targetId);
+    if (targetY === null) return;
+
+    if (targetY === 0 && alpineComponent) {
+        alpineComponent.navHidden = false;
+    }
+
+    if (lenisInstance) {
+        lenisInstance.start();
+        lenisInstance.scrollTo(targetY, {
+            duration: 1.2,
+            easing: smoothScrollEase,
+            force: true,
+            onComplete: () => {
+                ScrollTrigger.update();
+            },
+        });
+    } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+}
 
 function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
     const preloaderEl = document.getElementById('preloader');
@@ -37,7 +103,7 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
         if (lenisInstance) lenisInstance.start();
-        ScrollTrigger.refresh();
+        refreshScrollLayout();
     };
 
     if (prefersReducedMotion) {
@@ -209,10 +275,13 @@ function initScrollChoreography(alpineComponent) {
         lenisInstance = new Lenis({
             lerp: 0.085,
             smoothWheel: true,
+            syncTouch: false,
+            wheelMultiplier: 1,
         });
 
+        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization
+        lenisInstance.on('scroll', ScrollTrigger.update);
         lenisInstance.on('scroll', (e) => {
-            ScrollTrigger.update();
             handleScrollDirection(e.scroll);
         });
 
@@ -228,21 +297,17 @@ function initScrollChoreography(alpineComponent) {
         );
     }
 
-    // Smooth Lenis anchor scrolling
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (event) => {
-            const targetId = anchor.getAttribute('href');
-            if (!targetId || targetId === '#') return;
-            const targetEl = document.querySelector(targetId);
-            if (!targetEl) return;
+    // Delegated interception of ALL internal anchor links (Navbar, Hero, Split-Screen, Capabilities, Footer)
+    document.addEventListener('click', (event) => {
+        const anchor = event.target.closest('a[href^="#"]');
+        if (!anchor) return;
 
-            event.preventDefault();
-            if (lenisInstance) {
-                lenisInstance.scrollTo(targetEl, { offset: 0, duration: 1.05 });
-            } else {
-                targetEl.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        if (targetId !== '#top' && !document.querySelector(targetId)) return;
+
+        event.preventDefault();
+        smoothScrollToAnchor(targetId, alpineComponent);
     });
 
     // Active section tracker for centered pill-island navbar
@@ -664,15 +729,15 @@ function initScrollChoreography(alpineComponent) {
     }
 
     if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => ScrollTrigger.refresh());
+        document.fonts.ready.then(() => refreshScrollLayout());
     }
 
-    window.addEventListener('load', () => ScrollTrigger.refresh());
+    window.addEventListener('load', () => refreshScrollLayout());
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+        resizeTimer = setTimeout(() => refreshScrollLayout(), 150);
     });
 
     // Launch Split-Text & 3-Frame Preloader Intro
@@ -920,12 +985,7 @@ Alpine.data('vibePortfolio', () => ({
     },
 
     scrollToTop() {
-        this.navHidden = false;
-        if (lenisInstance) {
-            lenisInstance.scrollTo(0, { duration: 1.2 });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        smoothScrollToAnchor('#hero', this);
     },
 
     setScrollLock(locked) {
