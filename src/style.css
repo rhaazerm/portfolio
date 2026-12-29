@@ -122,7 +122,8 @@
 }
 
 .vibe-stripe-layer {
-    background-size: 100% 24px;
+    background-size: 100% 240px;
+    background-repeat: repeat-y;
     will-change: background-position;
 }
 

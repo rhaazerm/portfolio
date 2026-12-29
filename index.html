@@ -217,7 +217,7 @@
         <!-- ================================================================== -->
         <!-- 4. FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + UNIFIED METRICS-->
         <!-- ================================================================== -->
-        <section id="about-stage" class="relative h-screen w-full bg-[#F6F7F9] swiss-grid-light border-b-2 border-[#0B0F19] overflow-hidden">
+        <section id="about-stage" class="relative h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden">
             <!-- Full-Bleed 100vw x 100vh Portrait Layer -> Shrinks & Rotates 45° into Centered Diamond -->
             <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
                 <div class="diamond-portrait-frame relative border-[#2563EB] bg-[#0B0F19] overflow-hidden flex items-center justify-center brutal-shadow">
@@ -276,6 +276,11 @@
                 </div>
             </div>
         </section>
+
+        <!-- ================================================================== -->
+        <!-- DEDICATED 100VH EMPTY BREATHING BUFFER BEFORE SPLIT BILLBOARD      -->
+        <!-- ================================================================== -->
+        <div class="h-screen min-h-screen w-full bg-[#F6F7F9]" aria-hidden="true"></div>
 
         <!-- ================================================================== -->
         <!-- 5. STAGGERED DUAL-IMAGE ENTRANCE + STEPPED SWITCHER (PINNED 100VH) -->
@@ -486,37 +491,41 @@
                                 <!-- FRONT FACE: V - I - B - E -->
                                 <div class="vibe-morph-face rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.frontBg}; color: ${card.frontText};`">
+                                    <!-- Abstract Varying-Thickness Horizontal Bands -->
                                     <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
-                                         :style="`background-image: repeating-linear-gradient(to bottom, ${card.stripeColor} 0px, ${card.stripeColor} 8px, transparent 8px, transparent 24px);`"></div>
+                                         :style="`background-image: ${card.frontBands};`"></div>
 
-                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
-                                        <span x-text="card.index"></span>
-                                        <span x-text="card.frontLabel"></span>
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-90">
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.index"></span>
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.frontLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
                                         <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.frontLetter"></span>
                                     </div>
-                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-90"
-                                       x-text="card.frontDetail"></p>
+                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-95">
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.frontBg};`" x-text="card.frontDetail"></span>
+                                    </p>
                                 </div>
 
                                 <!-- BACK FACE: C - O - D - E -->
                                 <div class="vibe-morph-face vibe-morph-back rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm flex flex-col justify-between p-4 sm:p-5"
                                      :style="`background-color: ${card.backBg}; color: ${card.backText};`">
+                                    <!-- Abstract Varying-Thickness Horizontal Bands -->
                                     <div class="vibe-stripe-layer pointer-events-none absolute inset-0"
-                                         :style="`background-image: repeating-linear-gradient(to bottom, ${card.backStripeColor} 0px, ${card.backStripeColor} 8px, transparent 8px, transparent 24px);`"></div>
+                                         :style="`background-image: ${card.backBands};`"></div>
 
-                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">
-                                        <span x-text="card.index"></span>
-                                        <span x-text="card.backLabel"></span>
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest opacity-90">
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.index"></span>
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.backLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
                                         <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.backLetter"></span>
                                     </div>
-                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-90"
-                                       x-text="card.backDetail"></p>
+                                    <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-95">
+                                        <span class="px-1.5 py-0.5 rounded" :style="`background-color: ${card.backBg};`" x-text="card.backDetail"></span>
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -707,26 +716,26 @@
         <!-- ================================================================== -->
         <!-- 10. CLIENT NOTES CAROUSEL & GIANT SPLIT WATERMARK (100VH)          -->
         <!-- ================================================================== -->
-        <section class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
-            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-14">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <section class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 md:py-28 flex flex-col justify-center overflow-hidden">
+            <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
+                <div class="py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // WHAT CLIENTS SAY</p>
                         <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">CLIENT NOTES</h2>
                     </div>
 
-                    <div class="flex items-center gap-3">
-                        <span class="font-mono text-xs font-bold text-[#0B0F19]/70 tabular-nums" x-text="activeNote.index"></span>
+                    <div class="flex items-center gap-3.5 py-2">
+                        <span class="font-mono text-xs font-bold text-[#0B0F19]/70 tabular-nums mr-1" x-text="activeNote.index"></span>
                         <button type="button"
                                 @click="prevNote()"
                                 aria-label="Previous note"
-                                class="w-10 h-10 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-sm transition cursor-pointer">
+                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-base transition cursor-pointer">
                             &larr;
                         </button>
                         <button type="button"
                                 @click="nextNote()"
                                 aria-label="Next note"
-                                class="w-10 h-10 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-sm transition cursor-pointer">
+                                class="w-11 h-11 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#2563EB] hover:text-white flex items-center justify-center font-mono text-base transition cursor-pointer">
                             &rarr;
                         </button>
                     </div>

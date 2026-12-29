@@ -404,7 +404,7 @@ function initScrollChoreography(alpineComponent) {
             vibeMorphTl.fromTo(
                 stripeLayers,
                 { backgroundPositionY: '0px' },
-                { backgroundPositionY: '120px', duration: 0.6, ease: 'none' },
+                { backgroundPositionY: '240px', duration: 0.6, ease: 'none' },
                 0.4
             );
 
