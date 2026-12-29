@@ -579,5 +579,5 @@ export const web3FormsConfig = {
     endpoint: 'https://api.web3forms.com/submit',
     accessKey: '1a485151-9c49-4c2d-8e32-47d0995dc506',
     subject: 'New Project Brief from Rhaazerm Portfolio',
-    fromName: 'Rhazerm Portfolio Contact',
+    fromName: 'Rhaazerm Portfolio Contact',
 };
