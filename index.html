@@ -44,8 +44,8 @@
 
         <!-- Oversized Split Condensed Brand Title: RHAA | [Box] | ZERM -->
         <div class="relative z-20 flex items-center justify-center pointer-events-none">
-            <span class="preloader-left font-display uppercase text-[#2563EB] text-7xl sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">RHAA</span>
-            <span class="preloader-right font-display uppercase text-[#2563EB] text-7xl sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">ZERM</span>
+            <span class="preloader-left font-display uppercase text-[#2563EB] text-[clamp(2.85rem,13vw,4.5rem)] sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">RHAA</span>
+            <span class="preloader-right font-display uppercase text-[#2563EB] text-[clamp(2.85rem,13vw,4.5rem)] sm:text-8xl md:text-[9.5rem] lg:text-[11.5rem] leading-none tracking-tight inline-block">ZERM</span>
         </div>
 
         <!-- Subtle Bottom Status Label -->
@@ -56,77 +56,50 @@
     <!-- ====================================================================== -->
     <!-- 1. COMPACT 3-PART CENTERED PILL-ISLAND NAVBAR (AUTO-HIDE ON SCROLL)    -->
     <!-- ====================================================================== -->
-    <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
+    <header class="fixed top-0 inset-x-0 z-40 px-2.5 sm:px-4 md:px-8 pt-3 md:pt-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
             :class="navHidden ? '-translate-y-[120%]' : 'translate-y-0'">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 items-center gap-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 md:grid md:grid-cols-3 md:gap-3">
             <!-- LEFT: Minimal Brand Wordmark + Small Badge -->
-            <div class="flex items-center justify-start">
+            <div class="flex items-center justify-start shrink-0">
                 <a href="#hero"
-                   class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#0B0F19] transition group">
-                    <span class="w-6 h-6 rounded-full bg-[#0B0F19] group-hover:bg-[#2563EB] text-[#F6F7F9] font-display text-xs tracking-wider flex items-center justify-center transition"
+                   aria-label="Back to top"
+                   class="pointer-events-auto inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-2 md:min-w-0 md:min-h-0 md:px-3 md:py-1.5 rounded-full bg-[#F6F7F9]/95 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#0B0F19] transition group">
+                    <span class="w-7 h-7 md:w-6 md:h-6 rounded-full bg-[#0B0F19] group-hover:bg-[#2563EB] text-[#F6F7F9] font-display text-xs tracking-wider flex items-center justify-center transition"
                           x-text="profile.initials"></span>
-                    <span class="font-display text-base tracking-wide text-[#0B0F19]" x-text="profile.name"></span>
+                    <span class="hidden sm:inline font-display text-base tracking-wide text-[#0B0F19]" x-text="profile.name"></span>
                 </a>
             </div>
 
-            <!-- CENTER: Compact Sleek Pill-Shaped Island -->
-            <nav aria-label="Primary" class="hidden md:flex items-center justify-center">
-                <div class="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#0B0F19]/95 backdrop-blur-md border border-[#0B0F19] brutal-shadow-sm">
-                    <span class="pl-2 pr-1 font-mono text-[11px] text-slate-400 select-none" x-text="profile.domainPrefix"></span>
+            <!-- CENTER: Compact Sleek Pill-Shaped Island (44px tap targets on mobile, rhaazerm.dev/ hidden on < md) -->
+            <nav aria-label="Primary" class="flex items-center justify-center min-w-0">
+                <div class="pointer-events-auto inline-flex items-center gap-0.5 md:gap-1 px-1.5 md:px-2.5 py-0.5 md:py-1.5 rounded-full bg-[#0B0F19]/95 backdrop-blur-md border border-[#0B0F19] brutal-shadow-sm">
+                    <span class="hidden md:inline pl-2 pr-1 font-mono text-[11px] text-slate-400 select-none" x-text="profile.domainPrefix"></span>
                     <template x-for="link in navLinks" :key="link.id">
                         <a :href="'#' + link.id"
                            :class="activeNav === link.id
                                 ? 'bg-[#2563EB] text-white'
                                 : 'text-slate-300 hover:text-white hover:bg-white/10'"
-                           class="px-2.5 py-1 rounded-full font-mono text-[11px] font-medium transition"
+                           class="min-h-[44px] md:min-h-0 inline-flex items-center px-2 sm:px-3 md:px-2.5 md:py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-medium whitespace-nowrap transition"
                            x-text="link.label"></a>
                     </template>
                 </div>
             </nav>
 
             <!-- RIGHT: Direct Email Link + Subtle CV Trigger -->
-            <div class="flex items-center justify-end gap-2">
+            <div class="flex items-center justify-end gap-2 shrink-0">
                 <button type="button"
                         @click="copyEmail()"
                         :title="'Click to copy ' + profile.email"
-                        class="pointer-events-auto hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer max-w-[195px] xl:max-w-none">
+                        class="pointer-events-auto hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer max-w-[195px] xl:max-w-none">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] shrink-0"></span>
                     <span class="truncate" x-text="profile.email"></span>
                 </button>
 
                 <button type="button"
                         @click="openCv()"
-                        class="pointer-events-auto px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0B0F19]/20 hover:border-[#0B0F19] hover:bg-[#DBEAFE] font-mono text-[11px] font-semibold text-[#0B0F19] transition cursor-pointer">
+                        class="pointer-events-auto min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 inline-flex items-center justify-center px-3 md:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#0B0F19]/20 hover:border-[#0B0F19] hover:bg-[#DBEAFE] font-mono text-[11px] font-semibold text-[#0B0F19] transition cursor-pointer">
                     CV
                 </button>
-
-                <button type="button"
-                        @click="mobileMenuOpen = !mobileMenuOpen"
-                        aria-label="Toggle navigation menu"
-                        class="pointer-events-auto md:hidden w-8 h-8 rounded-full bg-[#0B0F19] text-white flex items-center justify-center">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-                        <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Compact Mobile Island Dropdown -->
-        <div x-show="mobileMenuOpen"
-             x-cloak
-             x-transition
-             class="pointer-events-auto md:hidden mt-2.5 max-w-sm mx-auto rounded-2xl border-2 border-[#0B0F19] bg-[#0B0F19] text-white p-4 brutal-shadow-sm space-y-1.5 font-mono text-xs">
-            <p class="px-2 pb-1 text-[10px] text-slate-400" x-text="profile.domainPrefix"></p>
-            <template x-for="link in navLinks" :key="'mob-' + link.id">
-                <a :href="'#' + link.id"
-                   @click="mobileMenuOpen = false"
-                   class="block px-3 py-2 rounded-lg hover:bg-[#2563EB] transition"
-                   x-text="link.label"></a>
-            </template>
-            <div class="pt-2 border-t border-white/15 flex gap-2">
-                <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex-1 py-2 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Copy Email</button>
-                <button type="button" @click="openCv()" class="px-4 py-2 rounded-lg bg-white text-[#0B0F19] text-[11px] font-semibold">CV</button>
             </div>
         </div>
     </header>
@@ -162,32 +135,32 @@
             </svg>
 
             <!-- Top Brand Headline + Mobile Flow -->
-            <div class="relative z-10 h-full w-full px-6 md:px-12 pt-20 pb-8 flex flex-col justify-between pointer-events-none">
+            <div class="relative z-10 h-full w-full px-5 md:px-12 pt-20 pb-8 flex flex-col justify-between pointer-events-none">
                 <!-- Giant Top Condensed Display Title -->
                 <div class="hero-brand-top text-center pt-2 md:pt-4">
-                    <h1 class="font-display uppercase text-[#2563EB] text-[clamp(4.4rem,16.5vw,14.5rem)] leading-[0.84] tracking-tight">
+                    <h1 class="font-display uppercase text-[#2563EB] text-[clamp(3.6rem,16vw,14.5rem)] leading-[0.84] tracking-tight">
                         RHAAZERM
                     </h1>
                 </div>
             </div>
 
             <!-- Bottom-Left Oversized VIBE CODER Headline -->
-            <div class="hero-bottom-meta absolute bottom-16 md:bottom-20 left-8 md:left-12 z-20 pointer-events-none">
-                <p class="font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2.5">
+            <div class="hero-bottom-meta absolute bottom-6 left-5 md:bottom-20 md:left-12 z-20 pointer-events-none">
+                <p class="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2 md:mb-2.5">
                     AVAILABLE FOR FREELANCE &amp; MVP BUILDS
                 </p>
-                <div class="font-display uppercase text-6xl sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col">
+                <div class="font-display uppercase text-[clamp(3rem,13vw,4.5rem)] sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col">
                     <span class="text-white">VIBE</span>
                     <span class="text-[#DBEAFE]">CODER</span>
                 </div>
             </div>
 
             <!-- Bottom-Right Intro Copy & CTA -->
-            <div class="hero-bottom-meta absolute top-[32%] right-6 left-6 md:top-auto md:left-auto md:bottom-20 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 max-w-xs lg:max-w-sm">
+            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-xs lg:max-w-sm">
                 <p class="text-sm sm:text-base text-slate-300 leading-relaxed" x-text="profile.heroIntro"></p>
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="#contact"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                       class="min-h-[44px] md:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
                         Start a project &nearr;
                     </a>
                     <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
@@ -196,8 +169,8 @@
                 </div>
             </div>
 
-            <!-- Central Bottom 10-Petal Geometric SVG Flower (Raised Above Bottom Edge) -->
-            <div class="hero-flower-wrap absolute bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 z-20 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none flex items-center justify-center">
+            <!-- Central Bottom 10-Petal Geometric SVG Flower (Clean Right-Balance on Mobile, Centered Raised on Desktop) -->
+            <div class="hero-flower-wrap absolute bottom-6 right-5 md:bottom-20 md:right-auto md:left-1/2 md:-translate-x-1/2 z-20 w-36 h-36 sm:w-44 sm:h-44 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none flex items-center justify-center">
                 <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
                     <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
                         <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
@@ -237,14 +210,14 @@
         <!-- ================================================================== -->
         <!-- 3. FULL-BLEED ELECTRIC COBALT MANIFESTO — 3-STAGE CONTRAST REVEAL  -->
         <!-- ================================================================== -->
-        <section id="manifesto" class="relative h-screen w-full bg-[#2563EB] text-white border-b-2 border-[#0B0F19] px-5 sm:px-10 py-20 sm:py-24 flex flex-col justify-between overflow-hidden">
+        <section id="manifesto" class="relative min-h-[82vh] md:h-screen w-full bg-[#2563EB] text-white border-b-2 border-[#0B0F19] px-5 sm:px-10 py-16 sm:py-24 flex flex-col justify-between overflow-hidden">
             <div class="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE] border-b border-white/25 pb-4 pt-2">
                 <span>01 // MANIFESTO</span>
-                <span>18% &rarr; 55% &rarr; 100% SCRUB REVEAL</span>
+                <span class="hidden sm:inline">18% &rarr; 55% &rarr; 100% SCRUB REVEAL</span>
             </div>
 
             <div class="max-w-7xl w-full mx-auto my-auto py-8">
-                <h2 class="font-display uppercase text-[clamp(2.8rem,8vw,7.2rem)] leading-[0.92] tracking-wide flex flex-wrap gap-x-[0.22em] gap-y-2">
+                <h2 class="font-display uppercase text-[clamp(2.35rem,9.5vw,7.2rem)] leading-[0.92] tracking-wide flex flex-wrap gap-x-[0.22em] gap-y-2">
                     <template x-for="(word, idx) in manifestoWords" :key="idx">
                         <span class="manifesto-word" x-text="word"></span>
                     </template>
@@ -260,16 +233,16 @@
         <!-- ================================================================== -->
         <!-- 4. FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + UNIFIED METRICS-->
         <!-- ================================================================== -->
-        <section id="about-stage" class="relative h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden">
-            <!-- Full-Bleed 100vw x 100vh Portrait Layer -> Shrinks & Rotates 45° into Centered Diamond -->
-            <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+        <section id="about-stage" class="relative min-h-screen md:h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden py-16 md:py-0">
+            <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Clean Centered Diamond in Flow on Mobile -->
+            <div class="pointer-events-none relative py-8 md:py-0 md:absolute md:inset-0 z-20 flex items-center justify-center">
                 <div class="diamond-portrait-frame relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
                     <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#DBEAFE]">
                         <img :src="profile.portraitImage"
                              alt="Muhammad Rakha Azhar Ramadhani (Rhaazerm) portrait"
                              class="w-full h-full object-cover object-top" />
                         <!-- Subtle Full-Bleed Caption (Fades out as photo shrinks) -->
-                        <div class="diamond-fullbleed-label absolute bottom-10 inset-x-0 text-center px-4">
+                        <div class="diamond-fullbleed-label hidden md:block absolute bottom-10 inset-x-0 text-center px-4">
                             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0F19]/85 border border-white/20 font-mono text-[11px] uppercase tracking-widest text-[#DBEAFE]">
                                 02 // THE ENGINEER BEHIND THE PROMPTS &darr;
                             </span>
@@ -278,14 +251,14 @@
                 </div>
             </div>
 
-            <!-- Unified Foreground Layout: Flanking Split Bio + Bottom 4-Metrics Strip inside SAME 100vh -->
-            <div class="relative z-10 h-full max-w-7xl w-full mx-auto px-5 sm:px-8 pt-16 pb-6 sm:pb-8 flex flex-col justify-between gap-4">
+            <!-- Unified Foreground Layout: Flanking Split Bio + Bottom 4-Metrics Strip inside SAME 100vh on Desktop -->
+            <div class="relative z-10 md:h-full max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 md:pt-16 pb-6 sm:pb-8 flex flex-col justify-between gap-8 md:gap-4">
                 <!-- Upper/Middle Row: PROMPT FIRST (Left) | Center Space for Diamond | SHIP DAILY (Right) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-6 items-center">
                     <div class="bio-flank-left opacity-0 lg:col-span-4 space-y-2.5 self-end lg:self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
                         <h3 class="font-display uppercase text-4xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioLeft.title"></h3>
-                        <p class="text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioLeft.body"></p>
+                        <p class="text-sm md:text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioLeft.body"></p>
                     </div>
 
                     <div class="hidden lg:block lg:col-span-4"></div>
@@ -293,14 +266,14 @@
                     <div class="bio-flank-right opacity-0 lg:col-span-4 space-y-2.5 lg:text-right self-start lg:self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioRight.eyebrow"></p>
                         <h3 class="font-display uppercase text-4xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioRight.title"></h3>
-                        <p class="text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioRight.body"></p>
+                        <p class="text-sm md:text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioRight.body"></p>
                     </div>
                 </div>
 
                 <!-- Unified Bottom 4-Column Bold Electric Cobalt Metrics Row -->
                 <div class="unified-metrics-row opacity-0 relative z-30 rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#0B0F19]/20">
                     <template x-for="metric in metrics" :key="metric.label">
-                        <div class="px-5 py-4 sm:px-6 sm:py-5 flex flex-col justify-between gap-1 bg-white hover:bg-[#DBEAFE]/50 transition">
+                        <div class="px-4 py-4 sm:px-6 sm:py-5 flex flex-col justify-between gap-1 bg-white hover:bg-[#DBEAFE]/50 transition">
                             <p class="font-display uppercase text-3xl sm:text-5xl text-[#2563EB] tabular-nums leading-none"
                                x-text="metric.value"></p>
                             <div class="pt-1">
@@ -315,15 +288,16 @@
 
         <!-- ================================================================== -->
         <!-- DEDICATED 100VH EMPTY BREATHING BUFFER BEFORE SPLIT BILLBOARD      -->
+        <!-- (Desktop only — hidden on mobile so users never scroll blank space)-->
         <!-- ================================================================== -->
-        <div class="h-screen min-h-screen w-full bg-[#F6F7F9]" aria-hidden="true"></div>
+        <div class="hidden md:block h-screen min-h-screen w-full bg-[#F6F7F9]" aria-hidden="true"></div>
 
         <!-- ================================================================== -->
         <!-- 5. STAGGERED DUAL-IMAGE ENTRANCE + STEPPED SWITCHER (PINNED 100VH) -->
         <!-- ================================================================== -->
-        <section id="split-billboard" class="relative h-screen w-full grid grid-cols-1 md:grid-cols-2 border-b-2 border-[#0B0F19] overflow-hidden bg-[#F6F7F9]">
+        <section id="split-billboard" class="relative min-h-screen md:h-screen w-full grid grid-cols-1 md:grid-cols-2 border-b-2 border-[#0B0F19] overflow-hidden bg-[#F6F7F9]">
             <!-- LEFT HALF: Starts Clean #F6F7F9 -> Photo Curtain Rises FIRST -> Slides DOWNWARD (Steps 1-3) -->
-            <div class="relative h-[50vh] md:h-screen overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-[#0B0F19]/15 bg-[#F6F7F9]">
+            <div class="relative min-h-[52vh] md:h-screen overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-[#0B0F19]/15 bg-[#F6F7F9]">
                 <!-- Rising Curtain Wrapper (starts yPercent: 100 off-screen below) -->
                 <div class="split-curtain-left absolute inset-0 overflow-hidden bg-[#0B0F19]">
                     <!-- Reversed DOM order [2, 1, 0] starting at yPercent: -66.6667 -> slides downward to -33.3333 -> 0 -->
@@ -364,7 +338,7 @@
             </div>
 
             <!-- RIGHT HALF: Starts Clean #F6F7F9 -> Photo Curtain Rises SECOND -> Slides UPWARD (Steps 1-3) -->
-            <div class="relative h-[50vh] md:h-screen overflow-hidden bg-[#F6F7F9]">
+            <div class="relative min-h-[52vh] md:h-screen overflow-hidden bg-[#F6F7F9]">
                 <!-- Rising Curtain Wrapper (starts yPercent: 100 off-screen below, staggered after left) -->
                 <div class="split-curtain-right absolute inset-0 overflow-hidden bg-[#12203F]">
                     <!-- Standard DOM order [0, 1, 2] starting at yPercent: 0 -> slides upward to -33.3333 -> -66.6667 -->
@@ -411,7 +385,7 @@
                 <div class="space-y-8">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
-                        <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,9.5vw,8rem)] text-[#0B0F19]">
+                        <h2 class="mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
                             BEYOND THE CODE<span class="text-[#2563EB]">.</span>
                         </h2>
                     </div>
@@ -536,7 +510,7 @@
                                         <span x-text="card.frontLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
-                                        <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
+                                        <span class="font-display text-[5.5rem] sm:text-[7.5rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.frontLetter"></span>
                                     </div>
                                     <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-80"
@@ -555,7 +529,7 @@
                                         <span x-text="card.backLabel"></span>
                                     </div>
                                     <div class="relative z-10 my-auto flex items-center justify-center">
-                                        <span class="font-display text-[8rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
+                                        <span class="font-display text-[5.5rem] sm:text-[7.5rem] md:text-[11rem] lg:text-[13rem] leading-[0.82] block select-none"
                                               x-text="card.backLetter"></span>
                                     </div>
                                     <p class="relative z-10 font-mono text-[10px] uppercase tracking-wider font-semibold opacity-80"
@@ -619,7 +593,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-6">
+                    <div class="hidden lg:block lg:col-span-5 space-y-6">
                         <div class="rounded-2xl border-2 border-[#2563EB] bg-[#F6F7F9] text-[#0B0F19] p-6 sm:p-7 brutal-shadow-cobalt space-y-5">
                             <div class="flex items-center justify-between font-mono text-[11px] uppercase">
                                 <span class="font-bold text-[#2563EB]" x-text="activeProject.category"></span>
@@ -672,28 +646,66 @@
 
                     <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
                         <template x-for="(project, idx) in projects" :key="project.slug">
-                            <div @mouseenter="switchProject(idx)"
-                                 @click="switchProject(idx); openDrawer(project)"
-                                 :class="activeProjectIdx === idx
-                                    ? 'bg-[#2563EB] text-white px-5 -mx-2 rounded-xl border-transparent'
-                                    : 'text-white/70 hover:text-white px-2'"
-                                 class="py-5 sm:py-6 flex items-center justify-between gap-4 transition-all duration-200 cursor-pointer group">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest mb-1"
-                                         :class="activeProjectIdx === idx ? 'text-[#DBEAFE]' : 'text-slate-400'">
-                                        <span class="tabular-nums font-bold" x-text="project.index"></span>
-                                        <span>/</span>
-                                        <span class="truncate" x-text="project.repo"></span>
+                            <div>
+                                <div @mouseenter="if (window.innerWidth >= 1024) switchProject(idx)"
+                                     @click="selectProject(idx, project)"
+                                     :class="activeProjectIdx === idx
+                                        ? 'bg-[#2563EB] text-white px-4 sm:px-5 lg:-mx-2 rounded-xl border-transparent'
+                                        : 'text-white/70 hover:text-white px-2'"
+                                     class="py-5 sm:py-6 flex items-center justify-between gap-4 transition-all duration-200 cursor-pointer group">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest mb-1"
+                                             :class="activeProjectIdx === idx ? 'text-[#DBEAFE]' : 'text-slate-400'">
+                                            <span class="tabular-nums font-bold" x-text="project.index"></span>
+                                            <span>/</span>
+                                            <span class="truncate" x-text="project.repo"></span>
+                                        </div>
+                                        <h3 class="font-display uppercase text-3xl sm:text-5xl lg:text-6xl leading-[0.9] tracking-wide"
+                                            x-text="project.displayTitle"></h3>
                                     </div>
-                                    <h3 class="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.9] tracking-wide"
-                                        x-text="project.displayTitle"></h3>
+                                    <span class="w-11 h-11 rounded-full border flex items-center justify-center font-mono text-sm shrink-0 transition"
+                                          :class="activeProjectIdx === idx
+                                            ? 'border-white bg-white text-[#0B0F19]'
+                                            : 'border-white/25 text-white/60 -rotate-45 group-hover:rotate-0'">
+                                        &nearr;
+                                    </span>
                                 </div>
-                                <span class="w-11 h-11 rounded-full border flex items-center justify-center font-mono text-sm shrink-0 transition"
-                                      :class="activeProjectIdx === idx
-                                        ? 'border-white bg-white text-[#0B0F19]'
-                                        : 'border-white/25 text-white/60 -rotate-45 group-hover:rotate-0'">
-                                    &nearr;
-                                </span>
+
+                                <!-- Touch-Friendly Inline Preview Card on Mobile/Tablet (< lg) -->
+                                <div x-show="activeProjectIdx === idx"
+                                     x-transition.opacity.duration.150ms
+                                     class="lg:hidden mt-3 mb-5 rounded-2xl border-2 border-[#2563EB] bg-[#F6F7F9] text-[#0B0F19] p-5 space-y-4">
+                                    <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase">
+                                        <span class="font-bold text-[#2563EB]" x-text="project.category"></span>
+                                        <span class="tabular-nums text-[#0B0F19]/60" x-text="project.year"></span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display uppercase text-2xl text-[#0B0F19]" x-text="project.title"></h4>
+                                        <p x-show="project.role"
+                                           class="mt-1 font-mono text-[11px] font-semibold text-[#2563EB]"
+                                           x-text="'Role: ' + project.role"></p>
+                                        <p class="mt-1.5 text-sm text-[#0B0F19]/80 leading-relaxed" x-text="project.tagline"></p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <template x-for="tech in project.stack" :key="'mob-' + project.slug + '-' + tech">
+                                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#0B0F19] text-[#F6F7F9]" x-text="tech"></span>
+                                        </template>
+                                    </div>
+                                    <div class="pt-3 border-t border-[#0B0F19]/15 flex flex-wrap items-center gap-2.5">
+                                        <button type="button"
+                                                @click.stop="openDrawer(project)"
+                                                class="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#0B0F19] text-white font-mono text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                                            View case &nearr;
+                                        </button>
+                                        <a :href="repo(project.repo)"
+                                           @click.stop
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] text-[#0B0F19] font-mono text-xs font-bold uppercase tracking-wider transition">
+                                            GitHub &nearr;
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </template>
                     </div>
@@ -709,7 +721,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">07 // LABS &amp; EXPERIMENTS</p>
-                        <h2 class="mt-2 font-display uppercase text-[clamp(3.8rem,10vw,8.5rem)] text-[#0B0F19]">PLAYGROUND</h2>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(3.1rem,13vw,8.5rem)] text-[#0B0F19]">PLAYGROUND</h2>
                     </div>
                     <span class="inline-flex items-center px-4 py-1.5 rounded-full border-2 border-[#0B0F19] bg-[#DBEAFE] font-mono text-xs font-bold uppercase text-[#0B0F19] self-start sm:self-auto">
                         5+ builds this year
@@ -758,7 +770,7 @@
                 <div class="py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // COLLABORATION &amp; CODE REVIEWS</p>
-                        <h2 class="mt-2 font-display uppercase text-5xl sm:text-6xl text-[#0B0F19]">PEER &amp; COLLABORATOR NOTES</h2>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(2.5rem,11vw,3.75rem)] md:text-6xl text-[#0B0F19]">PEER &amp; COLLABORATOR NOTES</h2>
                     </div>
 
                     <div class="flex items-center gap-3.5 py-2">
@@ -807,7 +819,7 @@
                 <div class="lg:col-span-5 space-y-8">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">09 // START A BUILD</p>
-                        <h2 class="mt-2 font-display uppercase text-[clamp(3.6rem,7.2vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
+                        <h2 class="mt-2 font-display uppercase text-[clamp(2.9rem,12vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
                             LET&rsquo;S VIBE<br />SOMETHING<br /><span class="text-[#2563EB]">REAL!</span>
                         </h2>
                     </div>
@@ -880,7 +892,7 @@
                                        x-model="brief.name"
                                        required
                                        placeholder="Alex Morgan"
-                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
+                                       class="w-full min-h-[44px] rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-base md:text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
                             </div>
                             <div>
                                 <label for="brief_email" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-1.5">Work Email</label>
@@ -889,7 +901,7 @@
                                        x-model="brief.email"
                                        required
                                        placeholder="alex@company.com"
-                                       class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
+                                       class="w-full min-h-[44px] rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-2.5 text-base md:text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition" />
                             </div>
                         </div>
 
@@ -900,19 +912,19 @@
                                       x-model="brief.message"
                                       required
                                       placeholder="Tell me about your SaaS MVP, business web app, or Laravel + AI feature..."
-                                      class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-3 text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition"></textarea>
+                                      class="w-full rounded-xl border-2 border-[#0B0F19]/20 focus:border-[#2563EB] bg-[#F6F7F9] focus:bg-white px-4 py-3 text-base md:text-sm text-[#0B0F19] placeholder:text-[#0B0F19]/40 focus:outline-none transition"></textarea>
                         </div>
 
                         <div>
                             <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Estimated Budget</p>
-                            <div class="flex flex-wrap gap-2">
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                                 <template x-for="opt in budgetOptions" :key="opt">
                                     <button type="button"
                                             @click="brief.budget = opt"
                                             :class="brief.budget === opt
                                                 ? 'bg-[#2563EB] text-white border-[#0B0F19]'
                                                 : 'bg-[#F6F7F9] text-[#0B0F19] border-[#0B0F19]/20 hover:border-[#0B0F19]'"
-                                            class="px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
+                                            class="min-h-[44px] md:min-h-0 px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
                                             x-text="opt"></button>
                                 </template>
                             </div>
@@ -920,14 +932,14 @@
 
                         <div>
                             <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0F19]/70 mb-2">Target Timeline</p>
-                            <div class="flex flex-wrap gap-2">
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                                 <template x-for="opt in timelineOptions" :key="opt">
                                     <button type="button"
                                             @click="brief.timeline = opt"
                                             :class="brief.timeline === opt
                                                 ? 'bg-[#0B0F19] text-white border-[#0B0F19]'
                                                 : 'bg-[#F6F7F9] text-[#0B0F19] border-[#0B0F19]/20 hover:border-[#0B0F19]'"
-                                            class="px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
+                                            class="min-h-[44px] md:min-h-0 px-4 py-2 rounded-full border-2 font-mono text-xs font-semibold transition cursor-pointer"
                                             x-text="opt"></button>
                                 </template>
                             </div>
@@ -1050,7 +1062,7 @@
 
         <!-- Edge-to-Edge Giant Condensed Brand Display with Balanced Bottom Padding -->
         <div class="w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16 leading-none select-none overflow-hidden text-center">
-            <p class="font-display uppercase text-[#2563EB] text-[clamp(4.8rem,20vw,20.5rem)] leading-[0.82] tracking-tight">
+            <p class="font-display uppercase text-[#2563EB] text-[clamp(3.6rem,18vw,20.5rem)] leading-[0.82] tracking-tight">
                 RHAAZERM
             </p>
         </div>
