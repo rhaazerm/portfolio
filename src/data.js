@@ -23,11 +23,11 @@ export const profile = {
     instagramUrl: 'https://instagram.com/sirakhaa_',
     locationShort: 'Banjarbaru, South Kalimantan, Indonesia (WITA / UTC+8)',
     locationCaption: 'Banjarbaru, Indonesia — working worldwide',
-    manifestoAuthor: 'Muhammad Rakha (Rhaazerm), Vibe Coder',
+    manifestoAuthor: 'Rakha Azhar, Vibe Coder',
     availability: 'Available for Freelance & MVP Builds',
     portraitImage: './images/profile.png',
     heroIntro:
-        "I'm Muhammad Rakha Azhar Ramadhani (Rhaazerm) — a Software Engineering student at SMK Telkom Banjarbaru building fast, production-ready Laravel & AI web applications for founders and businesses.",
+        "I'm Muhammad Rakha Azhar Ramadhani (Rakha) — a Software Engineering student at SMK Telkom Banjarbaru building fast, production-ready Laravel & AI web applications for founders and businesses.",
     studioStatement:
         "I'm Muhammad Rakha — a Laravel & AI developer helping founders and businesses turn rough ideas into fast, thoughtful software.",
     summary:
