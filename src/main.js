@@ -531,12 +531,14 @@ function initScrollChoreography(alpineComponent) {
 
         // ---------------------------------------------------------------
         // SECTION 4: FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + METRICS
+        // Extended scroll distance (+=230%) with +0.45s rhythmic breathing pause
+        // after portrait & bio settle before bottom 4-metrics cascade in
         // ---------------------------------------------------------------
         const diamondTl = gsap.timeline({
             scrollTrigger: {
                 trigger: '#about-stage',
                 start: 'top top',
-                end: '+=210%',
+                end: '+=230%',
                 pin: true,
                 scrub: 1,
                 anticipatePin: 1,
@@ -576,14 +578,16 @@ function initScrollChoreography(alpineComponent) {
             .to('.diamond-fullbleed-label', { opacity: 0, y: -24, duration: 0.16, ease: 'power1.in' }, 0.04)
             .fromTo('.bio-flank-left', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.38)
             .fromTo('.bio-flank-right', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.42)
-            .fromTo('.unified-metrics-row', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: 'power2.out' }, 0.5)
+            // +0.45s breathing pause (0.66 -> 1.11) to admire portrait & flanking bio before metrics enter
+            .to({}, { duration: 0.45 }, 0.66)
+            .fromTo('.unified-metrics-row', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, 1.11)
             .fromTo(
                 '.unified-metrics-row .metric-item',
                 { y: 36, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.22, stagger: 0.12, ease: 'power3.out' },
-                0.52
+                { y: 0, opacity: 1, duration: 0.24, stagger: 0.12, ease: 'power3.out' },
+                1.13
             )
-            .to({}, { duration: 0.18 });
+            .to({}, { duration: 0.22 });
 
         // ---------------------------------------------------------------
         // SECTION 5: STAGGERED DUAL-IMAGE ENTRANCE + STEPPED IMAGE SWITCHER
@@ -837,26 +841,209 @@ function initScrollChoreography(alpineComponent) {
         );
     });
 
-    // Scroll-triggered fade/slide reveal on BEYOND THE CODE. eyebrow & headline (Desktop + Mobile)
-    const workHeadlines = gsap.utils.toArray('#work .work-headline-reveal');
-    if (workHeadlines.length) {
-        gsap.fromTo(
-            workHeadlines,
-            { opacity: 0.12, y: 24 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.65,
-                stagger: 0.08,
-                ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: '#work',
-                    start: 'top 80%',
-                    once: true,
-                },
+    // =======================================================================
+    // CONSISTENT, LIGHTWEIGHT SECTION REVEALS (DESKTOP & MOBILE SAFE)
+    // =======================================================================
+    mm.add(
+        {
+            isDesktop: '(min-width: 768px)',
+            isMobile: '(max-width: 767px)',
+        },
+        (context) => {
+            const { isDesktop } = context.conditions;
+            const slideOffset = isDesktop ? 24 : 14;
+
+            // Section 6 (Capabilities): BEYOND THE CODE. eyebrow + headline
+            const workHeadlines = gsap.utils.toArray('#work .work-headline-reveal');
+            if (workHeadlines.length) {
+                gsap.fromTo(
+                    workHeadlines,
+                    { opacity: 0.12, y: 24 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.65,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#work',
+                            start: 'top 80%',
+                            once: true,
+                        },
+                    }
+                );
             }
-        );
-    }
+
+            // Section 6 (Capabilities): 3 Pillar cards staggered rise
+            const workPillars = gsap.utils.toArray('#work .work-pillar-card');
+            if (workPillars.length) {
+                gsap.fromTo(
+                    workPillars,
+                    { y: 28, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        stagger: 0.12,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#work .work-pillars-grid',
+                            start: 'top 82%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 6 (Capabilities): Accordion items left-to-right slide-in
+            const workAccItems = gsap.utils.toArray('#work .work-acc-item');
+            if (workAccItems.length) {
+                gsap.fromTo(
+                    workAccItems,
+                    { x: -slideOffset, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 0.48,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#work .work-accordion-list',
+                            start: 'top 84%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 8 (Featured Works): Header + left active preview card lift
+            const projectIntroEls = gsap.utils.toArray('#projects .projects-header-reveal, #projects .projects-preview-reveal');
+            if (projectIntroEls.length) {
+                gsap.fromTo(
+                    projectIntroEls,
+                    { y: 24, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        stagger: 0.1,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#projects',
+                            start: 'top 80%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 8 (Featured Works): 5 Project rows cascading slide-in
+            const projectRows = gsap.utils.toArray('#projects .projects-row-reveal');
+            if (projectRows.length) {
+                gsap.fromTo(
+                    projectRows,
+                    { x: slideOffset, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 0.5,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#projects .projects-list-wrap',
+                            start: 'top 82%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 9 (Playground Bento Grid): 5 Bento cards scale + upward pop
+            const bentoCards = gsap.utils.toArray('#playground .playground-bento-card');
+            if (bentoCards.length) {
+                gsap.fromTo(
+                    bentoCards,
+                    { scale: 0.96, y: 24, opacity: 0 },
+                    {
+                        scale: 1,
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.52,
+                        stagger: 0.09,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: '#playground .playground-bento-grid',
+                            start: 'top 82%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 10 (Peer & Collaborator Notes): Main card upward lift
+            const peerNoteCard = document.querySelector('#peer-notes .peer-note-card');
+            if (peerNoteCard) {
+                gsap.fromTo(
+                    peerNoteCard,
+                    { y: 24, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        scrollTrigger: {
+                            trigger: peerNoteCard,
+                            start: 'top 84%',
+                            once: true,
+                        },
+                    }
+                );
+            }
+
+            // Section 10 (Peer & Collaborator Notes): Subtle opposite horizontal drift on PEER [Logo] NOTES watermark
+            const watermarkLeft = document.querySelector('#peer-notes .peer-watermark-left');
+            const watermarkRight = document.querySelector('#peer-notes .peer-watermark-right');
+            const watermarkDrift = isDesktop ? 22 : 10;
+
+            if (watermarkLeft && watermarkRight) {
+                gsap.fromTo(
+                    watermarkLeft,
+                    { x: -watermarkDrift },
+                    {
+                        x: watermarkDrift * 0.5,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#peer-notes .peer-watermark',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 1,
+                        },
+                    }
+                );
+                gsap.fromTo(
+                    watermarkRight,
+                    { x: watermarkDrift },
+                    {
+                        x: -watermarkDrift * 0.5,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#peer-notes .peer-watermark',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 1,
+                        },
+                    }
+                );
+            }
+        }
+    );
 
     // Subtle rotation on Contact flower
     const contactFlower = document.querySelector('.contact-flower-spin');
