@@ -576,8 +576,14 @@ function initScrollChoreography(alpineComponent) {
             .to('.diamond-fullbleed-label', { opacity: 0, y: -24, duration: 0.16, ease: 'power1.in' }, 0.04)
             .fromTo('.bio-flank-left', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.38)
             .fromTo('.bio-flank-right', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.42)
-            .fromTo('.unified-metrics-row', { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out' }, 0.52)
-            .to({}, { duration: 0.22 });
+            .fromTo('.unified-metrics-row', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: 'power2.out' }, 0.5)
+            .fromTo(
+                '.unified-metrics-row .metric-item',
+                { y: 36, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.22, stagger: 0.12, ease: 'power3.out' },
+                0.52
+            )
+            .to({}, { duration: 0.18 });
 
         // ---------------------------------------------------------------
         // SECTION 5: STAGGERED DUAL-IMAGE ENTRANCE + STEPPED IMAGE SWITCHER
@@ -749,15 +755,17 @@ function initScrollChoreography(alpineComponent) {
                 scrollTrigger: { trigger: '#about-stage', start: 'top 75%', once: true },
             }
         );
+        gsap.set('.unified-metrics-row', { opacity: 1, y: 0 });
         gsap.fromTo(
-            '.unified-metrics-row',
-            { y: 24, opacity: 0 },
+            '.unified-metrics-row .metric-item',
+            { y: 36, opacity: 0 },
             {
                 y: 0,
                 opacity: 1,
-                duration: 0.5,
-                ease: 'power2.out',
-                scrollTrigger: { trigger: '.unified-metrics-row', start: 'top 88%', once: true },
+                duration: 0.48,
+                stagger: 0.12,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: '.unified-metrics-row', start: 'top 82%', once: true },
             }
         );
 
@@ -828,6 +836,27 @@ function initScrollChoreography(alpineComponent) {
             0.06
         );
     });
+
+    // Scroll-triggered fade/slide reveal on BEYOND THE CODE. eyebrow & headline (Desktop + Mobile)
+    const workHeadlines = gsap.utils.toArray('#work .work-headline-reveal');
+    if (workHeadlines.length) {
+        gsap.fromTo(
+            workHeadlines,
+            { opacity: 0.12, y: 24 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '#work',
+                    start: 'top 80%',
+                    once: true,
+                },
+            }
+        );
+    }
 
     // Subtle rotation on Contact flower
     const contactFlower = document.querySelector('.contact-flower-spin');

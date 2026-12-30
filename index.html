@@ -156,8 +156,8 @@
             </div>
 
             <!-- Bottom-Right Intro Copy & CTA -->
-            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-xs lg:max-w-sm">
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed" x-text="profile.heroIntro"></p>
+            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed text-pretty max-w-md" x-text="profile.heroIntro"></p>
                 <div class="flex flex-wrap items-center gap-3">
                     <a href="#contact"
                        class="min-h-[44px] md:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
@@ -273,7 +273,7 @@
                 <!-- Unified Bottom 4-Column Bold Electric Cobalt Metrics Row -->
                 <div class="unified-metrics-row opacity-0 relative z-30 rounded-2xl border-2 border-[#0B0F19] overflow-hidden brutal-shadow-sm bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#0B0F19]/20">
                     <template x-for="metric in metrics" :key="metric.label">
-                        <div class="px-4 py-4 sm:px-6 sm:py-5 flex flex-col justify-between gap-1 bg-white hover:bg-[#DBEAFE]/50 transition">
+                        <div class="metric-item px-4 py-4 sm:px-6 sm:py-5 flex flex-col justify-between gap-1 bg-white hover:bg-[#DBEAFE]/50 transition">
                             <p class="font-display uppercase text-3xl sm:text-5xl text-[#2563EB] tabular-nums leading-none"
                                x-text="metric.value"></p>
                             <div class="pt-1">
@@ -401,8 +401,8 @@
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-14">
                 <div class="space-y-8">
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
-                        <h2 class="mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
+                        <p class="work-headline-reveal font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
+                        <h2 class="work-headline-reveal mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
                             BEYOND THE CODE<span class="text-[#2563EB]">.</span>
                         </h2>
                     </div>

@@ -27,7 +27,7 @@ export const profile = {
     availability: 'Available for Freelance & MVP Builds',
     portraitImage: './images/profile.png',
     heroIntro:
-        "I'm Muhammad Rakha Azhar Ramadhani (Rakha) — a Software Engineering student at SMK Telkom Banjarbaru building fast, production-ready Laravel & AI web applications for founders and businesses.",
+        "I'm Muhammad Rakha Azhar Ramadhani (Rakha) — a Software Engineering student at SMK Telkom Banjarbaru building fast, reliable Laravel & AI web applications for founders and businesses.",
     studioStatement:
         "I'm Muhammad Rakha — a Laravel & AI developer helping founders and businesses turn rough ideas into fast, thoughtful software.",
     summary:
@@ -35,12 +35,12 @@ export const profile = {
     bioLeft: {
         eyebrow: 'Who I am',
         title: 'PROMPT FIRST',
-        body: 'Every build starts with structured AI prompting, clean relational MySQL schema design, strict JSON output contracts, and explicit edge cases—before a single view exists. Architecture comes first; repetitive boilerplate gets delegated.',
+        body: 'Rakha is a full-stack Laravel & AI developer who starts every build with clear system specs, relational MySQL schemas, and structured AI prompts — mapping out edge cases before a single view exists.',
     },
     bioRight: {
         eyebrow: 'How I work',
         title: 'SHIP DAILY',
-        body: 'I pair fast AI drafting with hands-on debugging, PHP/JS code auditing, atomic DB::transaction() integrity, and automated PHPUnit feature tests so every freelance MVP ships reliably and cleanly.',
+        body: 'AI agents accelerate the boilerplate; I review, debug, and refine every line. Clients get clean, responsive interfaces, tested API integrations, and deployable builds shipped continuously.',
     },
     cv: {
         education: {
@@ -192,18 +192,18 @@ export const splitBillboardImages = {
 export const capabilityPillars = [
     {
         num: '01',
-        title: 'Agent pair-coding',
-        detail: 'Structured system prompts, strict Form Requests, and fast agentic iteration under senior architectural review.',
+        title: 'Full-Stack Laravel & MySQL',
+        detail: 'Clean MVC architecture, role-based authentication, Sanctum REST APIs, and normalized relational databases built for real business workflows.',
     },
     {
         num: '02',
-        title: 'Design taste',
-        detail: 'Editorial Swiss clarity and Stripe/Linear discipline—zero bloated dashboards or generic template clutter.',
+        title: 'Practical AI Integration',
+        detail: 'Connecting Google Gemini APIs for multimodal receipt vision, RAG document chatbots, and background queue workers without UI lag.',
     },
     {
         num: '03',
-        title: 'Live from day one',
-        detail: 'Real MySQL schemas, seeded demo states, and deployable builds shipped continuously instead of static slide decks.',
+        title: 'Clean Frontend & UI Craft',
+        detail: 'Responsive, accessible interfaces using Tailwind CSS, Alpine.js, and vanilla JS with fast load times across desktop and mobile.',
     },
 ];
 
