@@ -1010,8 +1010,7 @@ function initScrollChoreography(alpineComponent) {
         (context) => {
             const { isDesktop } = context.conditions;
             const slideOffset = isDesktop ? 24 : 14;
-            const footerOffsetX = isDesktop ? -28 : -16;
-            const bidirectionalTrigger = (triggerEl, start = 'top 85%', end = 'bottom 15%') => ({
+            const bidirectionalTrigger = (triggerEl, start = 'top 80%', end = 'bottom 15%') => ({
                 trigger: triggerEl,
                 start,
                 end,
@@ -1019,7 +1018,7 @@ function initScrollChoreography(alpineComponent) {
                 invalidateOnRefresh: true,
             });
 
-            // Section 6 (Capabilities): Eyebrow + BEYOND THE bidirectional entrance
+            // Section 6 (Capabilities): Eyebrow + BEYOND THE deliberate bidirectional entrance
             const workHeadlines = gsap.utils.toArray('#work .work-headline-reveal');
             if (workHeadlines.length) {
                 gsap.fromTo(
@@ -1028,15 +1027,15 @@ function initScrollChoreography(alpineComponent) {
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 0.6,
-                        stagger: 0.08,
-                        ease: 'power2.out',
+                        duration: 1.25,
+                        stagger: 0.14,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#work'),
                     }
                 );
             }
 
-            // Section 6 (Capabilities): Fast per-letter waterfall drop (C - O - D - E - .) ahead of cards
+            // Section 6 (Capabilities): Smooth legible per-letter waterfall drop (C - O - D - E - .)
             const workCodeChars = gsap.utils.toArray('#work .work-code-char');
             if (workCodeChars.length) {
                 gsap.fromTo(
@@ -1045,10 +1044,10 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.45,
-                        stagger: 0.055,
+                        duration: 0.85,
+                        stagger: 0.09,
                         ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#work', 'top 85%', 'bottom 15%'),
+                        scrollTrigger: bidirectionalTrigger('#work'),
                     }
                 );
             }
@@ -1062,9 +1061,9 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.52,
-                        stagger: 0.12,
-                        ease: 'power2.out',
+                        duration: 1.2,
+                        stagger: 0.15,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#work .work-pillars-grid'),
                     }
                 );
@@ -1079,8 +1078,8 @@ function initScrollChoreography(alpineComponent) {
                     {
                         x: 0,
                         opacity: 1,
-                        duration: 0.46,
-                        stagger: 0.08,
+                        duration: 1.15,
+                        stagger: 0.12,
                         ease: 'power2.out',
                         scrollTrigger: bidirectionalTrigger('#work .work-accordion-list'),
                     }
@@ -1117,9 +1116,9 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.55,
-                        stagger: 0.1,
-                        ease: 'power2.out',
+                        duration: 1.3,
+                        stagger: 0.16,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#projects'),
                     }
                 );
@@ -1134,8 +1133,8 @@ function initScrollChoreography(alpineComponent) {
                     {
                         x: 0,
                         opacity: 1,
-                        duration: 0.48,
-                        stagger: 0.07,
+                        duration: 1.15,
+                        stagger: 0.13,
                         ease: 'power2.out',
                         scrollTrigger: bidirectionalTrigger('#projects .projects-list-wrap'),
                     }
@@ -1151,8 +1150,8 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.5,
-                        ease: 'power2.out',
+                        duration: 1.2,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#playground'),
                     }
                 );
@@ -1167,9 +1166,9 @@ function initScrollChoreography(alpineComponent) {
                         scale: 1,
                         y: 0,
                         opacity: 1,
-                        duration: 0.5,
-                        stagger: 0.08,
-                        ease: 'power2.out',
+                        duration: 1.25,
+                        stagger: 0.14,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#playground .playground-bento-grid'),
                     }
                 );
@@ -1184,9 +1183,9 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.55,
-                        stagger: 0.1,
-                        ease: 'power2.out',
+                        duration: 1.3,
+                        stagger: 0.16,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#peer-notes'),
                     }
                 );
@@ -1236,52 +1235,62 @@ function initScrollChoreography(alpineComponent) {
                     { yPercent: 105 },
                     {
                         yPercent: 0,
-                        duration: 0.75,
-                        stagger: 0.1,
+                        duration: 1.3,
+                        stagger: 0.15,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#contact'),
                     }
                 );
             }
 
-            // Section 11 (Contact): Scroll-linked spinning (0 -> 360deg) & shrinking (1.55 -> 1.0) flower under REAL!
+            // Section 11 (Contact): Two-phase scroll-scrubbed flower under REAL!
+            // 0% -> 100%: Continuous 360° clockwise spin synced with scroll
+            // 0% -> 60%: Hold large overlapping scale (1.35) under REAL!
+            // 60% -> 100%: Late shrink (1.35 -> 0.75, y: 0 -> 12) near top edge of viewport
             const contactFlower = document.querySelector('#contact .contact-flower-spin');
-            const contactFlowerRow = document.querySelector('#contact .contact-flower-row');
             if (contactFlower) {
+                gsap.set(contactFlower, {
+                    scale: 1.35,
+                    rotation: 0,
+                    y: 0,
+                    transformOrigin: '50% 50%',
+                    force3D: false,
+                });
+
                 const contactFlowerTl = gsap.timeline({
                     scrollTrigger: {
                         trigger: '#contact',
-                        start: 'top 92%',
-                        end: 'top 12%',
-                        scrub: 0.8,
+                        start: 'top 75%',
+                        end: 'bottom 15%',
+                        scrub: 1,
                         invalidateOnRefresh: true,
                     },
                 });
-                contactFlowerTl.fromTo(
+
+                // Continuous clockwise rotation across full scroll (0 -> 1.0)
+                contactFlowerTl.to(
                     contactFlower,
-                    { scale: 1.55, rotation: 0, transformOrigin: '50% 50%', force3D: false },
-                    { scale: 1, rotation: 360, ease: 'none', force3D: false },
+                    { rotation: 360, duration: 1, ease: 'none', force3D: false },
                     0
                 );
-                if (contactFlowerRow) {
-                    contactFlowerTl.fromTo(
-                        contactFlowerRow,
-                        { marginTop: isDesktop ? -24 : -16 },
-                        { marginTop: 16, ease: 'none' },
-                        0
-                    );
-                }
+
+                // Late shrink during final 40% (0.6 -> 1.0) while continuing to spin
+                contactFlowerTl.to(
+                    contactFlower,
+                    { scale: 0.75, y: 12, duration: 0.4, ease: 'power2.inOut', force3D: false },
+                    0.6
+                );
             }
 
             const contactLinks = document.querySelector('#contact .contact-links-reveal');
             if (contactLinks) {
                 gsap.fromTo(
                     contactLinks,
-                    { y: 22, opacity: 0 },
+                    { y: 24, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.55,
+                        duration: 1.2,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#contact'),
                     }
@@ -1296,14 +1305,14 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.65,
+                        duration: 1.35,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#contact'),
                     }
                 );
             }
 
-            // Section 12 (Footer): Metadata columns staggered lift + smooth left-to-right wipe on RAKHA AZHAR
+            // Section 12 (Footer): Metadata columns staggered lift + deliberate left-to-right wipe on RAKHA AZHAR
             const footerRevealItems = gsap.utils.toArray('#site-footer .footer-reveal-item');
             if (footerRevealItems.length) {
                 gsap.fromTo(
@@ -1312,10 +1321,10 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.55,
-                        stagger: 0.06,
+                        duration: 1.2,
+                        stagger: 0.12,
                         ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 90%', 'bottom 5%'),
+                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 86%', 'bottom 5%'),
                     }
                 );
             }
@@ -1328,9 +1337,9 @@ function initScrollChoreography(alpineComponent) {
                     {
                         clipPath: 'inset(0 0% 0 0)',
                         x: 0,
-                        duration: 0.9,
+                        duration: 1.45,
                         ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 92%', 'bottom 5%'),
+                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 88%', 'bottom 5%'),
                     }
                 );
             }

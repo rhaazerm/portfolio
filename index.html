@@ -134,8 +134,8 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <!-- Background Giant Display Title (z-10, Lowered so Soft Fade Tucks Directly Behind Flower) -->
-            <div class="hero-brand-top absolute inset-x-0 top-[23%] sm:top-[25%] md:top-[27%] z-10 px-3 md:px-10 text-center pointer-events-none">
+            <!-- Background Giant Display Title (z-10, Subtle Top-Petal Depth Overlap) -->
+            <div class="hero-brand-top absolute inset-x-0 top-[14%] sm:top-[15%] md:top-[16%] z-10 px-3 md:px-10 text-center pointer-events-none">
                 <h1 class="hero-enter-item hero-brand-mask font-display uppercase text-[#2563EB] text-[clamp(3.6rem,15.5vw,15rem)] sm:text-[clamp(4.5rem,15.5vw,15rem)] leading-[0.84] tracking-tight whitespace-nowrap">
                     RAKHA AZHAR
                 </h1>
@@ -178,7 +178,7 @@
             </div>
 
             <!-- Bottom-Right Intro Copy & CTA (z-25 Foreground) -->
-            <div class="hero-bottom-meta absolute top-[35%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
+            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
                 <div class="hero-enter-item flex flex-col items-start md:items-end gap-4">
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed text-pretty max-w-md drop-shadow-[0_1px_8px_rgba(11,15,25,0.75)]" x-text="profile.heroIntro"></p>
                     <div class="flex flex-wrap items-center gap-3">
@@ -863,8 +863,8 @@
                         </h2>
                     </div>
 
-                    <div class="contact-flower-row relative z-10 -mt-4 md:-mt-6 flex items-center gap-6">
-                        <svg class="contact-flower-spin w-20 h-20 shrink-0 overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+                    <div class="contact-flower-row relative z-10 -mt-6 md:-mt-10 flex items-center gap-6">
+                        <svg class="contact-flower-spin w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 shrink-0 overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
                             <g stroke="#0B0F19" stroke-width="3" fill="#DBEAFE">
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
@@ -880,7 +880,7 @@
                             <circle cx="120" cy="120" r="34" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
                             <circle cx="120" cy="120" r="10" fill="#0B0F19" />
                         </svg>
-                        <div class="space-y-1">
+                        <div class="relative z-20 space-y-1">
                             <p class="font-mono text-xs font-bold uppercase text-[#0B0F19]" x-text="profile.availability"></p>
                             <p class="text-xs text-[#0B0F19]/70" x-text="profile.locationShort"></p>
                         </div>
