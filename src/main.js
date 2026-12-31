@@ -682,14 +682,14 @@ function initScrollChoreography(alpineComponent) {
         }
 
         // ---------------------------------------------------------------
-        // SECTION 4: FULL-VIEWPORT PHOTO -> BALANCED 45° DIAMOND + SPLIT BIO + METRICS
-        // Sized cleanly against viewport width & height so diamond tips never graze flanking copy
+        // SECTION 4: FULL-VIEWPORT PHOTO -> SYMMETRICAL 45° DIAMOND + SPLIT BIO + METRICS
+        // Clean w-64/lg:w-72 sizing with balanced horizontal margin from flanking text
         // ---------------------------------------------------------------
-        const maxDiamondByHeight = Math.round((window.innerHeight - 240) / Math.SQRT2);
-        const maxDiamondByWidth = Math.round((Math.min(window.innerWidth, 1280) - 760) / Math.SQRT2);
-        const preferredDiamond = window.innerWidth >= 1024 ? 296 : 232; // lg: ~18.5-19.5rem max | md: ~14.5-18rem
-        const settledDiamond = Math.max(196, Math.min(preferredDiamond, maxDiamondByHeight, Math.max(210, maxDiamondByWidth)));
-        const settledLiftY = window.innerHeight >= 860 ? -54 : -46;
+        const maxDiamondByHeight = Math.round((window.innerHeight - 250) / Math.SQRT2);
+        const maxDiamondByWidth = Math.round((Math.min(window.innerWidth, 1280) - 820) / Math.SQRT2);
+        const preferredDiamond = window.innerWidth >= 1024 ? 268 : 220; // md: ~14rem-16rem | lg: ~17rem-18rem
+        const settledDiamond = Math.max(192, Math.min(preferredDiamond, maxDiamondByHeight, Math.max(196, maxDiamondByWidth)));
+        const settledLiftY = window.innerHeight >= 860 ? -52 : -44;
 
         const diamondTl = gsap.timeline({
             scrollTrigger: {
@@ -886,8 +886,8 @@ function initScrollChoreography(alpineComponent) {
             );
         }
 
-        // About Stage: Balanced upright centered Diamond Portrait + staggered fade-up bio & metrics (zero pin)
-        const mobileDiamond = window.innerWidth >= 640 ? 220 : 184;
+        // About Stage: Symmetrical upright centered Diamond Portrait + staggered fade-up bio & metrics (zero pin)
+        const mobileDiamond = window.innerWidth >= 640 ? 208 : 176;
         gsap.set('.diamond-portrait-frame', {
             width: `${mobileDiamond}px`,
             height: `${mobileDiamond}px`,
@@ -1036,21 +1036,19 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 6 (Capabilities): Dedicated top-down & left-to-right drop motion on CODE.
-            const workCodeDrop = document.querySelector('#work .work-code-drop');
-            if (workCodeDrop) {
+            // Section 6 (Capabilities): Fast per-letter waterfall drop (C - O - D - E - .) ahead of cards
+            const workCodeChars = gsap.utils.toArray('#work .work-code-char');
+            if (workCodeChars.length) {
                 gsap.fromTo(
-                    workCodeDrop,
-                    { y: -48, x: -32, rotation: -6, opacity: 0 },
+                    workCodeChars,
+                    { y: -44, opacity: 0 },
                     {
                         y: 0,
-                        x: 0,
-                        rotation: 0,
                         opacity: 1,
-                        duration: 0.72,
-                        delay: 0.1,
-                        ease: 'back.out(1.4)',
-                        scrollTrigger: bidirectionalTrigger('#work'),
+                        duration: 0.45,
+                        stagger: 0.055,
+                        ease: 'power3.out',
+                        scrollTrigger: bidirectionalTrigger('#work', 'top 85%', 'bottom 15%'),
                     }
                 );
             }
@@ -1230,17 +1228,61 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 11 (Contact): Left headline + flower slide-in & right TELL ME ABOUT IT card lift (bidirectional)
-            const contactLeft = document.querySelector('#contact .contact-left-reveal');
-            if (contactLeft) {
+            // Section 11 (Contact): Masked bottom-up title lines (LET'S VIBE / SOMETHING / REAL!)
+            const contactTitleLines = gsap.utils.toArray('#contact .contact-title-line');
+            if (contactTitleLines.length) {
                 gsap.fromTo(
-                    contactLeft,
-                    { x: -slideOffset, opacity: 0 },
+                    contactTitleLines,
+                    { yPercent: 105 },
                     {
-                        x: 0,
+                        yPercent: 0,
+                        duration: 0.75,
+                        stagger: 0.1,
+                        ease: 'power3.out',
+                        scrollTrigger: bidirectionalTrigger('#contact'),
+                    }
+                );
+            }
+
+            // Section 11 (Contact): Scroll-linked spinning (0 -> 360deg) & shrinking (1.55 -> 1.0) flower under REAL!
+            const contactFlower = document.querySelector('#contact .contact-flower-spin');
+            const contactFlowerRow = document.querySelector('#contact .contact-flower-row');
+            if (contactFlower) {
+                const contactFlowerTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#contact',
+                        start: 'top 92%',
+                        end: 'top 12%',
+                        scrub: 0.8,
+                        invalidateOnRefresh: true,
+                    },
+                });
+                contactFlowerTl.fromTo(
+                    contactFlower,
+                    { scale: 1.55, rotation: 0, transformOrigin: '50% 50%', force3D: false },
+                    { scale: 1, rotation: 360, ease: 'none', force3D: false },
+                    0
+                );
+                if (contactFlowerRow) {
+                    contactFlowerTl.fromTo(
+                        contactFlowerRow,
+                        { marginTop: isDesktop ? -24 : -16 },
+                        { marginTop: 16, ease: 'none' },
+                        0
+                    );
+                }
+            }
+
+            const contactLinks = document.querySelector('#contact .contact-links-reveal');
+            if (contactLinks) {
+                gsap.fromTo(
+                    contactLinks,
+                    { y: 22, opacity: 0 },
+                    {
+                        y: 0,
                         opacity: 1,
                         duration: 0.55,
-                        ease: 'power2.out',
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#contact'),
                     }
                 );
@@ -1254,47 +1296,46 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.58,
-                        ease: 'power2.out',
+                        duration: 0.65,
+                        ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#contact'),
                     }
                 );
             }
 
-            // Section 12 (Footer): Metadata columns + giant RAKHA AZHAR bottom-up + left-to-right staggered reveal (bidirectional)
+            // Section 12 (Footer): Metadata columns staggered lift + smooth left-to-right wipe on RAKHA AZHAR
             const footerRevealItems = gsap.utils.toArray('#site-footer .footer-reveal-item');
             if (footerRevealItems.length) {
                 gsap.fromTo(
                     footerRevealItems,
-                    { y: 40, x: footerOffsetX, opacity: 0 },
+                    { y: 28, opacity: 0 },
                     {
                         y: 0,
-                        x: 0,
                         opacity: 1,
-                        duration: 0.58,
+                        duration: 0.55,
                         stagger: 0.06,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#site-footer', 'top 90%', 'bottom 5%'),
                     }
                 );
             }
+
+            const footerBrandWipe = document.querySelector('#site-footer .footer-brand-wipe');
+            if (footerBrandWipe) {
+                gsap.fromTo(
+                    footerBrandWipe,
+                    { clipPath: 'inset(0 100% 0 0)', x: isDesktop ? -24 : -14 },
+                    {
+                        clipPath: 'inset(0 0% 0 0)',
+                        x: 0,
+                        duration: 0.9,
+                        ease: 'power3.out',
+                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 92%', 'bottom 5%'),
+                    }
+                );
+            }
         }
     );
-
-    // Subtle rotation on Contact flower
-    const contactFlower = document.querySelector('.contact-flower-spin');
-    if (contactFlower) {
-        gsap.to(contactFlower, {
-            rotation: 180,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '#contact',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-            },
-        });
-    }
 
     // Register unified Scroll-Spy AFTER all pinned timelines so pin-spacer heights are included
     initNavbarScrollSpy();

@@ -134,8 +134,8 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <!-- Background Giant Display Title (z-10, Behind Enlarged Flower with Soft Bottom Fade Mask) -->
-            <div class="hero-brand-top absolute inset-x-0 top-[15%] sm:top-[18%] md:top-[20%] z-10 px-3 md:px-10 text-center pointer-events-none">
+            <!-- Background Giant Display Title (z-10, Lowered so Soft Fade Tucks Directly Behind Flower) -->
+            <div class="hero-brand-top absolute inset-x-0 top-[23%] sm:top-[25%] md:top-[27%] z-10 px-3 md:px-10 text-center pointer-events-none">
                 <h1 class="hero-enter-item hero-brand-mask font-display uppercase text-[#2563EB] text-[clamp(3.6rem,15.5vw,15rem)] sm:text-[clamp(4.5rem,15.5vw,15rem)] leading-[0.84] tracking-tight whitespace-nowrap">
                     RAKHA AZHAR
                 </h1>
@@ -178,7 +178,7 @@
             </div>
 
             <!-- Bottom-Right Intro Copy & CTA (z-25 Foreground) -->
-            <div class="hero-bottom-meta absolute top-[30%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
+            <div class="hero-bottom-meta absolute top-[35%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
                 <div class="hero-enter-item flex flex-col items-start md:items-end gap-4">
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed text-pretty max-w-md drop-shadow-[0_1px_8px_rgba(11,15,25,0.75)]" x-text="profile.heroIntro"></p>
                     <div class="flex flex-wrap items-center gap-3">
@@ -239,7 +239,7 @@
         <section id="about-stage" class="relative min-h-screen md:h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden py-16 md:py-0">
             <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Balanced Centered Diamond in Flow on Mobile -->
             <div class="pointer-events-none relative py-14 sm:py-16 md:py-0 md:absolute md:inset-0 z-20 flex items-center justify-center">
-                <div class="diamond-portrait-frame w-52 h-52 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-[19.5rem] lg:h-[19.5rem] relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
+                <div class="diamond-portrait-frame w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 mx-6 md:mx-10 relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
                     <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#DBEAFE]">
                         <img :src="profile.portraitImage"
                              alt="Muhammad Rakha Azhar Ramadhani (Rhaazerm) portrait"
@@ -254,11 +254,11 @@
                 </div>
             </div>
 
-            <!-- Unified Foreground Layout: Flanking Split Bio + Bottom 4-Metrics Strip inside SAME 100vh on Desktop -->
+            <!-- Unified Foreground Layout: Symmetrical Split Bio + Bottom 4-Metrics Strip inside SAME 100vh on Desktop -->
             <div class="relative z-10 md:h-full max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 md:pt-16 pb-6 sm:pb-8 flex flex-col justify-between gap-8 md:gap-4">
-                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Generous Center Clearance for Diamond | SHIP DAILY (Right) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 lg:gap-24 items-center">
-                    <div class="bio-flank-left opacity-0 lg:col-span-4 space-y-3 self-end lg:self-center">
+                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Symmetrical Center Diamond | SHIP DAILY (Right) -->
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-center">
+                    <div class="bio-flank-left opacity-0 md:col-span-4 space-y-3 self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
                         <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
                             PROMPT <span class="text-[#2563EB]">FIRST</span>
@@ -266,14 +266,14 @@
                         <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-xs lg:max-w-sm" x-text="profile.bioLeft.body"></p>
                     </div>
 
-                    <div class="hidden lg:block lg:col-span-4"></div>
+                    <div class="hidden md:block md:col-span-4"></div>
 
-                    <div class="bio-flank-right opacity-0 lg:col-span-4 space-y-3 lg:text-right self-start lg:self-center">
+                    <div class="bio-flank-right opacity-0 md:col-span-4 space-y-3 md:text-right self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioRight.eyebrow"></p>
                         <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
                             SHIP <span class="text-[#2563EB]">DAILY</span>
                         </h3>
-                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-xs lg:max-w-sm lg:ml-auto" x-text="profile.bioRight.body"></p>
+                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-xs lg:max-w-sm md:ml-auto" x-text="profile.bioRight.body"></p>
                     </div>
                 </div>
 
@@ -411,7 +411,13 @@
                         <p class="work-headline-reveal font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
                             <span class="work-headline-reveal inline-block">BEYOND THE</span>
-                            <span class="work-code-drop inline-block ml-[0.12em]">CODE<span class="text-[#2563EB]">.</span></span>
+                            <span class="inline-flex ml-[0.12em]" aria-label="CODE.">
+                                <span class="work-code-char inline-block">C</span>
+                                <span class="work-code-char inline-block">O</span>
+                                <span class="work-code-char inline-block">D</span>
+                                <span class="work-code-char inline-block">E</span>
+                                <span class="work-code-char inline-block text-[#2563EB]">.</span>
+                            </span>
                         </h2>
                     </div>
 
@@ -847,16 +853,18 @@
         <!-- ================================================================== -->
         <section id="contact" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="contact-left-reveal lg:col-span-5 space-y-8">
-                    <div>
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="relative z-20">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">09 // START A BUILD</p>
-                        <h2 class="mt-2 font-display uppercase text-[clamp(2.9rem,12vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
-                            LET&rsquo;S VIBE<br />SOMETHING<br /><span class="text-[#2563EB]">REAL!</span>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(2.9rem,12vw,6.2rem)] text-[#0B0F19] leading-[0.9]">
+                            <span class="block overflow-hidden pb-0.5"><span class="contact-title-line block">LET&rsquo;S VIBE</span></span>
+                            <span class="block overflow-hidden pb-0.5"><span class="contact-title-line block">SOMETHING</span></span>
+                            <span class="block overflow-hidden pb-0.5"><span class="contact-title-line block text-[#2563EB]">REAL!</span></span>
                         </h2>
                     </div>
 
-                    <div class="flex items-center gap-5">
-                        <svg class="contact-flower-spin w-20 h-20 shrink-0" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                    <div class="contact-flower-row relative z-10 -mt-4 md:-mt-6 flex items-center gap-6">
+                        <svg class="contact-flower-spin w-20 h-20 shrink-0 overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
                             <g stroke="#0B0F19" stroke-width="3" fill="#DBEAFE">
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
@@ -878,7 +886,7 @@
                         </div>
                     </div>
 
-                    <div class="space-y-3 pt-2">
+                    <div class="contact-links-reveal relative z-20 space-y-3 pt-2">
                         <button type="button"
                                 @click="copyEmail()"
                                 class="w-full sm:w-auto inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] font-mono text-xs sm:text-sm font-semibold text-[#0B0F19] transition cursor-pointer">
@@ -1091,11 +1099,10 @@
             </div>
         </div>
 
-        <!-- Edge-to-Edge Giant Condensed Brand Display with Balanced Bottom Padding -->
+        <!-- Edge-to-Edge Giant Condensed Brand Display with Smooth Left-to-Right Wipe Reveal -->
         <div class="w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16 leading-none select-none overflow-hidden text-center">
-            <p class="font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.82] tracking-tight whitespace-nowrap flex items-center justify-center gap-[0.14em]">
-                <span class="footer-reveal-item inline-block">RAKHA</span>
-                <span class="footer-reveal-item inline-block">AZHAR</span>
+            <p class="footer-brand-wipe font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.82] tracking-tight whitespace-nowrap inline-block">
+                RAKHA AZHAR
             </p>
         </div>
 
