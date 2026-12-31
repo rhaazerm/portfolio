@@ -32,12 +32,15 @@ if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
 
-const SCROLL_STORAGE_KEY = 'portfolio_scroll_y';
-const HARD_RELOAD_KEY = 'portfolio_hard_reload';
+const SCROLL_STORAGE_KEY = 'rhaazerm_scroll_y';
+const HARD_RELOAD_KEY = 'rhaazerm_hard_reload';
+let isPreloaderActive = true;
 
-// Detect keyboard-initiated hard reload (Ctrl+Shift+R / Cmd+Shift+R)
+// Detect keyboard-initiated hard reload (Ctrl+Shift+R / Cmd+Shift+R / Ctrl+F5)
 window.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'r') {
+    const isShiftR = (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'r';
+    const isCtrlF5 = event.ctrlKey && event.key === 'F5';
+    if (isShiftR || isCtrlF5) {
         try {
             sessionStorage.setItem(HARD_RELOAD_KEY, '1');
             sessionStorage.removeItem(SCROLL_STORAGE_KEY);
@@ -65,7 +68,8 @@ function getNavigationLoadDecision() {
         savedScrollY = Number.parseInt(sessionStorage.getItem(SCROLL_STORAGE_KEY) || '0', 10) || 0;
     } catch (_) {}
 
-    const shouldRestoreScroll = navType === 'reload' && !hardReloadFlag && savedScrollY > 20;
+    // Restore after full preloader ONLY on normal reload with saved scroll > 50px
+    const shouldRestoreScroll = navType === 'reload' && !hardReloadFlag && savedScrollY > 50;
     if (!shouldRestoreScroll) {
         try {
             sessionStorage.removeItem(SCROLL_STORAGE_KEY);
@@ -80,17 +84,18 @@ function getNavigationLoadDecision() {
 
 let scrollSaveTimer = null;
 function persistScrollPosition(y) {
+    if (isPreloaderActive) return;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => {
         try {
             sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(y))));
         } catch (_) {}
-    }, 120);
+    }, 100);
 }
 
 window.addEventListener('pagehide', () => {
     try {
-        if (sessionStorage.getItem(HARD_RELOAD_KEY) === '1') return;
+        if (isPreloaderActive || sessionStorage.getItem(HARD_RELOAD_KEY) === '1') return;
         const currentY = lenisInstance ? lenisInstance.scroll : window.scrollY;
         sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(currentY))));
     } catch (_) {}
@@ -203,46 +208,52 @@ function playHeroEntranceAnimation() {
 
 function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) {
     const preloaderEl = document.getElementById('preloader');
-    if (!preloaderEl) return;
+    if (!preloaderEl) {
+        isPreloaderActive = false;
+        return;
+    }
+
+    const restoreSavedScroll = () => {
+        if (!loadDecision?.shouldRestoreScroll) return;
+        refreshScrollLayout();
+        if (lenisInstance) {
+            lenisInstance.scrollTo(loadDecision.savedScrollY, { immediate: true, force: true });
+        } else {
+            window.scrollTo(0, loadDecision.savedScrollY);
+        }
+        ScrollTrigger.update();
+    };
 
     const unlockScroll = () => {
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
         if (lenisInstance) lenisInstance.start();
         refreshScrollLayout();
+        isPreloaderActive = false;
     };
-
-    // Normal reload with saved scroll position: skip preloader & restore seamlessly
-    if (loadDecision?.shouldRestoreScroll) {
-        preloaderEl.style.display = 'none';
-        unlockScroll();
-        requestAnimationFrame(() => {
-            refreshScrollLayout();
-            if (lenisInstance) {
-                lenisInstance.scrollTo(loadDecision.savedScrollY, { immediate: true, force: true });
-            } else {
-                window.scrollTo(0, loadDecision.savedScrollY);
-            }
-            ScrollTrigger.update();
-        });
-        return;
-    }
 
     if (prefersReducedMotion) {
         preloaderEl.style.display = 'none';
-        window.scrollTo(0, 0);
         unlockScroll();
+        if (loadDecision?.shouldRestoreScroll) {
+            restoreSavedScroll();
+        } else {
+            window.scrollTo(0, 0);
+        }
         return;
     }
 
-    // Fresh visit or hard refresh: reset to top, lock scroll, hide hero foreground until curtain clears
+    // ALWAYS play the complete 6-frame split-text preloader from scrollY = 0 on every load & refresh
+    isPreloaderActive = true;
     window.scrollTo(0, 0);
     document.documentElement.classList.add('overflow-hidden');
     document.body.classList.add('overflow-hidden');
     if (lenisInstance) lenisInstance.stop();
 
-    gsap.set('#hero .hero-enter-item', { opacity: 0, y: 32 });
-    gsap.set('#hero .hero-enter-flower', { opacity: 0, y: 32, scale: 0.86, force3D: false });
+    if (!loadDecision?.shouldRestoreScroll) {
+        gsap.set('#hero .hero-enter-item', { opacity: 0, y: 32 });
+        gsap.set('#hero .hero-enter-flower', { opacity: 0, y: 32, scale: 0.86, force3D: false });
+    }
 
     const vw = window.innerWidth;
     const isDesktop = vw >= 768;
@@ -377,10 +388,18 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) 
             },
             expandStart + (isDesktop ? 0.44 : 0.22)
         )
-        // Fire crisp staggered Hero foreground entrance right as preloader curtain clears
+        // Right as the final frame expands into the page: restore saved scroll on Normal Refresh,
+        // or keep cleanly at Hero (0) and fire staggered entrance on Hard Refresh / fresh visit
         .call(
             () => {
-                playHeroEntranceAnimation();
+                if (loadDecision?.shouldRestoreScroll) {
+                    document.documentElement.classList.remove('overflow-hidden');
+                    document.body.classList.remove('overflow-hidden');
+                    if (lenisInstance) lenisInstance.start();
+                    restoreSavedScroll();
+                } else {
+                    playHeroEntranceAnimation();
+                }
             },
             null,
             expandStart + (isDesktop ? 0.42 : 0.2)
@@ -691,6 +710,10 @@ function initScrollChoreography(alpineComponent) {
         const settledDiamond = Math.max(192, Math.min(preferredDiamond, maxDiamondByHeight, Math.max(196, maxDiamondByWidth)));
         const settledLiftY = window.innerHeight >= 860 ? -52 : -44;
 
+        let desktopMetricsRevealed = false;
+        gsap.set('.unified-metrics-row', { opacity: 0, y: 18 });
+        gsap.set('.unified-metrics-row .metric-item', { opacity: 0, y: 30 });
+
         const diamondTl = gsap.timeline({
             scrollTrigger: {
                 trigger: '#about-stage',
@@ -700,6 +723,48 @@ function initScrollChoreography(alpineComponent) {
                 scrub: 1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                    // Decoupled silky-smooth entrance once diamond portrait & bio settle
+                    if (self.progress >= 0.56 && !desktopMetricsRevealed) {
+                        desktopMetricsRevealed = true;
+                        gsap.to('.unified-metrics-row', {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.55,
+                            ease: 'power3.out',
+                            overwrite: 'auto',
+                        });
+                        gsap.fromTo(
+                            '.unified-metrics-row .metric-item',
+                            { y: 30, opacity: 0 },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.95,
+                                stagger: 0.14,
+                                ease: 'power3.out',
+                                overwrite: 'auto',
+                            }
+                        );
+                    } else if (self.progress < 0.44 && desktopMetricsRevealed) {
+                        desktopMetricsRevealed = false;
+                        gsap.to('.unified-metrics-row .metric-item', {
+                            y: 24,
+                            opacity: 0,
+                            duration: 0.4,
+                            stagger: 0.04,
+                            ease: 'power2.in',
+                            overwrite: 'auto',
+                        });
+                        gsap.to('.unified-metrics-row', {
+                            opacity: 0,
+                            y: 14,
+                            duration: 0.35,
+                            ease: 'power2.in',
+                            overwrite: 'auto',
+                        });
+                    }
+                },
             },
         });
 
@@ -735,16 +800,8 @@ function initScrollChoreography(alpineComponent) {
             .to('.diamond-fullbleed-label', { opacity: 0, y: -24, duration: 0.16, ease: 'power1.in' }, 0.04)
             .fromTo('.bio-flank-left', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.38)
             .fromTo('.bio-flank-right', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.42)
-            // +0.45s breathing pause (0.66 -> 1.11) to admire portrait & flanking bio before metrics enter
-            .to({}, { duration: 0.45 }, 0.66)
-            .fromTo('.unified-metrics-row', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, 1.11)
-            .fromTo(
-                '.unified-metrics-row .metric-item',
-                { y: 36, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.24, stagger: 0.12, ease: 'power3.out' },
-                1.13
-            )
-            .to({}, { duration: 0.22 });
+            // Breathing pause & reading dwell while decoupled metrics glide in smoothly
+            .to({}, { duration: 0.72 }, 0.66);
 
         // ---------------------------------------------------------------
         // SECTION 5: STAGGERED DUAL-IMAGE ENTRANCE + STEPPED IMAGE SWITCHER
@@ -920,13 +977,14 @@ function initScrollChoreography(alpineComponent) {
         gsap.set('.unified-metrics-row', { opacity: 1, y: 0 });
         gsap.fromTo(
             '.unified-metrics-row .metric-item',
-            { y: 36, opacity: 0 },
+            { y: 30, opacity: 0 },
             {
                 y: 0,
                 opacity: 1,
-                duration: 0.48,
-                stagger: 0.12,
+                duration: 0.95,
+                stagger: 0.14,
                 ease: 'power3.out',
+                overwrite: 'auto',
                 scrollTrigger: { trigger: '.unified-metrics-row', start: 'top 82%', once: true },
             }
         );
@@ -1243,42 +1301,24 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 11 (Contact): Two-phase scroll-scrubbed flower under REAL!
-            // 0% -> 100%: Continuous 360° clockwise spin synced with scroll
-            // 0% -> 60%: Hold large overlapping scale (1.35) under REAL!
-            // 60% -> 100%: Late shrink (1.35 -> 0.75, y: 0 -> 12) near top edge of viewport
+            // Section 11 (Contact): Compact refined flower with smooth scroll-linked clockwise rotation
             const contactFlower = document.querySelector('#contact .contact-flower-spin');
             if (contactFlower) {
-                gsap.set(contactFlower, {
-                    scale: 1.35,
-                    rotation: 0,
-                    y: 0,
-                    transformOrigin: '50% 50%',
-                    force3D: false,
-                });
-
-                const contactFlowerTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: '#contact',
-                        start: 'top 75%',
-                        end: 'bottom 15%',
-                        scrub: 1,
-                        invalidateOnRefresh: true,
-                    },
-                });
-
-                // Continuous clockwise rotation across full scroll (0 -> 1.0)
-                contactFlowerTl.to(
+                gsap.fromTo(
                     contactFlower,
-                    { rotation: 360, duration: 1, ease: 'none', force3D: false },
-                    0
-                );
-
-                // Late shrink during final 40% (0.6 -> 1.0) while continuing to spin
-                contactFlowerTl.to(
-                    contactFlower,
-                    { scale: 0.75, y: 12, duration: 0.4, ease: 'power2.inOut', force3D: false },
-                    0.6
+                    { rotation: 0, transformOrigin: '50% 50%', force3D: false },
+                    {
+                        rotation: 360,
+                        ease: 'none',
+                        force3D: false,
+                        scrollTrigger: {
+                            trigger: '#contact',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 1,
+                            invalidateOnRefresh: true,
+                        },
+                    }
                 );
             }
 
@@ -1312,7 +1352,7 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 12 (Footer): Metadata columns staggered lift + deliberate left-to-right wipe on RAKHA AZHAR
+            // Section 12 (Footer): Metadata columns staggered lift + flowing left-to-right letter wave on RAKHA AZHAR
             const footerRevealItems = gsap.utils.toArray('#site-footer .footer-reveal-item');
             if (footerRevealItems.length) {
                 gsap.fromTo(
@@ -1321,23 +1361,24 @@ function initScrollChoreography(alpineComponent) {
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 1.2,
-                        stagger: 0.12,
+                        duration: 1.1,
+                        stagger: 0.1,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#site-footer', 'top 86%', 'bottom 5%'),
                     }
                 );
             }
 
-            const footerBrandWipe = document.querySelector('#site-footer .footer-brand-wipe');
-            if (footerBrandWipe) {
+            const footerChars = gsap.utils.toArray('#site-footer .footer-char');
+            if (footerChars.length) {
                 gsap.fromTo(
-                    footerBrandWipe,
-                    { clipPath: 'inset(0 100% 0 0)', x: isDesktop ? -24 : -14 },
+                    footerChars,
+                    { yPercent: 100, opacity: 0 },
                     {
-                        clipPath: 'inset(0 0% 0 0)',
-                        x: 0,
-                        duration: 1.45,
+                        yPercent: 0,
+                        opacity: 1,
+                        duration: 1.1,
+                        stagger: 0.065,
                         ease: 'power3.out',
                         scrollTrigger: bidirectionalTrigger('#site-footer', 'top 88%', 'bottom 5%'),
                     }

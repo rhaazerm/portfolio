@@ -134,38 +134,40 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <!-- Background Giant Display Title (z-10, Subtle Top-Petal Depth Overlap) -->
-            <div class="hero-brand-top absolute inset-x-0 top-[14%] sm:top-[15%] md:top-[16%] z-10 px-3 md:px-10 text-center pointer-events-none">
-                <h1 class="hero-enter-item hero-brand-mask font-display uppercase text-[#2563EB] text-[clamp(3.6rem,15.5vw,15rem)] sm:text-[clamp(4.5rem,15.5vw,15rem)] leading-[0.84] tracking-tight whitespace-nowrap">
-                    RAKHA AZHAR
-                </h1>
-            </div>
+            <!-- Unified Centered Hero Stack: Locks RAKHA AZHAR + Flower Overlap Across Normal Windows & F11 Fullscreen -->
+            <div class="absolute inset-0 z-10 flex flex-col items-center justify-start pt-24 md:justify-center md:pt-10 pointer-events-none px-3 md:px-10">
+                <div class="hero-brand-top relative z-10 text-center">
+                    <h1 class="hero-enter-item hero-brand-mask font-display uppercase text-[#2563EB] text-[clamp(3.6rem,15.5vw,15rem)] sm:text-[clamp(4.5rem,15.5vw,15rem)] leading-[0.84] tracking-tight whitespace-nowrap">
+                        RAKHA AZHAR
+                    </h1>
+                </div>
 
-            <!-- Central Bottom 10-Petal Geometric SVG Flower (z-20, Overlaps Faded Bottom Edge of RAKHA AZHAR) -->
-            <div class="hero-flower-wrap absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-14 lg:bottom-16 z-20 w-64 h-64 sm:w-80 sm:h-80 md:w-[24rem] md:h-[24rem] lg:w-[27rem] lg:h-[27rem] pointer-events-none flex items-center justify-center">
-                <div class="hero-enter-flower w-full h-full flex items-center justify-center">
-                    <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
-                        <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
-                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
-                        </g>
-                        <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
-                        <circle cx="120" cy="120" r="14" fill="#0B0F19" />
-                        <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
-                    </svg>
+                <!-- Central 10-Petal Geometric SVG Flower (Width-Proportional Overlap Directly Beneath RAKHA AZHAR) -->
+                <div class="hero-flower-wrap relative z-20 -mt-8 sm:-mt-10 md:-mt-12 lg:-mt-14 w-60 h-60 sm:w-72 sm:h-72 md:w-[23rem] md:h-[23rem] lg:w-[26rem] lg:h-[26rem] pointer-events-none flex items-center justify-center">
+                    <div class="hero-enter-flower w-full h-full flex items-center justify-center">
+                        <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+                            <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
+                                <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
+                            </g>
+                            <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
+                            <circle cx="120" cy="120" r="14" fill="#0B0F19" />
+                            <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
+                        </svg>
+                    </div>
                 </div>
             </div>
 
             <!-- Bottom-Left Oversized VIBE CODER Headline (z-25 Foreground) -->
-            <div class="hero-bottom-meta absolute bottom-6 left-5 md:bottom-20 md:left-12 z-[25] pointer-events-none">
+            <div class="hero-bottom-meta absolute bottom-6 left-5 md:bottom-16 lg:bottom-20 md:left-12 z-[25] pointer-events-none">
                 <div class="hero-enter-item">
                     <p class="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2 md:mb-2.5">
                         AVAILABLE FOR FREELANCE &amp; MVP BUILDS
@@ -178,7 +180,7 @@
             </div>
 
             <!-- Bottom-Right Intro Copy & CTA (z-25 Foreground) -->
-            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
+            <div class="hero-bottom-meta absolute top-[50%] right-5 left-5 md:top-auto md:left-auto md:bottom-16 lg:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
                 <div class="hero-enter-item flex flex-col items-start md:items-end gap-4">
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed text-pretty max-w-md drop-shadow-[0_1px_8px_rgba(11,15,25,0.75)]" x-text="profile.heroIntro"></p>
                     <div class="flex flex-wrap items-center gap-3">
@@ -853,7 +855,7 @@
         <!-- ================================================================== -->
         <section id="contact" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-5 space-y-6">
+                <div class="lg:col-span-5 space-y-7">
                     <div class="relative z-20">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">09 // START A BUILD</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(2.9rem,12vw,6.2rem)] text-[#0B0F19] leading-[0.9]">
@@ -863,8 +865,8 @@
                         </h2>
                     </div>
 
-                    <div class="contact-flower-row relative z-10 -mt-6 md:-mt-10 flex items-center gap-6">
-                        <svg class="contact-flower-spin w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 shrink-0 overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+                    <div class="flex items-center gap-4">
+                        <svg class="contact-flower-spin w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
                             <g stroke="#0B0F19" stroke-width="3" fill="#DBEAFE">
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
                                 <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
@@ -880,13 +882,13 @@
                             <circle cx="120" cy="120" r="34" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
                             <circle cx="120" cy="120" r="10" fill="#0B0F19" />
                         </svg>
-                        <div class="relative z-20 space-y-1">
+                        <div class="space-y-1">
                             <p class="font-mono text-xs font-bold uppercase text-[#0B0F19]" x-text="profile.availability"></p>
                             <p class="text-xs text-[#0B0F19]/70" x-text="profile.locationShort"></p>
                         </div>
                     </div>
 
-                    <div class="contact-links-reveal relative z-20 space-y-3 pt-2">
+                    <div class="contact-links-reveal relative z-20 space-y-3 pt-1">
                         <button type="button"
                                 @click="copyEmail()"
                                 class="w-full sm:w-auto inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 border-[#0B0F19] bg-white hover:bg-[#DBEAFE] font-mono text-xs sm:text-sm font-semibold text-[#0B0F19] transition cursor-pointer">
@@ -1099,10 +1101,11 @@
             </div>
         </div>
 
-        <!-- Edge-to-Edge Giant Condensed Brand Display with Smooth Left-to-Right Wipe Reveal -->
+        <!-- Edge-to-Edge Giant Condensed Brand Display with Flowing Left-to-Right Letter Wave -->
         <div class="w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16 leading-none select-none overflow-hidden text-center">
-            <p class="footer-brand-wipe font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.82] tracking-tight whitespace-nowrap inline-block">
-                RAKHA AZHAR
+            <p class="footer-brand-wave font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.86] tracking-tight whitespace-nowrap inline-flex items-center justify-center overflow-hidden py-1"
+               aria-label="RAKHA AZHAR">
+                <span class="footer-char inline-block">R</span><span class="footer-char inline-block">A</span><span class="footer-char inline-block">K</span><span class="footer-char inline-block">H</span><span class="footer-char inline-block">A</span><span class="inline-block w-[0.22em]" aria-hidden="true">&nbsp;</span><span class="footer-char inline-block">A</span><span class="footer-char inline-block">Z</span><span class="footer-char inline-block">H</span><span class="footer-char inline-block">A</span><span class="footer-char inline-block">R</span>
             </p>
         </div>
 
