@@ -237,9 +237,9 @@
         <!-- 4. FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + UNIFIED METRICS-->
         <!-- ================================================================== -->
         <section id="about-stage" class="relative min-h-screen md:h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden py-16 md:py-0">
-            <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Enlarged Centered Diamond in Flow on Mobile -->
+            <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Balanced Centered Diamond in Flow on Mobile -->
             <div class="pointer-events-none relative py-14 sm:py-16 md:py-0 md:absolute md:inset-0 z-20 flex items-center justify-center">
-                <div class="diamond-portrait-frame w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem] relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
+                <div class="diamond-portrait-frame w-52 h-52 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-[19.5rem] lg:h-[19.5rem] relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
                     <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#DBEAFE]">
                         <img :src="profile.portraitImage"
                              alt="Muhammad Rakha Azhar Ramadhani (Rhaazerm) portrait"
@@ -256,14 +256,14 @@
 
             <!-- Unified Foreground Layout: Flanking Split Bio + Bottom 4-Metrics Strip inside SAME 100vh on Desktop -->
             <div class="relative z-10 md:h-full max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 md:pt-16 pb-6 sm:pb-8 flex flex-col justify-between gap-8 md:gap-4">
-                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Center Space for Enlarged Diamond | SHIP DAILY (Right) -->
-                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-6 items-center">
+                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Generous Center Clearance for Diamond | SHIP DAILY (Right) -->
+                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 lg:gap-24 items-center">
                     <div class="bio-flank-left opacity-0 lg:col-span-4 space-y-3 self-end lg:self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
                         <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
                             PROMPT <span class="text-[#2563EB]">FIRST</span>
                         </h3>
-                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-md" x-text="profile.bioLeft.body"></p>
+                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-xs lg:max-w-sm" x-text="profile.bioLeft.body"></p>
                     </div>
 
                     <div class="hidden lg:block lg:col-span-4"></div>
@@ -273,7 +273,7 @@
                         <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
                             SHIP <span class="text-[#2563EB]">DAILY</span>
                         </h3>
-                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-md lg:ml-auto" x-text="profile.bioRight.body"></p>
+                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-xs lg:max-w-sm lg:ml-auto" x-text="profile.bioRight.body"></p>
                     </div>
                 </div>
 
@@ -409,8 +409,9 @@
                 <div class="space-y-8">
                     <div>
                         <p class="work-headline-reveal font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">04 // CAPABILITIES</p>
-                        <h2 class="work-headline-reveal mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
-                            BEYOND THE CODE<span class="text-[#2563EB]">.</span>
+                        <h2 class="mt-2 font-display uppercase text-[clamp(2.75rem,11.5vw,8rem)] text-[#0B0F19]">
+                            <span class="work-headline-reveal inline-block">BEYOND THE</span>
+                            <span class="work-code-drop inline-block ml-[0.12em]">CODE<span class="text-[#2563EB]">.</span></span>
                         </h2>
                     </div>
 
@@ -505,8 +506,8 @@
                         </p>
                     </div>
 
-                    <div class="lg:col-span-4">
-                        <div class="rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-5 sm:p-6 brutal-shadow-sm space-y-2">
+                    <div class="lg:col-span-4 py-2 px-1">
+                        <div class="studio-status-card rounded-2xl border-2 border-[#0B0F19] bg-[#DBEAFE] p-5 sm:p-6 brutal-shadow-sm space-y-2 will-change-transform">
                             <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#2563EB]">
                                 <span>rhaazerm.dev</span>
                                 <span>● FREELANCE OPEN</span>
@@ -740,9 +741,9 @@
         <!-- ================================================================== -->
         <!-- 9. PLAYGROUND BENTO GRID (STRICT 100VH ISOLATION)                  -->
         <!-- ================================================================== -->
-        <section id="playground" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center">
+        <section id="playground" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="playground-header-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">07 // LABS &amp; EXPERIMENTS</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(3.1rem,13vw,8.5rem)] text-[#0B0F19]">PLAYGROUND</h2>
@@ -791,7 +792,7 @@
         <!-- ================================================================== -->
         <section id="peer-notes" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-20 md:py-28 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-12">
-                <div class="py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="peer-header-reveal py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">08 // COLLABORATION &amp; CODE REVIEWS</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(2.5rem,11vw,3.75rem)] md:text-6xl text-[#0B0F19]">PEER &amp; COLLABORATOR NOTES</h2>
@@ -844,9 +845,9 @@
         <!-- ================================================================== -->
         <!-- 11. INTERACTIVE CONTACT BRIEF BUILDER (100VH ISOLATION)            -->
         <!-- ================================================================== -->
-        <section id="contact" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center">
+        <section id="contact" class="min-h-screen w-full bg-[#F6F7F9] border-b-2 border-[#0B0F19] py-24 sm:py-32 flex flex-col justify-center overflow-hidden">
             <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-5 space-y-8">
+                <div class="contact-left-reveal lg:col-span-5 space-y-8">
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]">09 // START A BUILD</p>
                         <h2 class="mt-2 font-display uppercase text-[clamp(2.9rem,12vw,6.2rem)] text-[#0B0F19] leading-[0.88]">
@@ -907,7 +908,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-9 brutal-shadow">
+                <div class="contact-card-reveal lg:col-span-7 rounded-2xl border-2 border-[#0B0F19] bg-white p-7 sm:p-9 brutal-shadow">
                     <div class="flex items-center justify-between gap-3 pb-5 border-b-2 border-[#0B0F19]/10 mb-6">
                         <h3 class="font-display uppercase text-3xl sm:text-4xl text-[#0B0F19]">TELL ME ABOUT IT</h3>
                         <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] font-bold">BRIEF BUILDER</span>
@@ -1036,9 +1037,9 @@
     <!-- ====================================================================== -->
     <!-- 12. GIANT EDITORIAL FOOTER WITH LIVE WITA CLOCK & CLEAN BOTTOM PADDING -->
     <!-- ====================================================================== -->
-    <footer class="bg-[#F6F7F9] text-[#0B0F19] pt-20 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-3 space-y-2.5">
+    <footer id="site-footer" class="bg-[#F6F7F9] text-[#0B0F19] pt-20 overflow-hidden">
+        <div class="footer-meta-grid max-w-7xl mx-auto px-5 sm:px-8 pb-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+            <div class="footer-reveal-item lg:col-span-3 space-y-2.5">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Say hi</p>
                 <button type="button"
                         @click="copyEmail()"
@@ -1057,7 +1058,7 @@
                 </button>
             </div>
 
-            <div class="lg:col-span-3 space-y-2">
+            <div class="footer-reveal-item lg:col-span-3 space-y-2">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">Menu</p>
                 <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#0B0F19]/80">
                     <a href="#hero" class="hover:text-[#2563EB]">About</a>
@@ -1068,7 +1069,7 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-4 space-y-1.5">
+            <div class="footer-reveal-item lg:col-span-4 space-y-1.5">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B0F19]/50">
                     LOCAL TIME · WITA (ASIA/MAKASSAR)
                 </p>
@@ -1079,7 +1080,7 @@
                 </p>
             </div>
 
-            <div class="lg:col-span-2 flex lg:justify-end">
+            <div class="footer-reveal-item lg:col-span-2 flex lg:justify-end">
                 <button type="button"
                         @click="scrollToTop()"
                         aria-label="Back to top"
@@ -1092,8 +1093,9 @@
 
         <!-- Edge-to-Edge Giant Condensed Brand Display with Balanced Bottom Padding -->
         <div class="w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16 leading-none select-none overflow-hidden text-center">
-            <p class="font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.82] tracking-tight whitespace-nowrap">
-                RAKHA AZHAR
+            <p class="font-display uppercase text-[#2563EB] text-[clamp(3rem,14.8vw,16.5rem)] leading-[0.82] tracking-tight whitespace-nowrap flex items-center justify-center gap-[0.14em]">
+                <span class="footer-reveal-item inline-block">RAKHA</span>
+                <span class="footer-reveal-item inline-block">AZHAR</span>
             </p>
         </div>
 
