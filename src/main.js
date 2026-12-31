@@ -43,6 +43,13 @@ function getNavigationType() {
     }
 }
 
+// Prevent browser from caching a stale scroll offset prior to reloading
+window.addEventListener('beforeunload', () => {
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
+});
+
 // Ensure bfcache returns (back/forward from external links) never leave preloader or scroll locked
 window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
