@@ -32,73 +32,26 @@ if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
 
-const SCROLL_STORAGE_KEY = 'rhaazerm_scroll_y';
-const HARD_RELOAD_KEY = 'rhaazerm_hard_reload';
-let isPreloaderActive = true;
-
-// Detect keyboard-initiated hard reload (Ctrl+Shift+R / Cmd+Shift+R / Ctrl+F5)
-window.addEventListener('keydown', (event) => {
-    const isShiftR = (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'r';
-    const isCtrlF5 = event.ctrlKey && event.key === 'F5';
-    if (isShiftR || isCtrlF5) {
-        try {
-            sessionStorage.setItem(HARD_RELOAD_KEY, '1');
-            sessionStorage.removeItem(SCROLL_STORAGE_KEY);
-        } catch (_) {}
-    }
-});
-
 let lenisInstance = null;
 const smoothScrollEase = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 
-function getNavigationLoadDecision() {
-    let navType = 'navigate';
+function getNavigationType() {
     try {
-        const navEntry = performance.getEntriesByType('navigation')?.[0];
-        if (navEntry && navEntry.type) {
-            navType = navEntry.type;
-        }
-    } catch (_) {}
-
-    let hardReloadFlag = false;
-    let savedScrollY = 0;
-    try {
-        hardReloadFlag = sessionStorage.getItem(HARD_RELOAD_KEY) === '1';
-        sessionStorage.removeItem(HARD_RELOAD_KEY);
-        savedScrollY = Number.parseInt(sessionStorage.getItem(SCROLL_STORAGE_KEY) || '0', 10) || 0;
-    } catch (_) {}
-
-    // Restore after full preloader ONLY on normal reload with saved scroll > 50px
-    const shouldRestoreScroll = navType === 'reload' && !hardReloadFlag && savedScrollY > 50;
-    if (!shouldRestoreScroll) {
-        try {
-            sessionStorage.removeItem(SCROLL_STORAGE_KEY);
-        } catch (_) {}
+        return performance.getEntriesByType('navigation')?.[0]?.type || 'navigate';
+    } catch (_) {
+        return 'navigate';
     }
-
-    return {
-        shouldRestoreScroll,
-        savedScrollY: shouldRestoreScroll ? savedScrollY : 0,
-    };
 }
 
-let scrollSaveTimer = null;
-function persistScrollPosition(y) {
-    if (isPreloaderActive) return;
-    clearTimeout(scrollSaveTimer);
-    scrollSaveTimer = setTimeout(() => {
-        try {
-            sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(y))));
-        } catch (_) {}
-    }, 100);
-}
-
-window.addEventListener('pagehide', () => {
-    try {
-        if (isPreloaderActive || sessionStorage.getItem(HARD_RELOAD_KEY) === '1') return;
-        const currentY = lenisInstance ? lenisInstance.scroll : window.scrollY;
-        sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(currentY))));
-    } catch (_) {}
+// Ensure bfcache returns (back/forward from external links) never leave preloader or scroll locked
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    const preloaderEl = document.getElementById('preloader');
+    if (preloaderEl) preloaderEl.style.display = 'none';
+    document.documentElement.classList.remove('overflow-hidden');
+    document.body.classList.remove('overflow-hidden');
+    if (lenisInstance) lenisInstance.start();
+    refreshScrollLayout();
 });
 
 function refreshScrollLayout() {
@@ -206,51 +159,52 @@ function playHeroEntranceAnimation() {
     }
 }
 
-function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) {
+function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
     const preloaderEl = document.getElementById('preloader');
-    if (!preloaderEl) {
-        isPreloaderActive = false;
-        return;
-    }
+    if (!preloaderEl) return;
 
-    const restoreSavedScroll = () => {
-        if (!loadDecision?.shouldRestoreScroll) return;
-        refreshScrollLayout();
-        if (lenisInstance) {
-            lenisInstance.scrollTo(loadDecision.savedScrollY, { immediate: true, force: true });
-        } else {
-            window.scrollTo(0, loadDecision.savedScrollY);
-        }
-        ScrollTrigger.update();
-    };
+    const navType = getNavigationType();
+    const rawHash = window.location.hash && window.location.hash.length > 1 ? window.location.hash : '';
+    const hasValidHash = Boolean(rawHash && (rawHash === '#top' || document.querySelector(rawHash)));
 
     const unlockScroll = () => {
         document.documentElement.classList.remove('overflow-hidden');
         document.body.classList.remove('overflow-hidden');
         if (lenisInstance) lenisInstance.start();
         refreshScrollLayout();
-        isPreloaderActive = false;
     };
+
+    // Case A — Browser Back / Forward: skip preloader immediately for instant return
+    if (navType === 'back_forward') {
+        preloaderEl.style.display = 'none';
+        unlockScroll();
+        ScrollTrigger.update();
+        return;
+    }
 
     if (prefersReducedMotion) {
         preloaderEl.style.display = 'none';
         unlockScroll();
-        if (loadDecision?.shouldRestoreScroll) {
-            restoreSavedScroll();
+        if (hasValidHash) {
+            smoothScrollToAnchor(rawHash, alpineComponent);
         } else {
             window.scrollTo(0, 0);
+            if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true, force: true });
         }
         return;
     }
 
-    // ALWAYS play the complete 6-frame split-text preloader from scrollY = 0 on every load & refresh
-    isPreloaderActive = true;
+    // Case B (Direct URL with #hash) & Case C (Navigate, Normal Reload, Hard Reload):
+    // Always start cleanly at y = 0, play the full 6-frame split-text preloader, then land at Hero or glide to #hash
     window.scrollTo(0, 0);
+    if (lenisInstance) {
+        lenisInstance.scrollTo(0, { immediate: true, force: true });
+        lenisInstance.stop();
+    }
     document.documentElement.classList.add('overflow-hidden');
     document.body.classList.add('overflow-hidden');
-    if (lenisInstance) lenisInstance.stop();
 
-    if (!loadDecision?.shouldRestoreScroll) {
+    if (!hasValidHash) {
         gsap.set('#hero .hero-enter-item', { opacity: 0, y: 32 });
         gsap.set('#hero .hero-enter-flower', { opacity: 0, y: 32, scale: 0.86, force3D: false });
     }
@@ -278,6 +232,13 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) 
         onComplete: () => {
             preloaderEl.style.display = 'none';
             unlockScroll();
+            if (hasValidHash) {
+                smoothScrollToAnchor(rawHash, alpineComponent);
+            } else {
+                window.scrollTo(0, 0);
+                if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true, force: true });
+                ScrollTrigger.update();
+            }
         },
     });
 
@@ -388,16 +349,10 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) 
             },
             expandStart + (isDesktop ? 0.44 : 0.22)
         )
-        // Right as the final frame expands into the page: restore saved scroll on Normal Refresh,
-        // or keep cleanly at Hero (0) and fire staggered entrance on Hard Refresh / fresh visit
+        // Fire Hero foreground staggered entrance as curtain clears (unless gliding directly to a #hash target)
         .call(
             () => {
-                if (loadDecision?.shouldRestoreScroll) {
-                    document.documentElement.classList.remove('overflow-hidden');
-                    document.body.classList.remove('overflow-hidden');
-                    if (lenisInstance) lenisInstance.start();
-                    restoreSavedScroll();
-                } else {
+                if (!hasValidHash) {
                     playHeroEntranceAnimation();
                 }
             },
@@ -408,7 +363,6 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) 
 
 function initScrollChoreography(alpineComponent) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const loadDecision = getNavigationLoadDecision();
 
     // -----------------------------------------------------------------------
     // 1. SMART AUTO-HIDE / REVEAL NAVBAR ON SCROLL DIRECTION
@@ -461,12 +415,11 @@ function initScrollChoreography(alpineComponent) {
             wheelMultiplier: 1,
         });
 
-        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization + boundary scroll-spy + debounced scroll persistence
+        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization + boundary scroll-spy
         lenisInstance.on('scroll', ScrollTrigger.update);
         lenisInstance.on('scroll', (e) => {
             handleScrollDirection(e.scroll);
             syncNavBoundaryFallbacks(e.scroll);
-            persistScrollPosition(e.scroll);
         });
 
         gsap.ticker.add((time) => {
@@ -480,7 +433,6 @@ function initScrollChoreography(alpineComponent) {
                 const y = window.scrollY || 0;
                 handleScrollDirection(y);
                 syncNavBoundaryFallbacks(y);
-                persistScrollPosition(y);
             },
             { passive: true }
         );
@@ -545,7 +497,7 @@ function initScrollChoreography(alpineComponent) {
     };
 
     if (prefersReducedMotion) {
-        runPreloaderIntro(alpineComponent, true, loadDecision);
+        runPreloaderIntro(alpineComponent, true);
         initNavbarScrollSpy();
         document.querySelectorAll('.manifesto-word').forEach((el) => {
             el.style.color = '#FFFFFF';
@@ -1327,8 +1279,8 @@ function initScrollChoreography(alpineComponent) {
         resizeTimer = setTimeout(() => refreshScrollLayout(), 150);
     });
 
-    // Launch Split-Text Preloader OR seamlessly restore scroll position on normal reload
-    runPreloaderIntro(alpineComponent, false, loadDecision);
+    // Launch preloader & industry-standard scroll restoration rules
+    runPreloaderIntro(alpineComponent, false);
 }
 
 Alpine.data('vibePortfolio', () => ({
