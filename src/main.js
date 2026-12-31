@@ -586,6 +586,42 @@ function initScrollChoreography(alpineComponent) {
         });
     }
 
+    // Helper: Silky two-layer choreographed reveal for the 4-Metrics pill card (Desktop + Mobile)
+    const createMetricsRevealTimeline = () => {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+            '.unified-metrics-row',
+            { y: 24, scale: 0.975, opacity: 0, transformOrigin: '50% 100%' },
+            { y: 0, scale: 1, opacity: 1, duration: 1.0, ease: 'expo.out' },
+            0
+        ).fromTo(
+            '.unified-metrics-row .metric-item',
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, stagger: 0.11, ease: 'power3.out' },
+            '-=0.65'
+        );
+        return tl;
+    };
+
+    // Helper: Instant bidirectional ScrollTrigger re-trigger (replays cleanly from frame 0 on scroll down & up)
+    const attachBidirectionalReveal = (tl, triggerEl, start = 'top 88%', end = 'bottom 12%') => {
+        tl.pause(0);
+        const st = ScrollTrigger.create({
+            trigger: triggerEl,
+            start,
+            end,
+            invalidateOnRefresh: true,
+            onEnter: () => tl.restart(true),
+            onEnterBack: () => tl.restart(true),
+            onLeave: () => tl.pause(0),
+            onLeaveBack: () => tl.pause(0),
+        });
+        if (st.isActive) {
+            tl.restart(true);
+        }
+        return st;
+    };
+
     const mm = gsap.matchMedia();
 
     // =======================================================================
@@ -710,9 +746,8 @@ function initScrollChoreography(alpineComponent) {
         const settledDiamond = Math.max(192, Math.min(preferredDiamond, maxDiamondByHeight, Math.max(196, maxDiamondByWidth)));
         const settledLiftY = window.innerHeight >= 860 ? -52 : -44;
 
+        const desktopMetricsTl = createMetricsRevealTimeline();
         let desktopMetricsRevealed = false;
-        gsap.set('.unified-metrics-row', { opacity: 0, y: 18 });
-        gsap.set('.unified-metrics-row .metric-item', { opacity: 0, y: 30 });
 
         const diamondTl = gsap.timeline({
             scrollTrigger: {
@@ -723,46 +758,22 @@ function initScrollChoreography(alpineComponent) {
                 scrub: 1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
+                onEnterBack: () => {
+                    desktopMetricsRevealed = true;
+                    desktopMetricsTl.restart(true);
+                },
+                onLeaveBack: () => {
+                    desktopMetricsRevealed = false;
+                    desktopMetricsTl.pause(0);
+                },
                 onUpdate: (self) => {
-                    // Decoupled silky-smooth entrance once diamond portrait & bio settle
+                    // Silky two-layer choreographed entrance once diamond portrait & bio settle
                     if (self.progress >= 0.56 && !desktopMetricsRevealed) {
                         desktopMetricsRevealed = true;
-                        gsap.to('.unified-metrics-row', {
-                            opacity: 1,
-                            y: 0,
-                            duration: 0.55,
-                            ease: 'power3.out',
-                            overwrite: 'auto',
-                        });
-                        gsap.fromTo(
-                            '.unified-metrics-row .metric-item',
-                            { y: 30, opacity: 0 },
-                            {
-                                y: 0,
-                                opacity: 1,
-                                duration: 0.95,
-                                stagger: 0.14,
-                                ease: 'power3.out',
-                                overwrite: 'auto',
-                            }
-                        );
+                        desktopMetricsTl.restart(true);
                     } else if (self.progress < 0.44 && desktopMetricsRevealed) {
                         desktopMetricsRevealed = false;
-                        gsap.to('.unified-metrics-row .metric-item', {
-                            y: 24,
-                            opacity: 0,
-                            duration: 0.4,
-                            stagger: 0.04,
-                            ease: 'power2.in',
-                            overwrite: 'auto',
-                        });
-                        gsap.to('.unified-metrics-row', {
-                            opacity: 0,
-                            y: 14,
-                            duration: 0.35,
-                            ease: 'power2.in',
-                            overwrite: 'auto',
-                        });
+                        desktopMetricsTl.pause(0);
                     }
                 },
             },
@@ -974,20 +985,8 @@ function initScrollChoreography(alpineComponent) {
                 scrollTrigger: { trigger: '#about-stage', start: 'top 75%', once: true },
             }
         );
-        gsap.set('.unified-metrics-row', { opacity: 1, y: 0 });
-        gsap.fromTo(
-            '.unified-metrics-row .metric-item',
-            { y: 30, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.95,
-                stagger: 0.14,
-                ease: 'power3.out',
-                overwrite: 'auto',
-                scrollTrigger: { trigger: '.unified-metrics-row', start: 'top 82%', once: true },
-            }
-        );
+        const mobileMetricsTl = createMetricsRevealTimeline();
+        attachBidirectionalReveal(mobileMetricsTl, '.unified-metrics-row', 'top 88%', 'bottom 12%');
 
         // Split-Screen Billboard: Immediately crisp white over dark-tinted photos + lightweight fade-in (zero pin)
         gsap.set('.split-curtain-left, .split-curtain-right', { yPercent: 0 });
@@ -1068,80 +1067,53 @@ function initScrollChoreography(alpineComponent) {
         (context) => {
             const { isDesktop } = context.conditions;
             const slideOffset = isDesktop ? 24 : 14;
-            const bidirectionalTrigger = (triggerEl, start = 'top 80%', end = 'bottom 15%') => ({
-                trigger: triggerEl,
-                start,
-                end,
-                toggleActions: 'play reverse play reverse',
-                invalidateOnRefresh: true,
-            });
 
-            // Section 6 (Capabilities): Eyebrow + BEYOND THE deliberate bidirectional entrance
+            // Section 6 (Capabilities): Eyebrow + BEYOND THE + per-letter C-O-D-E-. waterfall (instant bidirectional)
             const workHeadlines = gsap.utils.toArray('#work .work-headline-reveal');
-            if (workHeadlines.length) {
-                gsap.fromTo(
-                    workHeadlines,
-                    { opacity: 0.12, y: 24 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 1.25,
-                        stagger: 0.14,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#work'),
-                    }
-                );
-            }
-
-            // Section 6 (Capabilities): Smooth legible per-letter waterfall drop (C - O - D - E - .)
             const workCodeChars = gsap.utils.toArray('#work .work-code-char');
-            if (workCodeChars.length) {
-                gsap.fromTo(
-                    workCodeChars,
-                    { y: -44, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.85,
-                        stagger: 0.09,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#work'),
-                    }
-                );
+            if (workHeadlines.length || workCodeChars.length) {
+                const workTitleTl = gsap.timeline({ paused: true });
+                if (workHeadlines.length) {
+                    workTitleTl.fromTo(
+                        workHeadlines,
+                        { opacity: 0.12, y: 24 },
+                        { opacity: 1, y: 0, duration: 1.15, stagger: 0.12, ease: 'power3.out' },
+                        0
+                    );
+                }
+                if (workCodeChars.length) {
+                    workTitleTl.fromTo(
+                        workCodeChars,
+                        { y: -44, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.85, stagger: 0.09, ease: 'power3.out' },
+                        0.08
+                    );
+                }
+                attachBidirectionalReveal(workTitleTl, '#work', 'top 88%', 'bottom 12%');
             }
 
-            // Section 6 (Capabilities): 3 Pillar cards staggered rise (bidirectional)
+            // Section 6 (Capabilities): 3 Pillar cards staggered rise (instant bidirectional)
             const workPillars = gsap.utils.toArray('#work .work-pillar-card');
             if (workPillars.length) {
-                gsap.fromTo(
+                const workPillarsTl = gsap.timeline({ paused: true });
+                workPillarsTl.fromTo(
                     workPillars,
                     { y: 28, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.2,
-                        stagger: 0.15,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#work .work-pillars-grid'),
-                    }
+                    { y: 0, opacity: 1, duration: 1.15, stagger: 0.14, ease: 'power3.out' }
                 );
+                attachBidirectionalReveal(workPillarsTl, '#work .work-pillars-grid', 'top 88%', 'bottom 12%');
             }
 
-            // Section 6 (Capabilities): Accordion items left-to-right slide-in (bidirectional)
+            // Section 6 (Capabilities): Accordion items left-to-right slide-in (instant bidirectional)
             const workAccItems = gsap.utils.toArray('#work .work-acc-item');
             if (workAccItems.length) {
-                gsap.fromTo(
+                const workAccTl = gsap.timeline({ paused: true });
+                workAccTl.fromTo(
                     workAccItems,
                     { x: -slideOffset, opacity: 0 },
-                    {
-                        x: 0,
-                        opacity: 1,
-                        duration: 1.15,
-                        stagger: 0.12,
-                        ease: 'power2.out',
-                        scrollTrigger: bidirectionalTrigger('#work .work-accordion-list'),
-                    }
+                    { x: 0, opacity: 1, duration: 1.05, stagger: 0.11, ease: 'power2.out' }
                 );
+                attachBidirectionalReveal(workAccTl, '#work .work-accordion-list', 'top 88%', 'bottom 12%');
             }
 
             // Section 7 (Studio Statement): Gentle clockwise scroll rotation ONLY on the right status card
@@ -1165,88 +1137,63 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 8 (Featured Works): Header + left active preview card lift (bidirectional)
+            // Section 8 (Featured Works): Header + left active preview card lift (instant bidirectional)
             const projectIntroEls = gsap.utils.toArray('#projects .projects-header-reveal, #projects .projects-preview-reveal');
             if (projectIntroEls.length) {
-                gsap.fromTo(
+                const projectsIntroTl = gsap.timeline({ paused: true });
+                projectsIntroTl.fromTo(
                     projectIntroEls,
                     { y: 28, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.3,
-                        stagger: 0.16,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#projects'),
-                    }
+                    { y: 0, opacity: 1, duration: 1.2, stagger: 0.14, ease: 'power3.out' }
                 );
+                attachBidirectionalReveal(projectsIntroTl, '#projects', 'top 88%', 'bottom 12%');
             }
 
-            // Section 8 (Featured Works): 5 Project rows cascading slide-in (bidirectional)
+            // Section 8 (Featured Works): 5 Project rows cascading slide-in (instant bidirectional)
             const projectRows = gsap.utils.toArray('#projects .projects-row-reveal');
             if (projectRows.length) {
-                gsap.fromTo(
+                const projectRowsTl = gsap.timeline({ paused: true });
+                projectRowsTl.fromTo(
                     projectRows,
                     { x: slideOffset, opacity: 0 },
-                    {
-                        x: 0,
-                        opacity: 1,
-                        duration: 1.15,
-                        stagger: 0.13,
-                        ease: 'power2.out',
-                        scrollTrigger: bidirectionalTrigger('#projects .projects-list-wrap'),
-                    }
+                    { x: 0, opacity: 1, duration: 1.1, stagger: 0.11, ease: 'power2.out' }
                 );
+                attachBidirectionalReveal(projectRowsTl, '#projects .projects-list-wrap', 'top 88%', 'bottom 12%');
             }
 
-            // Section 9 (Playground Bento Grid): Header + 5 Bento cards scale + upward pop (bidirectional)
+            // Section 9 (Playground Bento Grid): Header + 5 Bento cards scale + upward pop (instant bidirectional)
             const playgroundHeader = document.querySelector('#playground .playground-header-reveal');
             if (playgroundHeader) {
-                gsap.fromTo(
+                const pgHeaderTl = gsap.timeline({ paused: true });
+                pgHeaderTl.fromTo(
                     playgroundHeader,
                     { y: 24, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.2,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#playground'),
-                    }
+                    { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out' }
                 );
+                attachBidirectionalReveal(pgHeaderTl, '#playground', 'top 88%', 'bottom 12%');
             }
 
             const bentoCards = gsap.utils.toArray('#playground .playground-bento-card');
             if (bentoCards.length) {
-                gsap.fromTo(
+                const bentoTl = gsap.timeline({ paused: true });
+                bentoTl.fromTo(
                     bentoCards,
                     { scale: 0.96, y: 28, opacity: 0 },
-                    {
-                        scale: 1,
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.25,
-                        stagger: 0.14,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#playground .playground-bento-grid'),
-                    }
+                    { scale: 1, y: 0, opacity: 1, duration: 1.15, stagger: 0.12, ease: 'power3.out' }
                 );
+                attachBidirectionalReveal(bentoTl, '#playground .playground-bento-grid', 'top 88%', 'bottom 12%');
             }
 
-            // Section 10 (Peer & Collaborator Notes): Header + main card upward lift (bidirectional)
+            // Section 10 (Peer & Collaborator Notes): Header + main card upward lift (instant bidirectional)
             const peerRevealEls = gsap.utils.toArray('#peer-notes .peer-header-reveal, #peer-notes .peer-note-card');
             if (peerRevealEls.length) {
-                gsap.fromTo(
+                const peerTl = gsap.timeline({ paused: true });
+                peerTl.fromTo(
                     peerRevealEls,
                     { y: 28, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.3,
-                        stagger: 0.16,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#peer-notes'),
-                    }
+                    { y: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: 'power3.out' }
                 );
+                attachBidirectionalReveal(peerTl, '#peer-notes', 'top 88%', 'bottom 12%');
             }
 
             // Section 10 (Peer & Collaborator Notes): Subtle opposite horizontal parallax on PEER [Logo] NOTES watermark
@@ -1285,20 +1232,37 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            // Section 11 (Contact): Masked bottom-up title lines (LET'S VIBE / SOMETHING / REAL!)
+            // Section 11 (Contact): Masked bottom-up title lines + links + card (instant bidirectional)
             const contactTitleLines = gsap.utils.toArray('#contact .contact-title-line');
-            if (contactTitleLines.length) {
-                gsap.fromTo(
-                    contactTitleLines,
-                    { yPercent: 105 },
-                    {
-                        yPercent: 0,
-                        duration: 1.3,
-                        stagger: 0.15,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#contact'),
-                    }
-                );
+            const contactLinks = document.querySelector('#contact .contact-links-reveal');
+            const contactCard = document.querySelector('#contact .contact-card-reveal');
+            if (contactTitleLines.length || contactLinks || contactCard) {
+                const contactTl = gsap.timeline({ paused: true });
+                if (contactTitleLines.length) {
+                    contactTl.fromTo(
+                        contactTitleLines,
+                        { yPercent: 105 },
+                        { yPercent: 0, duration: 1.2, stagger: 0.14, ease: 'power3.out' },
+                        0
+                    );
+                }
+                if (contactLinks) {
+                    contactTl.fromTo(
+                        contactLinks,
+                        { y: 24, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out' },
+                        0.18
+                    );
+                }
+                if (contactCard) {
+                    contactTl.fromTo(
+                        contactCard,
+                        { y: 28, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 1.25, ease: 'power3.out' },
+                        0.12
+                    );
+                }
+                attachBidirectionalReveal(contactTl, '#contact', 'top 88%', 'bottom 12%');
             }
 
             // Section 11 (Contact): Compact refined flower with smooth scroll-linked clockwise rotation
@@ -1322,67 +1286,28 @@ function initScrollChoreography(alpineComponent) {
                 );
             }
 
-            const contactLinks = document.querySelector('#contact .contact-links-reveal');
-            if (contactLinks) {
-                gsap.fromTo(
-                    contactLinks,
-                    { y: 24, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.2,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#contact'),
-                    }
-                );
-            }
-
-            const contactCard = document.querySelector('#contact .contact-card-reveal');
-            if (contactCard) {
-                gsap.fromTo(
-                    contactCard,
-                    { y: 28, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.35,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#contact'),
-                    }
-                );
-            }
-
-            // Section 12 (Footer): Metadata columns staggered lift + flowing left-to-right letter wave on RAKHA AZHAR
+            // Section 12 (Footer): Metadata columns + flowing left-to-right RAKHA AZHAR wave (instant bidirectional)
             const footerRevealItems = gsap.utils.toArray('#site-footer .footer-reveal-item');
-            if (footerRevealItems.length) {
-                gsap.fromTo(
-                    footerRevealItems,
-                    { y: 28, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1.1,
-                        stagger: 0.1,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 86%', 'bottom 5%'),
-                    }
-                );
-            }
-
             const footerChars = gsap.utils.toArray('#site-footer .footer-char');
-            if (footerChars.length) {
-                gsap.fromTo(
-                    footerChars,
-                    { yPercent: 100, opacity: 0 },
-                    {
-                        yPercent: 0,
-                        opacity: 1,
-                        duration: 1.1,
-                        stagger: 0.065,
-                        ease: 'power3.out',
-                        scrollTrigger: bidirectionalTrigger('#site-footer', 'top 88%', 'bottom 5%'),
-                    }
-                );
+            if (footerRevealItems.length || footerChars.length) {
+                const footerTl = gsap.timeline({ paused: true });
+                if (footerRevealItems.length) {
+                    footerTl.fromTo(
+                        footerRevealItems,
+                        { y: 28, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 1.05, stagger: 0.1, ease: 'power3.out' },
+                        0
+                    );
+                }
+                if (footerChars.length) {
+                    footerTl.fromTo(
+                        footerChars,
+                        { yPercent: 100, opacity: 0 },
+                        { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.065, ease: 'power3.out' },
+                        0.1
+                    );
+                }
+                attachBidirectionalReveal(footerTl, '#site-footer', 'top 88%', 'bottom 2%');
             }
         }
     );

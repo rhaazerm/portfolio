@@ -198,6 +198,27 @@
     will-change: transform;
 }
 
+.unified-metrics-row,
+.unified-metrics-row .metric-item,
+.work-headline-reveal,
+.work-code-char,
+.work-pillar-card,
+.work-acc-item,
+.projects-header-reveal,
+.projects-preview-reveal,
+.projects-row-reveal,
+.playground-header-reveal,
+.playground-bento-card,
+.peer-header-reveal,
+.peer-note-card,
+.contact-title-line,
+.contact-links-reveal,
+.contact-card-reveal,
+.footer-reveal-item,
+.footer-char {
+    will-change: transform, opacity;
+}
+
 /* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
     .marquee-track {
