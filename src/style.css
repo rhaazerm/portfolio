@@ -73,6 +73,12 @@
     line-height: 0.88;
 }
 
+/* Hero Giant Display Bottom Vertical Fade Mask */
+.hero-brand-mask {
+    -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
+}
+
 /* Subtle Swiss Architectural Grid Lines */
 .swiss-grid-dark {
     background-image:

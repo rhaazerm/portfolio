@@ -45,8 +45,8 @@
 
         <!-- Oversized Split Condensed Brand Title: RAKHA | [Box] | AZHAR -->
         <div class="relative z-20 flex items-center justify-center gap-[0.16em] pointer-events-none">
-            <span class="preloader-left font-display uppercase text-[#2563EB] text-[clamp(2.4rem,10.5vw,4.2rem)] sm:text-7xl md:text-[7rem] lg:text-[9.5rem] leading-none tracking-tight inline-block whitespace-nowrap">RAKHA</span>
-            <span class="preloader-right font-display uppercase text-[#2563EB] text-[clamp(2.4rem,10.5vw,4.2rem)] sm:text-7xl md:text-[7rem] lg:text-[9.5rem] leading-none tracking-tight inline-block whitespace-nowrap">AZHAR</span>
+            <span class="preloader-left font-display uppercase text-[#2563EB] text-[clamp(3.2rem,13.5vw,13rem)] sm:text-[clamp(4.2rem,13.5vw,13rem)] leading-none tracking-tight inline-block whitespace-nowrap">RAKHA</span>
+            <span class="preloader-right font-display uppercase text-[#2563EB] text-[clamp(3.2rem,13.5vw,13rem)] sm:text-[clamp(4.2rem,13.5vw,13rem)] leading-none tracking-tight inline-block whitespace-nowrap">AZHAR</span>
         </div>
 
         <!-- Subtle Bottom Status Label -->
@@ -55,49 +55,49 @@
     </div>
 
     <!-- ====================================================================== -->
-    <!-- 1. COMPACT 3-PART CENTERED PILL-ISLAND NAVBAR (AUTO-HIDE ON SCROLL)    -->
+    <!-- 1. UNIFORM H-11 (44PX) 3-PART CENTERED PILL-ISLAND NAVBAR              -->
     <!-- ====================================================================== -->
     <header class="fixed top-0 inset-x-0 z-40 px-2.5 sm:px-4 md:px-8 pt-3 md:pt-4 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
             :class="navHidden ? '-translate-y-[120%]' : 'translate-y-0'">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 md:grid md:grid-cols-3 md:gap-3">
-            <!-- LEFT: Minimal Brand Wordmark + Small Badge -->
+            <!-- LEFT: Uniform h-11 Brand Pill -->
             <div class="flex items-center justify-start shrink-0">
                 <a href="#hero"
                    aria-label="Back to top"
-                   class="pointer-events-auto inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-2 md:min-w-0 md:min-h-0 md:px-3 md:py-1.5 rounded-full bg-[#F6F7F9]/95 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#0B0F19] transition group">
-                    <img src="/favicon.png" alt="Rhaazerm Logo" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-contain" />
-                    <span class="hidden sm:inline font-display text-base tracking-wide text-[#0B0F19]" x-text="profile.name"></span>
+                   class="pointer-events-auto inline-flex items-center justify-center gap-2.5 h-11 min-w-[44px] px-2.5 sm:px-4 rounded-full bg-[#F6F7F9]/95 backdrop-blur-md border border-[#0B0F19]/15 shadow-sm hover:border-[#0B0F19]/35 transition">
+                    <img src="/favicon.png" alt="Rhaazerm Logo" class="w-6 h-6 rounded-md object-contain shrink-0" />
+                    <span class="hidden sm:inline font-display text-base tracking-wide text-[#0B0F19] leading-none" x-text="profile.name"></span>
                 </a>
             </div>
 
-            <!-- CENTER: Compact Sleek Pill-Shaped Island (44px tap targets on mobile, rhaazerm.dev/ hidden on < md) -->
+            <!-- CENTER: Uniform h-11 Pill-Shaped Island -->
             <nav aria-label="Primary" class="flex items-center justify-center min-w-0">
-                <div class="pointer-events-auto inline-flex items-center gap-0.5 md:gap-1 px-1.5 md:px-2.5 py-0.5 md:py-1.5 rounded-full bg-[#0B0F19]/95 backdrop-blur-md border border-[#0B0F19] brutal-shadow-sm">
+                <div class="pointer-events-auto inline-flex items-center gap-0.5 md:gap-1 h-11 px-1.5 md:px-2.5 rounded-full bg-[#0B0F19]/95 backdrop-blur-md border border-[#0B0F19] shadow-sm">
                     <span class="hidden md:inline pl-2 pr-1 font-mono text-[11px] text-slate-400 select-none" x-text="profile.domainPrefix"></span>
                     <template x-for="link in navLinks" :key="link.id">
                         <a :href="'#' + link.id"
                            :class="activeNav === link.id
                                 ? 'bg-[#2563EB] text-white'
                                 : 'text-slate-300 hover:text-white hover:bg-white/10'"
-                           class="min-h-[44px] md:min-h-0 inline-flex items-center px-2 sm:px-3 md:px-2.5 md:py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-medium whitespace-nowrap transition"
+                           class="h-8 inline-flex items-center px-2 sm:px-3 md:px-2.5 rounded-full font-mono text-[10px] sm:text-[11px] font-medium whitespace-nowrap transition"
                            x-text="link.label"></a>
                     </template>
                 </div>
             </nav>
 
-            <!-- RIGHT: Direct Email Link + Subtle CV Trigger -->
+            <!-- RIGHT: Uniform h-11 Direct Email & CV Pills -->
             <div class="flex items-center justify-end gap-2 shrink-0">
                 <button type="button"
                         @click="copyEmail()"
                         :title="'Click to copy ' + profile.email"
-                        class="pointer-events-auto hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F7F9]/90 backdrop-blur-md border border-[#0B0F19]/15 hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer max-w-[195px] xl:max-w-none">
+                        class="pointer-events-auto hidden md:inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-[#F6F7F9]/95 backdrop-blur-md border border-[#0B0F19]/15 shadow-sm hover:border-[#2563EB] font-mono text-[11px] font-medium text-[#0B0F19] hover:text-[#2563EB] transition cursor-pointer max-w-[205px] xl:max-w-none">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] shrink-0"></span>
                     <span class="truncate" x-text="profile.email"></span>
                 </button>
 
                 <button type="button"
                         @click="openCv()"
-                        class="pointer-events-auto min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 inline-flex items-center justify-center px-3 md:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#0B0F19]/20 hover:border-[#0B0F19] hover:bg-[#DBEAFE] font-mono text-[11px] font-semibold text-[#0B0F19] transition cursor-pointer">
+                        class="pointer-events-auto h-11 min-w-[44px] inline-flex items-center justify-center px-4 rounded-full bg-[#F6F7F9]/95 backdrop-blur-md border border-[#0B0F19]/15 shadow-sm hover:border-[#0B0F19]/35 hover:bg-[#DBEAFE] font-mono text-[11px] font-semibold text-[#0B0F19] transition cursor-pointer">
                     CV
                 </button>
             </div>
@@ -134,60 +134,63 @@
                 <rect x="956" y="322" width="386" height="80" rx="8" stroke="#DBEAFE" stroke-width="1" />
             </svg>
 
-            <!-- Top Brand Headline + Mobile Flow -->
-            <div class="relative z-10 h-full w-full px-5 md:px-12 pt-20 pb-8 flex flex-col justify-between pointer-events-none">
-                <!-- Giant Top Condensed Display Title -->
-                <div class="hero-brand-top text-center pt-2 md:pt-4">
-                    <h1 class="font-display uppercase text-[#2563EB] text-[clamp(2.9rem,13.5vw,12.5rem)] leading-[0.84] tracking-tight whitespace-nowrap">
-                        RAKHA AZHAR
-                    </h1>
+            <!-- Background Giant Display Title (z-10, Behind Enlarged Flower with Soft Bottom Fade Mask) -->
+            <div class="hero-brand-top absolute inset-x-0 top-[15%] sm:top-[18%] md:top-[20%] z-10 px-3 md:px-10 text-center pointer-events-none">
+                <h1 class="hero-enter-item hero-brand-mask font-display uppercase text-[#2563EB] text-[clamp(3.6rem,15.5vw,15rem)] sm:text-[clamp(4.5rem,15.5vw,15rem)] leading-[0.84] tracking-tight whitespace-nowrap">
+                    RAKHA AZHAR
+                </h1>
+            </div>
+
+            <!-- Central Bottom 10-Petal Geometric SVG Flower (z-20, Overlaps Faded Bottom Edge of RAKHA AZHAR) -->
+            <div class="hero-flower-wrap absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-14 lg:bottom-16 z-20 w-64 h-64 sm:w-80 sm:h-80 md:w-[24rem] md:h-[24rem] lg:w-[27rem] lg:h-[27rem] pointer-events-none flex items-center justify-center">
+                <div class="hero-enter-flower w-full h-full flex items-center justify-center">
+                    <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+                        <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
+                            <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
+                        </g>
+                        <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
+                        <circle cx="120" cy="120" r="14" fill="#0B0F19" />
+                        <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
+                    </svg>
                 </div>
             </div>
 
-            <!-- Bottom-Left Oversized VIBE CODER Headline -->
-            <div class="hero-bottom-meta absolute bottom-6 left-5 md:bottom-20 md:left-12 z-20 pointer-events-none">
-                <p class="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2 md:mb-2.5">
-                    AVAILABLE FOR FREELANCE &amp; MVP BUILDS
-                </p>
-                <div class="font-display uppercase text-[clamp(3rem,13vw,4.5rem)] sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col">
-                    <span class="text-white">VIBE</span>
-                    <span class="text-[#DBEAFE]">CODER</span>
+            <!-- Bottom-Left Oversized VIBE CODER Headline (z-25 Foreground) -->
+            <div class="hero-bottom-meta absolute bottom-6 left-5 md:bottom-20 md:left-12 z-[25] pointer-events-none">
+                <div class="hero-enter-item">
+                    <p class="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-[#DBEAFE]/80 mb-2 md:mb-2.5">
+                        AVAILABLE FOR FREELANCE &amp; MVP BUILDS
+                    </p>
+                    <div class="font-display uppercase text-[clamp(3rem,13vw,4.5rem)] sm:text-7xl md:text-[6.5rem] lg:text-[7.5rem] leading-none flex flex-col drop-shadow-[0_2px_10px_rgba(11,15,25,0.6)]">
+                        <span class="text-white">VIBE</span>
+                        <span class="text-[#DBEAFE]">CODER</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Bottom-Right Intro Copy & CTA -->
-            <div class="hero-bottom-meta absolute top-[28%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-20 flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed text-pretty max-w-md" x-text="profile.heroIntro"></p>
-                <div class="flex flex-wrap items-center gap-3">
-                    <a href="#contact"
-                       class="min-h-[44px] md:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
-                        Start a project &nearr;
-                    </a>
-                    <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
-                        Scroll &darr;
-                    </span>
+            <!-- Bottom-Right Intro Copy & CTA (z-25 Foreground) -->
+            <div class="hero-bottom-meta absolute top-[30%] right-5 left-5 md:top-auto md:left-auto md:bottom-20 md:right-12 z-[25] flex flex-col items-start md:items-end md:text-right gap-4 md:max-w-sm lg:max-w-md">
+                <div class="hero-enter-item flex flex-col items-start md:items-end gap-4">
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed text-pretty max-w-md drop-shadow-[0_1px_8px_rgba(11,15,25,0.75)]" x-text="profile.heroIntro"></p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#contact"
+                           class="min-h-[44px] md:min-h-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B0F19] text-white font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#0B0F19] transition">
+                            Start a project &nearr;
+                        </a>
+                        <span class="font-mono text-[11px] text-[#DBEAFE]/70 uppercase tracking-widest hidden sm:inline">
+                            Scroll &darr;
+                        </span>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Central Bottom 10-Petal Geometric SVG Flower (Clean Right-Balance on Mobile, Centered Raised on Desktop) -->
-            <div class="hero-flower-wrap absolute bottom-6 right-5 md:bottom-20 md:right-auto md:left-1/2 md:-translate-x-1/2 z-20 w-36 h-36 sm:w-44 sm:h-44 md:w-72 md:h-72 lg:w-80 lg:h-80 pointer-events-none flex items-center justify-center">
-                <svg class="hero-flower-svg w-full h-full overflow-visible" viewBox="0 0 240 240" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
-                    <g stroke="#0B0F19" stroke-width="2.6" fill="#DBEAFE">
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(0 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(36 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(72 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(108 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(144 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(180 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(216 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(252 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(288 120 120)" />
-                        <ellipse cx="120" cy="54" rx="22" ry="44" transform="rotate(324 120 120)" />
-                    </g>
-                    <circle cx="120" cy="120" r="36" fill="#2563EB" stroke="#0B0F19" stroke-width="3" />
-                    <circle cx="120" cy="120" r="14" fill="#0B0F19" />
-                    <circle cx="120" cy="120" r="5" fill="#DBEAFE" />
-                </svg>
             </div>
 
             <!-- 3 Wide-Spaced Rounded Pill Brutalist Badges Around Expanded Flower -->
@@ -234,9 +237,9 @@
         <!-- 4. FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + UNIFIED METRICS-->
         <!-- ================================================================== -->
         <section id="about-stage" class="relative min-h-screen md:h-screen w-full bg-[#F6F7F9] swiss-grid-light overflow-hidden py-16 md:py-0">
-            <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Clean Centered Diamond in Flow on Mobile -->
-            <div class="pointer-events-none relative py-8 md:py-0 md:absolute md:inset-0 z-20 flex items-center justify-center">
-                <div class="diamond-portrait-frame relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
+            <!-- Full-Bleed 100vw x 100vh Portrait Layer on Desktop -> Enlarged Centered Diamond in Flow on Mobile -->
+            <div class="pointer-events-none relative py-14 sm:py-16 md:py-0 md:absolute md:inset-0 z-20 flex items-center justify-center">
+                <div class="diamond-portrait-frame w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem] relative border-[#2563EB] bg-[#F6F7F9] overflow-hidden flex items-center justify-center brutal-shadow">
                     <div class="diamond-portrait-inner w-full h-full relative flex items-center justify-center bg-[#DBEAFE]">
                         <img :src="profile.portraitImage"
                              alt="Muhammad Rakha Azhar Ramadhani (Rhaazerm) portrait"
@@ -253,20 +256,24 @@
 
             <!-- Unified Foreground Layout: Flanking Split Bio + Bottom 4-Metrics Strip inside SAME 100vh on Desktop -->
             <div class="relative z-10 md:h-full max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 md:pt-16 pb-6 sm:pb-8 flex flex-col justify-between gap-8 md:gap-4">
-                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Center Space for Diamond | SHIP DAILY (Right) -->
+                <!-- Upper/Middle Row: PROMPT FIRST (Left) | Center Space for Enlarged Diamond | SHIP DAILY (Right) -->
                 <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-6 items-center">
-                    <div class="bio-flank-left opacity-0 lg:col-span-4 space-y-2.5 self-end lg:self-center">
+                    <div class="bio-flank-left opacity-0 lg:col-span-4 space-y-3 self-end lg:self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioLeft.eyebrow"></p>
-                        <h3 class="font-display uppercase text-4xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioLeft.title"></h3>
-                        <p class="text-sm md:text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioLeft.body"></p>
+                        <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
+                            PROMPT <span class="text-[#2563EB]">FIRST</span>
+                        </h3>
+                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-md" x-text="profile.bioLeft.body"></p>
                     </div>
 
                     <div class="hidden lg:block lg:col-span-4"></div>
 
-                    <div class="bio-flank-right opacity-0 lg:col-span-4 space-y-2.5 lg:text-right self-start lg:self-center">
+                    <div class="bio-flank-right opacity-0 lg:col-span-4 space-y-3 lg:text-right self-start lg:self-center">
                         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#2563EB]" x-text="profile.bioRight.eyebrow"></p>
-                        <h3 class="font-display uppercase text-4xl sm:text-6xl text-[#0B0F19]" x-text="profile.bioRight.title"></h3>
-                        <p class="text-sm md:text-xs sm:text-sm text-[#0B0F19]/80 leading-relaxed" x-text="profile.bioRight.body"></p>
+                        <h3 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9] text-[#0B0F19]">
+                            SHIP <span class="text-[#2563EB]">DAILY</span>
+                        </h3>
+                        <p class="text-sm sm:text-base md:text-lg text-[#0B0F19]/80 leading-relaxed max-w-md lg:ml-auto" x-text="profile.bioRight.body"></p>
                     </div>
                 </div>
 

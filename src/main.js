@@ -28,8 +28,73 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
+const SCROLL_STORAGE_KEY = 'portfolio_scroll_y';
+const HARD_RELOAD_KEY = 'portfolio_hard_reload';
+
+// Detect keyboard-initiated hard reload (Ctrl+Shift+R / Cmd+Shift+R)
+window.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'r') {
+        try {
+            sessionStorage.setItem(HARD_RELOAD_KEY, '1');
+            sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+        } catch (_) {}
+    }
+});
+
 let lenisInstance = null;
 const smoothScrollEase = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
+function getNavigationLoadDecision() {
+    let navType = 'navigate';
+    try {
+        const navEntry = performance.getEntriesByType('navigation')?.[0];
+        if (navEntry && navEntry.type) {
+            navType = navEntry.type;
+        }
+    } catch (_) {}
+
+    let hardReloadFlag = false;
+    let savedScrollY = 0;
+    try {
+        hardReloadFlag = sessionStorage.getItem(HARD_RELOAD_KEY) === '1';
+        sessionStorage.removeItem(HARD_RELOAD_KEY);
+        savedScrollY = Number.parseInt(sessionStorage.getItem(SCROLL_STORAGE_KEY) || '0', 10) || 0;
+    } catch (_) {}
+
+    const shouldRestoreScroll = navType === 'reload' && !hardReloadFlag && savedScrollY > 20;
+    if (!shouldRestoreScroll) {
+        try {
+            sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+        } catch (_) {}
+    }
+
+    return {
+        shouldRestoreScroll,
+        savedScrollY: shouldRestoreScroll ? savedScrollY : 0,
+    };
+}
+
+let scrollSaveTimer = null;
+function persistScrollPosition(y) {
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+        try {
+            sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(y))));
+        } catch (_) {}
+    }, 120);
+}
+
+window.addEventListener('pagehide', () => {
+    try {
+        if (sessionStorage.getItem(HARD_RELOAD_KEY) === '1') return;
+        const currentY = lenisInstance ? lenisInstance.scroll : window.scrollY;
+        sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(currentY))));
+    } catch (_) {}
+});
 
 function refreshScrollLayout() {
     ScrollTrigger.refresh();
@@ -96,7 +161,47 @@ function smoothScrollToAnchor(targetId, alpineComponent) {
     }
 }
 
-function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
+function playHeroEntranceAnimation() {
+    const heroItems = gsap.utils.toArray('#hero .hero-enter-item');
+    const heroFlower = document.querySelector('#hero .hero-enter-flower');
+
+    const enterTl = gsap.timeline();
+
+    if (heroItems.length) {
+        enterTl.fromTo(
+            heroItems,
+            { y: 32, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+            },
+            0
+        );
+    }
+
+    if (heroFlower) {
+        enterTl.fromTo(
+            heroFlower,
+            { y: 32, scale: 0.86, opacity: 0 },
+            {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.75,
+                ease: 'power3.out',
+                force3D: false,
+                clearProps: 'transform,opacity',
+            },
+            0.12
+        );
+    }
+}
+
+function runPreloaderIntro(alpineComponent, prefersReducedMotion, loadDecision) {
     const preloaderEl = document.getElementById('preloader');
     if (!preloaderEl) return;
 
@@ -107,23 +212,45 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
         refreshScrollLayout();
     };
 
+    // Normal reload with saved scroll position: skip preloader & restore seamlessly
+    if (loadDecision?.shouldRestoreScroll) {
+        preloaderEl.style.display = 'none';
+        unlockScroll();
+        requestAnimationFrame(() => {
+            refreshScrollLayout();
+            if (lenisInstance) {
+                lenisInstance.scrollTo(loadDecision.savedScrollY, { immediate: true, force: true });
+            } else {
+                window.scrollTo(0, loadDecision.savedScrollY);
+            }
+            ScrollTrigger.update();
+        });
+        return;
+    }
+
     if (prefersReducedMotion) {
         preloaderEl.style.display = 'none';
+        window.scrollTo(0, 0);
         unlockScroll();
         return;
     }
 
-    // Lock scroll cleanly while intro plays
+    // Fresh visit or hard refresh: reset to top, lock scroll, hide hero foreground until curtain clears
     window.scrollTo(0, 0);
     document.documentElement.classList.add('overflow-hidden');
     document.body.classList.add('overflow-hidden');
     if (lenisInstance) lenisInstance.stop();
 
-    const isDesktop = window.innerWidth >= 768;
-    // Desktop: md:w-64 md:h-36 (256x144); Mobile: brisk ~1.1s intro with compact 144x92 frame
-    const boxW = isDesktop ? 256 : 144;
-    const boxH = isDesktop ? 144 : 92;
-    const splitShift = isDesktop ? boxW / 2 + 20 : boxW / 2 + 10;
+    gsap.set('#hero .hero-enter-item', { opacity: 0, y: 32 });
+    gsap.set('#hero .hero-enter-flower', { opacity: 0, y: 32, scale: 0.86, force3D: false });
+
+    const vw = window.innerWidth;
+    const isDesktop = vw >= 768;
+    const isSm = vw >= 640 && vw < 768;
+    // Scaled rapid-flip center box: w-44 h-28 (176x112) | sm:w-56 sm:h-36 (224x144) | md:w-72 md:h-48 (288x192)
+    const boxW = isDesktop ? 288 : (isSm ? 224 : 176);
+    const boxH = isDesktop ? 192 : (isSm ? 144 : 112);
+    const splitShift = isDesktop ? boxW / 2 + 24 : (isSm ? boxW / 2 + 16 : boxW / 2 + 10);
 
     const frames = gsap.utils.toArray('#preloader-box .preloader-frame');
     const holdStart = isDesktop ? 0.28 : 0.1;
@@ -140,7 +267,7 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
         },
     });
 
-    // Split RHAA left & ZERM right + open compact rounded center box
+    // Split RAKHA left & AZHAR right + open scaled rounded center box
     introTl
         .to(
             '.preloader-left',
@@ -154,8 +281,8 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
         )
         .fromTo(
             '#preloader-box',
-            { width: 0, height: 0, opacity: 0, borderRadius: '12px' },
-            { width: `${boxW}px`, height: `${boxH}px`, opacity: 1, borderRadius: '12px', duration: splitDuration, ease: 'power3.inOut' },
+            { width: 0, height: 0, opacity: 0, borderRadius: '14px' },
+            { width: `${boxW}px`, height: `${boxH}px`, opacity: 1, borderRadius: '14px', duration: splitDuration, ease: 'power3.inOut' },
             holdStart
         )
         .call(
@@ -235,11 +362,20 @@ function runPreloaderIntro(alpineComponent, prefersReducedMotion) {
                 ease: 'power2.out',
             },
             expandStart + (isDesktop ? 0.44 : 0.22)
+        )
+        // Fire crisp staggered Hero foreground entrance right as preloader curtain clears
+        .call(
+            () => {
+                playHeroEntranceAnimation();
+            },
+            null,
+            expandStart + (isDesktop ? 0.42 : 0.2)
         );
 }
 
 function initScrollChoreography(alpineComponent) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loadDecision = getNavigationLoadDecision();
 
     // -----------------------------------------------------------------------
     // 1. SMART AUTO-HIDE / REVEAL NAVBAR ON SCROLL DIRECTION
@@ -292,11 +428,12 @@ function initScrollChoreography(alpineComponent) {
             wheelMultiplier: 1,
         });
 
-        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization + boundary scroll-spy
+        // Strict Lenis <-> GSAP ScrollTrigger frame synchronization + boundary scroll-spy + debounced scroll persistence
         lenisInstance.on('scroll', ScrollTrigger.update);
         lenisInstance.on('scroll', (e) => {
             handleScrollDirection(e.scroll);
             syncNavBoundaryFallbacks(e.scroll);
+            persistScrollPosition(e.scroll);
         });
 
         gsap.ticker.add((time) => {
@@ -310,6 +447,7 @@ function initScrollChoreography(alpineComponent) {
                 const y = window.scrollY || 0;
                 handleScrollDirection(y);
                 syncNavBoundaryFallbacks(y);
+                persistScrollPosition(y);
             },
             { passive: true }
         );
@@ -374,7 +512,7 @@ function initScrollChoreography(alpineComponent) {
     };
 
     if (prefersReducedMotion) {
-        runPreloaderIntro(alpineComponent, true);
+        runPreloaderIntro(alpineComponent, true, loadDecision);
         initNavbarScrollSpy();
         document.querySelectorAll('.manifesto-word').forEach((el) => {
             el.style.color = '#FFFFFF';
@@ -530,10 +668,15 @@ function initScrollChoreography(alpineComponent) {
         }
 
         // ---------------------------------------------------------------
-        // SECTION 4: FULL-VIEWPORT PHOTO -> 45° DIAMOND + SPLIT BIO + METRICS
+        // SECTION 4: FULL-VIEWPORT PHOTO -> ENLARGED 45° DIAMOND + SPLIT BIO + METRICS
         // Extended scroll distance (+=230%) with +0.45s rhythmic breathing pause
         // after portrait & bio settle before bottom 4-metrics cascade in
         // ---------------------------------------------------------------
+        const maxDiamondByHeight = Math.round((window.innerHeight - 230) / Math.SQRT2);
+        const preferredDiamond = window.innerWidth >= 1024 ? 336 : 272; // lg: ~21rem-22rem | md: ~17rem-20rem
+        const settledDiamond = Math.max(210, Math.min(preferredDiamond, maxDiamondByHeight));
+        const settledLiftY = window.innerHeight >= 860 ? -54 : -46;
+
         const diamondTl = gsap.timeline({
             scrollTrigger: {
                 trigger: '#about-stage',
@@ -558,12 +701,12 @@ function initScrollChoreography(alpineComponent) {
                     y: 0,
                 },
                 {
-                    width: '196px',
-                    height: '196px',
+                    width: `${settledDiamond}px`,
+                    height: `${settledDiamond}px`,
                     rotation: 45,
-                    borderRadius: '18px',
+                    borderRadius: '20px',
                     borderWidth: '3px',
-                    y: -78,
+                    y: settledLiftY,
                     duration: 0.42,
                     ease: 'power2.inOut',
                 },
@@ -729,12 +872,13 @@ function initScrollChoreography(alpineComponent) {
             );
         }
 
-        // About Stage: Clean upright centered Diamond Portrait + staggered fade-up bio & metrics (zero pin)
+        // About Stage: Enlarged upright centered Diamond Portrait + staggered fade-up bio & metrics (zero pin)
+        const mobileDiamond = window.innerWidth >= 640 ? 236 : 196;
         gsap.set('.diamond-portrait-frame', {
-            width: '148px',
-            height: '148px',
+            width: `${mobileDiamond}px`,
+            height: `${mobileDiamond}px`,
             rotation: 45,
-            borderRadius: '16px',
+            borderRadius: '18px',
             borderWidth: '3px',
             y: 0,
         });
@@ -1075,8 +1219,8 @@ function initScrollChoreography(alpineComponent) {
         resizeTimer = setTimeout(() => refreshScrollLayout(), 150);
     });
 
-    // Launch Split-Text & 3-Frame Preloader Intro
-    runPreloaderIntro(alpineComponent, false);
+    // Launch Split-Text Preloader OR seamlessly restore scroll position on normal reload
+    runPreloaderIntro(alpineComponent, false, loadDecision);
 }
 
 Alpine.data('vibePortfolio', () => ({
